@@ -3,6 +3,7 @@ import { X, ArrowRight } from "lucide-react";
 import { trackConversionEvent } from "@/lib/analytics";
 import { useLocation, Link } from "wouter";
 import { getPageContext } from "@/lib/pageContext";
+import { normalizeAnalyticsPath } from "@shared/analyticsContract";
 
 /**
  * StickyDownloadBanner: Context-aware CTA that adapts to the page content.
@@ -103,7 +104,7 @@ export default function StickyDownloadBanner() {
       surface: "sticky",
       intent: ctaIntent,
       destination_type: "internal_route",
-      destination_path: ctaContext.ctaLink,
+      destination_path: normalizeAnalyticsPath(ctaContext.ctaLink) ?? undefined,
     });
   };
 

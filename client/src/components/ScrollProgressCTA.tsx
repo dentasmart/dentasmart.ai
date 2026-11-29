@@ -4,6 +4,7 @@ import { X, ArrowRight, Camera, Sparkles } from "lucide-react";
 import { trackConversionEvent } from "@/lib/analytics";
 import { useLocation, Link } from "wouter";
 import { getPageContext } from "@/lib/pageContext";
+import { normalizeAnalyticsPath } from "@shared/analyticsContract";
 
 /**
  * ScrollProgressCTA: Replaces the old BlogCTABanner with a smarter
@@ -78,7 +79,7 @@ export function ScrollProgressCTA() {
         surface: "sticky",
         intent: "content_engagement",
         destination_type: "internal_route",
-        destination_path: ctaContext.ctaLink,
+        destination_path: normalizeAnalyticsPath(ctaContext.ctaLink) ?? undefined,
       });
     }
     if (phase === "strong" && !hasTrackedStrong.current) {
@@ -88,7 +89,7 @@ export function ScrollProgressCTA() {
         surface: "sticky",
         intent: "content_engagement",
         destination_type: "internal_route",
-        destination_path: ctaContext.ctaLink,
+        destination_path: normalizeAnalyticsPath(ctaContext.ctaLink) ?? undefined,
       });
     }
   }, [phase, location]);
@@ -108,7 +109,7 @@ export function ScrollProgressCTA() {
       surface: "sticky",
       intent: ctaIntent,
       destination_type: "internal_route",
-      destination_path: ctaContext.ctaLink,
+      destination_path: normalizeAnalyticsPath(ctaContext.ctaLink) ?? undefined,
     });
   };
 
