@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { US_BENEFITS_LOGIN_URL } from "@shared/usBenefits";
 import { US_PARTNER_GROUPS } from "@shared/usPartnerPages";
+import { US_GLOBAL_APP_HREF } from "@/lib/usSiteContext";
 import { RegionSelector } from "./RegionSelector";
 import "./UsPartnerNavigation.css";
 
@@ -13,7 +14,7 @@ const links = [
   { href: "/us/download/", label: "Download app" },
   { href: "/us/how-it-works/", label: "How it works" },
   { href: "/us/faqs/", label: "FAQs" },
-  { href: "/", label: "Explore App" },
+  { href: US_GLOBAL_APP_HREF, label: "Explore App" },
 ];
 
 // Navigation labels stay short; the shared descriptions remain available to pages.

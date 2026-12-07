@@ -1,0 +1,41 @@
+{
+  "repository": "https://github.com/sapics/ip-location-db",
+  "commit": "59ac9b5b724d5de975be030f36d412ca72c0effc",
+  "retrievedAt": "2026-12-07T13:46:34.664Z",
+  "files": {
+    "package.json": {
+      "url": "https://raw.githubusercontent.com/sapics/ip-location-db/59ac9b5b724d5de975be030f36d412ca72c0effc/user-country/package.json",
+      "sha256": "93ca37b12bcd38c476c65636c3bcd27b9f1f6de69970c7dea6eb7398fd33b3d3",
+      "bytes": 508
+    },
+    "SOURCES.md": {
+      "url": "https://raw.githubusercontent.com/sapics/ip-location-db/59ac9b5b724d5de975be030f36d412ca72c0effc/user-country/SOURCES.md",
+      "sha256": "e8756fd515b673f3e868bf8d9aa5cbbb28d4611366c654e36977ea5279e6551a",
+      "bytes": 1942
+    },
+    "user-country-ipv4.csv": {
+      "url": "https://raw.githubusercontent.com/sapics/ip-location-db/59ac9b5b724d5de975be030f36d412ca72c0effc/user-country/user-country-ipv4.csv",
+      "sha256": "31026f911c7580476ea36a883cb53206f4bf0ea938027d8e5bfe84310f22e072",
+      "bytes": 9396820
+    },
+    "user-country-ipv6.csv": {
+      "url": "https://raw.githubusercontent.com/sapics/ip-location-db/59ac9b5b724d5de975be030f36d412ca72c0effc/user-country/user-country-ipv6.csv",
+      "sha256": "421957900276f4bb878a26a368ad05cd23f529d7c38f7d713c5b182c2db3ed32",
+      "bytes": 19835955
+    }
+  },
+  "ipv4": {
+    "sourceRows": 305430,
+    "mergedUsRanges": 45382
+  },
+  "ipv6": {
+    "sourceRows": 333618,
+    "mergedUsRanges": 45386
+  },
+  "compiled": {
+    "file": "server/data/usCountryRanges.json",
+    "sha256": "7aa22f80e5ac0944880fef0e79f4746047c78a5eab1c2d797be92f335a524ec9",
+    "bytes": 4518418,
+    "countrySubset": "US only; PDDL-1.0; no visitor data; runtime fail-global at 90 days"
+  }
+}

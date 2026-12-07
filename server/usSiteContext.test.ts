@@ -16,16 +16,17 @@ vi.mock("@/lib/analytics", () => ({
   openConsentPreferences: vi.fn(),
 }));
 
-import { clearUsJourney, getJourneyHomeHref, rememberUsJourney } from "../client/src/lib/usSiteContext";
+import { clearUsJourney, getExplicitRegionOverride, getJourneyHomeHref, rememberUsJourney, setExplicitRegionOverride, US_GLOBAL_APP_HREF } from "../client/src/lib/usSiteContext";
 import { RegionSelector } from "../client/src/components/us/RegionSelector";
 import Navigation from "../client/src/components/Navigation";
 import Footer from "../client/src/components/Footer";
 
 const source = (file: string) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const storageKey = "dentasmart:us-journey";
+const regionKey = "dentasmart:region-override";
 let values: Map<string, string>;
 let storage: Pick<Storage, "getItem" | "setItem" | "removeItem">;
-let browser: { sessionStorage: typeof storage; location: { pathname: string; assign: ReturnType<typeof vi.fn> } };
+let browser: { sessionStorage: typeof storage; location: { pathname: string; search?: string; assign: ReturnType<typeof vi.fn> } };
 
 beforeEach(() => {
   values = new Map();
@@ -103,6 +104,7 @@ describe("session-only U.S. return journey", () => {
   it("handles blocked access to sessionStorage", () => {
     Object.defineProperty(browser, "sessionStorage", { get() { throw new Error("SecurityError"); } });
     expect(() => rememberUsJourney()).not.toThrow();
+    expect(getJourneyHomeHref()).toBe("/us/");
     expect(() => clearUsJourney()).not.toThrow();
     expect(getJourneyHomeHref()).toBe("/");
   });
@@ -111,10 +113,12 @@ describe("session-only U.S. return journey", () => {
     const fail = () => { throw new Error("Storage unavailable"); };
     browser.sessionStorage = { getItem: fail, setItem: fail, removeItem: fail };
     expect(() => rememberUsJourney()).not.toThrow();
+    expect(getJourneyHomeHref()).toBe("/us/");
     expect(() => clearUsJourney()).not.toThrow();
     expect(getJourneyHomeHref()).toBe("/");
     browser.sessionStorage = undefined as any;
     expect(() => rememberUsJourney()).not.toThrow();
+    expect(getJourneyHomeHref()).toBe("/us/");
     expect(() => clearUsJourney()).not.toThrow();
     expect(getJourneyHomeHref()).toBe("/");
   });
@@ -141,14 +145,20 @@ describe("explicit region selection", () => {
 
   it("lets a U.S. explorer explicitly choose Global and clears before navigation", () => {
     rememberUsJourney();
-    browser.location.assign.mockImplementation(() => expect(getJourneyHomeHref()).toBe("/"));
+    browser.location.assign.mockImplementation(() => {
+      expect(getJourneyHomeHref()).toBe("/");
+      expect(getExplicitRegionOverride()).toBe("GLOBAL");
+    });
     chooseRegion("GLOBAL");
     expect(browser.location.assign).toHaveBeenCalledWith("/");
     expect(selector().props.value).toBe("GLOBAL");
   });
 
   it("remembers a deliberate United States choice before navigating", () => {
-    browser.location.assign.mockImplementation(() => expect(getJourneyHomeHref()).toBe("/us/"));
+    browser.location.assign.mockImplementation(() => {
+      expect(getJourneyHomeHref()).toBe("/us/");
+      expect(getExplicitRegionOverride()).toBe("US");
+    });
     chooseRegion("US");
     expect(browser.location.assign).toHaveBeenCalledWith("/us/");
   });
@@ -157,21 +167,72 @@ describe("explicit region selection", () => {
     rememberUsJourney();
     chooseRegion(region);
     expect(getJourneyHomeHref()).toBe("/");
+    expect(getExplicitRegionOverride()).toBe(region);
+    expect(selector().props.value).toBe(region);
     expect(browser.location.assign).toHaveBeenCalledWith("/");
   });
 
   it("still navigates when storage is blocked", () => {
     Object.defineProperty(browser, "sessionStorage", { get() { throw new Error("SecurityError"); } });
     chooseRegion("GLOBAL");
-    expect(browser.location.assign).toHaveBeenCalledWith("/");
+    expect(browser.location.assign).toHaveBeenCalledWith("/?view=global");
+    expect(getExplicitRegionOverride()).toBe("GLOBAL");
     chooseRegion("US");
     expect(browser.location.assign).toHaveBeenCalledWith("/us/");
+    expect(getJourneyHomeHref()).toBe("/us/");
   });
 
   it("uses the U.S. path for region display even before the parent records the visit", () => {
     browser.location.pathname = "/us/benefit-plan/";
     expect(selector().props.value).toBe("US");
     expect(storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it.each(["us", "global", "", "TRUE", "FR", "/us/", "https://example.com/", "null"])("rejects malformed explicit value %j", value => {
+    values.set(regionKey, value);
+    expect(getExplicitRegionOverride()).toBeNull();
+    expect(setExplicitRegionOverride(value as any)).toBe(false);
+  });
+
+  it("does not reset a non-US choice merely because a U.S. deep page records its journey", () => {
+    chooseRegion("CA"); rememberUsJourney();
+    expect(getExplicitRegionOverride()).toBe("CA");
+    expect(getJourneyHomeHref()).toBe("/");
+  });
+
+  it("handles write-only storage failures without letting an older US value override Global", () => {
+    chooseRegion("US");
+    browser.sessionStorage.setItem = () => { throw new Error("quota"); };
+    chooseRegion("GLOBAL");
+    expect(getExplicitRegionOverride()).toBe("GLOBAL");
+    expect(getJourneyHomeHref()).toBe("/");
+    expect(browser.location.assign).toHaveBeenLastCalledWith("/?view=global");
+  });
+
+  it("rejects forged region selector values instead of navigating to them", () => {
+    chooseRegion("https://example.com/");
+    expect(browser.location.assign).not.toHaveBeenCalled();
+    expect(storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it.each([false, true])("shows US Home/logo immediately on fresh app URL and lets Global win (storage blocked: %s)", blocked => {
+    browser.location.pathname = "/"; browser.location.search = "?view=app"; route.path = "/";
+    if (blocked) Object.defineProperty(browser, "sessionStorage", { get() { throw new Error("blocked"); } });
+    expect(getJourneyHomeHref()).toBe("/us/");
+    expect(selector().props.value).toBe("US");
+    expect(shell(Navigation)).toMatch(/href="\/us\/"[^>]*>Home</);
+    expect(shell(Footer)).toContain('href="/us/" aria-label="DentaSmart United States home"');
+    chooseRegion("GLOBAL");
+    expect(getJourneyHomeHref()).toBe("/");
+    expect(selector().props.value).toBe("GLOBAL");
+    expect(browser.location.assign).toHaveBeenCalledWith(blocked ? "/?view=global" : "/");
+    expect(shell(Navigation)).toMatch(/href="\/"[^>]*>Home</);
+    expect(shell(Footer)).toContain('href="/" aria-label="DentaSmart home"');
+  });
+
+  it("displays a manual global URL synchronously even when an old US override exists", () => {
+    setExplicitRegionOverride("US"); browser.location.pathname = "/"; browser.location.search = "?view=global";
+    expect(selector().props.value).toBe("GLOBAL"); expect(getJourneyHomeHref()).toBe("/");
   });
 });
 
@@ -223,6 +284,18 @@ describe("global shell links", () => {
     expect(shell(Navigation)).toMatch(/href="\/"[^>]*>Home</);
     expect(shell(Footer)).toContain('aria-label="DentaSmart home"');
     expect(shell(RegionSelector)).toContain('value="GLOBAL" selected=""');
+  });
+
+  it("uses a fixed native app-exploration URL in every U.S. root exploration surface", () => {
+    expect(US_GLOBAL_APP_HREF).toBe("/?view=app");
+    for (const file of ["client/src/components/us/UsNavigation.tsx", "client/src/components/us/UsFooter.tsx", "client/src/pages/us/UsExperience.tsx"]) {
+      const component = source(file);
+      expect(component).toContain("US_GLOBAL_APP_HREF");
+      expect(component).not.toMatch(/href=["']\/["']/);
+    }
+    const experience = source("client/src/pages/us/UsExperience.tsx");
+    expect(experience.match(/href=\{US_GLOBAL_APP_HREF\}/g)).toHaveLength(2);
+    expect(source("client/src/components/us/UsFooter.tsx")).toContain('<Link href={US_GLOBAL_APP_HREF}>Explore Personal AI Dentist</Link>');
   });
 });
 

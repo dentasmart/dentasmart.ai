@@ -14,6 +14,7 @@ import ExitIntentPopup from "@/components/ExitIntentPopup";
 import { ScrollProgressCTA } from "@/components/ScrollProgressCTA";
 import { isEmailUnsubscribePath } from "@shared/privacyRoutes";
 import { isUsBenefitsPath } from "@shared/usBenefits";
+import RegionLandingGate from "@/components/RegionLandingGate";
 
 // ── Core pages (lazy-loaded for bundle splitting) ──────────────────────────────
 const NotFound = lazy(() => import("@/pages/NotFound"));
@@ -487,6 +488,7 @@ function AppContent() {
       <ScrollToTop />
       {isAdmin ? <AdminRouter /> : (
         <>
+          <RegionLandingGate />
           <Router />
           {!isPrivateEmailRoute && !isUsRoute && (
             <>

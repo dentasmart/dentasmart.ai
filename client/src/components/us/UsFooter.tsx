@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { app } from "@shared/facts";
 import { US_BENEFITS_LOGIN_URL } from "@shared/usBenefits";
 import { openConsentPreferences } from "@/lib/analytics";
+import { US_GLOBAL_APP_HREF } from "@/lib/usSiteContext";
 
 export default function UsFooter() {
   return (
@@ -38,7 +39,7 @@ export default function UsFooter() {
             <a href={app.iosUrl} target="_blank" rel="noopener noreferrer">App Store <ArrowUpRight size={14} aria-hidden="true" /></a>
             <a href={app.androidUrl} target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={14} aria-hidden="true" /></a>
             <Link href="/pricing/">Global app-only pricing</Link>
-            <Link href="/">Explore Personal AI Dentist</Link>
+            <Link href={US_GLOBAL_APP_HREF}>Explore Personal AI Dentist</Link>
           </nav>
         </div>
         <div className="us-footer-bottom">

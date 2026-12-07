@@ -21,7 +21,7 @@ import {
 import UsNavigation from "@/components/us/UsNavigation";
 import UsFooter from "@/components/us/UsFooter";
 import SEO from "@/components/SEO";
-import { rememberUsJourney } from "@/lib/usSiteContext";
+import { rememberUsJourney, US_GLOBAL_APP_HREF } from "@/lib/usSiteContext";
 import "./us-experience.css";
 
 type PageContent = (typeof US_PAGE_CONTENT)[string];
@@ -81,31 +81,87 @@ function PricingChoices() {
 const appScreens = {
   quick: {
     src: "/manus-storage/dentasmart-app-free-quick-check_303190e3.webp",
-    width: 828,
-    height: 1792,
+    width: 828, height: 1792,
     title: "Photo guidance in Quick Check",
     alt: "DentaSmart Quick Check screen with example mouth photos and an optional complaints field",
     caption: "The photo views are examples, not six required photos. Use at least one valid mouth photo or supported X-ray. Complaints are optional.",
   },
   report: {
     src: "/manus-storage/dentasmart-app-ai-report-sections_5245a13a.webp",
-    width: 591,
-    height: 1280,
+    width: 591, height: 1280,
     title: "Find your way around a report",
     alt: "DentaSmart report navigation with evidence, treatment considerations, maintenance and other section links",
     caption: "This screen shows report navigation, not a patient’s results. The available details depend on the assessment and the evidence you submit.",
   },
+  membership: {
+    src: "/manus-storage/public/dentasmart-benefits-family-yearly_b2339186.webp",
+    width: 1170, height: 2532,
+    title: "Benefits Plan membership options",
+    alt: "DentaSmart app showing Family yearly Benefits Plan membership and included digital benefits",
+    caption: "Family yearly membership is shown. Dental treatment is paid separately. Discounts vary by provider, location and procedure.",
+  },
+  agreements: {
+    src: "/manus-storage/public/dentasmart-benefits-agreements_c6379c28.webp",
+    width: 1170, height: 2532,
+    title: "Read the agreements before paying",
+    alt: "DentaSmart app agreement screen with unchecked disclosure, membership agreement and terms checkboxes",
+    caption: "An app agreement screen, not web checkout. Start your purchase through the website’s DentaSmart login and review the terms in your account.",
+  },
+  providers: {
+    src: "/manus-storage/public/dentasmart-benefits-provider-search_4122e5d0.webp",
+    width: 1170, height: 2532,
+    title: "Find dentist details in the app",
+    alt: "DentaSmart app provider-directory example with office details, fee-schedule, call and directions controls",
+    caption: "Directory example, not live search results. Confirm participation and fees. Discounts vary by provider, location and procedure.",
+  },
+  member: {
+    src: "/manus-storage/public/dentasmart-benefits-member-details_c5a48b72.webp",
+    width: 739, height: 1600,
+    title: "Keep your membership details handy",
+    alt: "DentaSmart Benefits Plan app example showing a digital member card and links to providers and agreements",
+    caption: "Sample member details. Names, numbers and dates are illustrative, not a live membership. Confirm enrollment before use.",
+  },
 } as const;
 
+type ScreenKey = keyof typeof appScreens;
+function ScreenFigure({ screenKey, eager = false }: { screenKey: ScreenKey; eager?: boolean }) {
+  const screen = appScreens[screenKey];
+  return <figure className="us-app-screen" data-us-screen={screenKey}>
+    <a className="us-screen-link" href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`View ${screen.title.toLowerCase()} at full size (opens a new tab)`}>
+      <img src={screen.src} alt={screen.alt} width={screen.width} height={screen.height} loading={eager ? "eager" : "lazy"} decoding="async" />
+    </a>
+    <figcaption><span>{screen.title}<ArrowUpRight size={15} aria-hidden="true" /></span><p>{screen.caption}</p></figcaption>
+  </figure>;
+}
+
 function AppVisual({ path, visualRole }: { path: string; visualRole: string }) {
-  // Bind source screens to supported features, never to a simulated member outcome.
-  const paired = path === "/us" || path === "/us/benefit-plan";
-  const quickFocus = path === "/us/download" || (visualRole.toLowerCase().includes("quick") && !visualRole.toLowerCase().includes("report"));
-  const screens = paired ? [appScreens.quick, appScreens.report] : [quickFocus ? appScreens.quick : appScreens.report];
-  return <div className={`us-app-visual${paired ? " us-app-visual-pair" : " us-app-visual-single"}`}>{screens.map((screen) => <figure className="us-app-screen" key={screen.src}>
-    <img src={screen.src} alt={screen.alt} width={screen.width} height={screen.height} loading="eager" decoding="async" />
-    <figcaption><span>{screen.title}</span><p>{screen.caption}</p></figcaption>
-  </figure>)}</div>;
+  // Source screens explain supported actions, not a patient result or live enrollment.
+  const screens: ScreenKey[] = path === "/us" ? ["membership", "report"]
+    : path === "/us/benefit-plan" ? ["membership", "member"]
+    : path === "/us/find-a-dentist" ? ["providers"]
+    : path === "/us/how-it-works" ? ["member"]
+    : path === "/us/join" || path === "/us/faqs" ? ["agreements"]
+    : path === "/us/download" ? ["quick"]
+    : path === "/us/affordable-dental-care" || path.includes("dentists-dsos") || visualRole.toLowerCase().includes("report") && !path.startsWith("/us/partners") ? ["report"]
+    : ["membership"];
+  return <div className={`us-app-visual us-app-visual-${screens.length > 1 ? "pair" : "single"}`}>{screens.map(screenKey => <ScreenFigure key={screenKey} screenKey={screenKey} eager />)}</div>;
+}
+
+const contextScreens: Record<string, { title: string; screens: ScreenKey[] }> = {
+  "/us": { title: "Keep the card and dentist details together.", screens: ["member", "providers"] },
+  "/us/benefit-plan": { title: "Find dentist details and read your agreements.", screens: ["providers", "agreements"] },
+  "/us/pricing": { title: "Review the membership and agreements.", screens: ["membership", "agreements"] },
+  "/us/how-it-works": { title: "Prepare your images and read the agreements.", screens: ["quick", "agreements"] },
+  "/us/download": { title: "Open your membership details and reports.", screens: ["member", "report"] },
+  "/us/join": { title: "See what you choose and use after purchase.", screens: ["membership", "member"] },
+};
+function ContextScreens({ path }: { path: string }) {
+  const group = contextScreens[path];
+  if (!group) return null;
+  return <section className="us-section us-wrap us-screen-section" aria-labelledby="us-app-screens-title">
+    <SectionHeading eyebrow="Inside the app" titleId="us-app-screens-title" title={group.title}><p>These are app screens, not live account details. Select a screen to view it at full size. Buy through DentaSmart login on the website, then download the app for iOS or Android.</p></SectionHeading>
+    <div className="us-context-screens">{group.screens.map(screenKey => <ScreenFigure key={screenKey} screenKey={screenKey} />)}</div>
+  </section>;
 }
 
 function AssessmentDetail({ index }: { index: number }) {
@@ -133,7 +189,7 @@ function HomeBody() {
   return <><section className="us-section us-wrap"><SectionHeading eyebrow="What you get" title="Understand your teeth and compare the dentist’s fee."><p>One U.S. membership brings app support and network access together. You can also choose Personal AI Dentist on its own.</p></SectionHeading><div className="us-topic-cards">
     <Link href="/us/benefit-plan/" className="us-card"><h3>DentaSmart Benefits Plan</h3><p>Personal AI Dentist plus the Nationwide Discounted Dental Network. See the included app benefits and how participating dentists’ discounted fees work.</p><span className="us-text-link">Explore Benefits Plan <ArrowRight size={16} aria-hidden="true" /></span></Link>
     <Link href="/us/affordable-dental-care/" className="us-card"><h3>Understand a treatment estimate</h3><p>Use Treatment Plan Review to understand submitted findings and treatment considerations before a conversation with your treating dentist.</p><span className="us-text-link">Make sense of proposed care <ArrowRight size={16} aria-hidden="true" /></span></Link>
-    <Link href="/" className="us-card"><Smartphone size={28} aria-hidden="true" /><h3>Explore Personal AI Dentist</h3><p>See the globally available app, or start Free Quick Check on iOS or Android. The standalone app has no dental discount network.</p><span className="us-text-link">Explore the app website <ArrowRight size={16} aria-hidden="true" /></span></Link></div></section>
+    <Link href={US_GLOBAL_APP_HREF} className="us-card"><Smartphone size={28} aria-hidden="true" /><h3>Explore Personal AI Dentist</h3><p>See the globally available app, or start Free Quick Check on iOS or Android. The standalone app has no dental discount network.</p><span className="us-text-link">Explore the app website <ArrowRight size={16} aria-hidden="true" /></span></Link></div></section>
     <section className="us-band"><div className="us-wrap us-split"><SectionHeading title="See how the membership fits the care you need."><p>DentaSmart Benefits Plan includes active Complete Care digital benefits and access to the Nationwide Discounted Dental Network.</p><PlanCta supporting /></SectionHeading><div className="us-card"><SavingsNote /><p className="us-small us-spaced">Confirm the office’s participation, treatment availability and exact fee before booking.</p><Link className="us-text-link" href="/us/compare-dental-costs/">Compare dental costs <ArrowRight size={16} aria-hidden="true" /></Link><Link className="us-text-link" href="/us/dental-discount-plan-vs-insurance/">Benefits Plan vs. dental insurance <ArrowRight size={16} aria-hidden="true" /></Link></div></div></section></>;
 }
 
@@ -258,7 +314,7 @@ export default function UsExperience() {
         {!isHome && <nav className="us-breadcrumb" aria-label="Breadcrumb"><Link href="/us/">United States</Link><span aria-hidden="true">/</span>{isPartner && page.path !== "/us/partners" && <><Link href="/us/partners/">Partners</Link><span aria-hidden="true">/</span></>}{partnerGroup && <><Link href={partnerGroup.href}>{partnerGroup.title}</Link><span aria-hidden="true">/</span></>}<span>{page.path.split("/").pop()?.replace(/-/g, " ")}</span></nav>}
         <p className="us-eyebrow">{eyebrowByPath[page.path] || (isPartner ? "DentaSmart partnerships" : "Compare dental insurance and membership")}</p><h1>{content.heading}</h1><p className="us-hero-intro">{content.intro}</p>
         <div className="us-actions"><Action href={content.primaryHref}>{content.primaryCta}</Action>{!isPartner && !isCalculator && !isJoin && !isDownload && <Action href="/us/download/" secondary>Start with the app</Action>}</div>
-        <p className="us-small us-spaced">U.S. bundle: Personal AI Dentist + Nationwide Discounted Dental Network. <Link className="us-inline-link" href="/">Explore the globally available standalone app.</Link></p>
+        <p className="us-small us-spaced">U.S. bundle: Personal AI Dentist + Nationwide Discounted Dental Network. <Link className="us-inline-link" href={US_GLOBAL_APP_HREF}>Explore the globally available standalone app.</Link></p>
       </div><AppVisual path={page.path} visualRole={content.visualRole} /></div></section>}
       <section className="us-answer-section us-wrap" aria-labelledby="us-answer-title"><div className="us-answer-card"><p className="us-eyebrow">A clear answer</p><h2 id="us-answer-title">{content.answerTitle}</h2><p>{content.answer}</p></div></section>
       {!isCalculator && <ThreeSteps content={content} path={page.path} />}
@@ -274,6 +330,7 @@ export default function UsExperience() {
       {isJoin && <JoinBody />}
       {isPartner && <PartnerBody content={content} path={page.path} />}
       {isCalculator && <><UsCostComparison /><ThreeSteps content={content} path={page.path} /></>}
+      <ContextScreens path={page.path} />
       <section className="us-section us-wrap us-faq-section" aria-labelledby="us-faq-title"><div><p className="us-eyebrow">Before you decide</p><h2 id="us-faq-title">{page.path === "/us/faqs" ? "Benefits Plan FAQs" : "Questions about this next step"}</h2>{page.path !== "/us/faqs" && <Link href="/us/faqs/" className="us-text-link">Read all Benefits Plan FAQs <ArrowRight size={16} aria-hidden="true" /></Link>}</div><FaqList items={faqs} /></section>
       <section className="us-final-section"><div className="us-wrap"><div className="us-final-card"><h2>{content.payoffTitle}</h2><p>{content.payoff}</p><div className="us-actions"><Action href={content.primaryHref}>{content.primaryCta}</Action></div><div className="us-actions"><Action href="/us/compare-dental-costs/" secondary>Use the cost calculator</Action><Action href="/us/download/" secondary>Download the app</Action></div></div><SafetyNote /></div></section>
     </main>

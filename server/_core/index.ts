@@ -16,6 +16,7 @@ import { resolveRedirect } from "../redirectCache";
 import { isKnownRoute } from "../knownRoutes";
 import { upsertNotFoundHit } from "../notFoundDb";
 import { getAppDownloadRedirectTarget } from "../appRedirect";
+import { registerUsRegionEndpoint } from "../usRegion";
 
 export interface NotFoundMiddlewareDependencies {
   isKnownRoute?: typeof isKnownRoute;
@@ -93,6 +94,8 @@ async function startServer() {
   registerStorageProxy(app);
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
+
+  registerUsRegionEndpoint(app);
 
   // ─── Server-side Redirects (DB-backed) ───────────────────────────────
   // Primary source: DB table `redirects`, cached in-process (1-hour TTL).

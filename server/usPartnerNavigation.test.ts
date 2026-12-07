@@ -165,7 +165,7 @@ const mainLinks = [
   { href: "/us/download/", label: "Download app" },
   { href: "/us/how-it-works/", label: "How it works" },
   { href: "/us/faqs/", label: "FAQs" },
-  { href: "/", label: "Explore App" },
+  { href: "/?view=app", label: "Explore App" },
   { href: "/us/partners/", label: "Partners" },
 ];
 function mainNavigation(runner: HookRunner, surface: Surface) {
@@ -359,7 +359,7 @@ describe("U.S. Partners navigation contract", () => {
     const runner = new HookRunner().render();
     const nodes = elements(runner.tree);
     const hrefs = nodes.filter(e => e.type === "a").map(e => e.props.href);
-    for (const href of ["/us/", "/us/benefit-plan/", "/us/pricing/", "/us/compare-dental-costs/", "/us/download/", "/us/how-it-works/", "/us/faqs/", "/", US_BENEFITS_LOGIN_URL]) expect(hrefs).toContain(href);
+    for (const href of ["/us/", "/us/benefit-plan/", "/us/pricing/", "/us/compare-dental-costs/", "/us/download/", "/us/how-it-works/", "/us/faqs/", "/?view=app", US_BENEFITS_LOGIN_URL]) expect(hrefs).toContain(href);
     expect(nodes.filter(e => e.type === RegionSelector)).toHaveLength(2);
     expect(nodes.find(e => e.props.className === "us-brand")?.props.href).toBe("/us/");
     expect(nodes.find(e => e.type === "img")?.props).toMatchObject({ src: "/images/logo.png", alt: "DentaSmart", width: "178", height: "50" });

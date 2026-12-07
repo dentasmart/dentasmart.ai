@@ -555,3 +555,16 @@
 @media (max-width: 479px) {
   .us-experience .us-benefit-selector-compact .us-selected-price { grid-template-columns: 1fr; gap: 12px; }
 }
+
+/* Keep actual app screens intact; a native image link provides a readable full-size view. */
+.us-experience .us-screen-link { display: block; border-radius: 22px; cursor: zoom-in; }
+.us-experience .us-screen-link:focus-visible { outline: 3px solid var(--us-teal); outline-offset: 5px; }
+.us-experience .us-app-screen figcaption > span { display: flex; align-items: flex-start; gap: 6px; }
+.us-experience .us-app-screen figcaption > span svg { flex-shrink: 0; margin-top: 3px; }
+.us-experience .us-context-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 850px; margin-inline: auto; }
+.us-experience .us-context-screens .us-app-screen { width: min(100%, 300px); justify-self: center; }
+.us-experience .us-context-screens .us-app-screen figcaption > span { font-size: 1rem; }
+.us-experience .us-context-screens .us-app-screen figcaption p { font-size: .875rem; }
+@media (max-width: 639px) {
+  .us-experience .us-context-screens { grid-template-columns: 1fr; gap: 38px; }
+}
