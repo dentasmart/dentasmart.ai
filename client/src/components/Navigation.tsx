@@ -15,6 +15,7 @@ import { trackConversionEvent } from "@/lib/analytics";
 import { getBreadcrumbs } from "@shared/breadcrumbs";
 import { oralHealthHubArticlesAnchorEvent, oralHealthHubArticlesHref } from "@shared/oralHealthHub";
 import { brand } from "@shared/facts";
+import { getJourneyHomeHref } from "@/lib/usSiteContext";
 
 // Mega-menu category structure - scalable for future hubs
 const megaMenuCategories = [
@@ -87,6 +88,7 @@ export default function Navigation() {
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const [location] = useLocation();
+  const homeHref = getJourneyHomeHref();
 
   const navTransition: Transition = shouldReduceMotion
     ? { duration: 0 }
@@ -153,7 +155,7 @@ export default function Navigation() {
   }, [isOpen, megaMenuOpen]);
 
   const navItems = [
-    { label: "Home", href: "/" },
+    { label: "Home", href: homeHref },
     { label: "How It Works", href: "/how-it-works/" },
     { label: "Features", href: "/features/" },
     { label: "Pricing", href: "/pricing/" },
@@ -210,7 +212,7 @@ export default function Navigation() {
       >
         <div className="container flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link href="/" className="flex flex-none flex-col items-center gap-1 group z-50 relative">
+          <Link href={homeHref} className="flex flex-none flex-col items-center gap-1 group z-50 relative">
             <img
               src="/images/logo.png"
               alt="DentaSmart Logo"
@@ -471,7 +473,7 @@ export default function Navigation() {
                       <BreadcrumbPage className="max-w-[12rem] truncate sm:max-w-[20rem]">{item.name}</BreadcrumbPage>
                     ) : (
                       <BreadcrumbLink asChild className="whitespace-nowrap text-teal-800 hover:text-teal-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 rounded-sm">
-                        <Link href={item.url}>{item.name}</Link>
+                        <Link href={item.url === "/" ? homeHref : item.url}>{item.name}</Link>
                       </BreadcrumbLink>
                     )}
                   </BreadcrumbItem>

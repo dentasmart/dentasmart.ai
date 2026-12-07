@@ -166,8 +166,8 @@ export default function Home() {
                   <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80px] sm:w-[100px] h-[22px] sm:h-[28px] bg-stone-900 rounded-b-2xl z-20" />
                   <div className="relative aspect-[9/19.5] overflow-hidden bg-white">
                     <picture>
-                      <source type="image/webp" srcSet="/manus-storage/dentasmart-app-oral-health-score_ef84a3c3.webp" />
-                      <img src="/manus-storage/dentasmart-app-oral-health-score_ef84a3c3.webp" decoding="async" alt="DentaSmart Oral Health Score screen with a score summary and report details" className="w-full h-full object-cover object-top" loading="eager" fetchPriority="high" width="1080" height="2337" />
+                      <source type="image/webp" srcSet="https://dentasmart.ai/manus-storage/dentasmart-app-oral-health-score_ef84a3c3.webp" />
+                      <img src="https://dentasmart.ai/manus-storage/dentasmart-app-oral-health-score_ef84a3c3.webp" decoding="async" alt="DentaSmart Oral Health Score screen with a score summary and report details" className="w-full h-full object-cover object-top" loading="eager" fetchPriority="high" width="1080" height="2337" />
                     </picture>
                   </div>
                 </div>

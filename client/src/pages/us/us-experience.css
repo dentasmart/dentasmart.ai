@@ -440,3 +440,66 @@
   .us-experience .us-calc-inputs > .us-small:first-child { padding: 16px; }
   .us-experience .us-calc-table { padding: 16px; }
 }
+
+/* One U.S. bundle beside the globally available standalone app. */
+.us-experience .us-utility-nav { border-top: 1px solid #eef3f3; background: #f7fcfc; }
+.us-experience .us-utility-nav > .us-wrap { display: flex; justify-content: flex-end; align-items: center; gap: 24px; }
+.us-experience .us-utility-nav a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--us-teal); font-size: .76rem; }
+.us-experience .us-utility-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.us-experience .us-pricing-hero { padding-block: 42px 56px; }
+.us-experience .us-pricing-hero h1 { font-size: clamp(2.2rem, 3.6vw, 3.35rem); }
+.us-experience .us-pricing-hero > .us-wrap > .us-hero-intro { max-width: 950px; margin-top: 18px; }
+.us-experience .us-pricing-choice-row { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); gap: 26px; align-items: stretch; margin-top: 34px; }
+.us-experience .us-pricing-choice { min-width: 0; padding: 34px; border: 1px solid var(--us-rule); border-radius: 26px; background: #fff; display: flex; flex-direction: column; align-items: stretch; }
+.us-experience .us-pricing-choice-featured { border: 2px solid var(--us-teal); box-shadow: 0 12px 36px #0077840b; }
+.us-experience .us-pricing-choice > .us-eyebrow { margin-bottom: 12px; }
+.us-experience .us-pricing-choice h2 { font-size: clamp(1.7rem, 2.5vw, 2.25rem); margin-bottom: 17px; }
+.us-experience .us-pricing-choice > p { font-size: .91rem; }
+.us-experience .us-product-pair { color: var(--us-ink); font-weight: 500; }
+.us-experience .us-product-pair span { color: var(--us-teal); padding-inline: 4px; }
+.us-experience .us-benefit-selector { margin-top: 24px; }
+.us-experience .us-price-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.us-experience .us-price-controls fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.us-experience .us-price-controls legend { font-size: .8rem; font-weight: 500; margin-bottom: 9px; }
+.us-experience .us-segmented { display: flex; gap: 4px; background: #eff5f5; padding: 4px; border-radius: 14px; border: 1px solid #d2e1e2; }
+.us-experience .us-segmented label { display: flex; flex: 1 1 0; cursor: pointer; min-width: 0; }
+.us-experience .us-segmented input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.us-experience .us-segmented span { display: flex; align-items: center; justify-content: center; min-height: 44px; width: 100%; padding: 9px 10px; border-radius: 10px; font-size: .83rem; font-weight: 500; color: var(--us-muted); }
+.us-experience .us-segmented input:checked + span { color: #fff; background: var(--us-teal); box-shadow: 0 3px 9px #00778415; }
+.us-experience .us-segmented input:focus-visible + span { outline: 3px solid var(--us-teal); outline-offset: 3px; }
+.us-experience .us-selected-price { margin-block: 22px; border-top: 1px solid #d8e9ea; padding-top: 20px; }
+.us-experience .us-selected-price .us-offer-heading { min-height: auto; display: flex; align-items: baseline; justify-content: space-between; gap: 18px; }
+.us-experience .us-selected-price .us-offer-heading > span { margin: 0; }
+.us-experience .us-selected-price .us-price { margin-block: 13px 14px; }
+.us-experience .us-selected-price .us-offer-commitment { color: var(--us-ink); font-weight: 500; }
+.us-experience .us-selected-price > p:not(.us-price) { font-size: .87rem; }
+.us-experience .us-selected-price .us-offer-members { margin-top: 7px; }
+.us-experience .us-benefit-selector > .us-button { width: 100%; }
+.us-experience .us-selection-note { margin-top: 14px; font-size: .79rem; }
+.us-experience .us-pricing-choice .us-check-list { margin-block: 22px 18px; padding-top: 12px; border-top: 1px solid var(--us-rule); }
+.us-experience .us-pricing-choice .us-check-list li { font-size: .83rem; padding-block: 10px; }
+.us-experience .us-pricing-choice .us-small { font-size: .79rem; }
+.us-experience .us-pricing-choice .us-small a { color: var(--us-teal); text-decoration: underline; text-underline-offset: 3px; }
+.us-experience .us-app-price-summary { margin-top: 24px; }
+.us-experience .us-app-price-summary > p { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-block: 13px; border-bottom: 1px solid #e2eaea; font-size: .84rem; }
+.us-experience .us-app-price-summary strong { color: var(--us-ink); font-weight: 500; }
+.us-experience .us-app-price-summary span { text-align: right; flex: 0 0 auto; }
+.us-experience .us-pricing-choice > .us-actions { margin-top: auto; padding-top: 12px; }
+.us-experience .us-pricing-choice > .us-actions .us-button { width: 100%; }
+.us-experience .us-topic-cards .us-text-link { margin-top: auto; padding-top: 18px; }
+.us-experience .us-footer-brand p { max-width: 350px; }
+@media (max-width: 1023px) {
+  .us-experience .us-pricing-choice-row { gap: 20px; }
+  .us-experience .us-pricing-choice { padding: 26px; }
+  .us-experience .us-price-controls { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 767px) {
+  .us-experience .us-utility-nav > .us-wrap { justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .us-experience .us-utility-nav a { font-size: .69rem; }
+  .us-experience .us-pricing-hero { padding-block: 30px 42px; }
+  .us-experience .us-pricing-choice-row { grid-template-columns: 1fr; margin-top: 28px; }
+  .us-experience .us-pricing-choice { padding: 25px; }
+  .us-experience .us-pricing-choice h2 { font-size: 1.85rem; }
+  .us-experience .us-segmented span { font-size: .86rem; }
+  .us-experience .us-app-price-summary > p { gap: 12px; font-size: .79rem; }
+}

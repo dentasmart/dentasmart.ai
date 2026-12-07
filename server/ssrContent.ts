@@ -18,13 +18,15 @@ import { listBlogPosts } from "./blogDb";
 import { staticRoutes } from "../shared/routes";
 import { oralHealthHubResourceGroups } from "../shared/oralHealthHub";
 import { brand } from "../shared/facts";
-import { US_PAGE_CONTENT, US_PARTNER_AUDIENCES } from "../shared/usPageContent";
+import { US_PAGE_CONTENT } from "../shared/usPageContent";
+import { US_PARTNER_GROUPS } from "../shared/usPartnerPages";
 import {
   getUsPage,
   isUsBenefitsPath,
   US_APP_ONLY_OFFERS,
   US_BENEFIT_NAME,
   US_BENEFIT_OFFERS,
+  US_BENEFITS_LOGIN_URL,
   US_CORE_FAQS,
   US_DIGITAL_BENEFITS,
   US_PLAN_DISCLOSURE,
@@ -68,14 +70,16 @@ function generateUsPageContent(path: string): string | null {
   const benefitDetails = showBenefits ? `
   <h2>${escapeHtmlText(US_BENEFIT_NAME)}</h2>
   <p>${escapeHtmlText(US_PLAN_SAVINGS)} ${escapeHtmlText(US_PLAN_SAVINGS_QUALIFIER)}</p>
-  <ul>${US_DIGITAL_BENEFITS.map((benefit) => `<li>${escapeHtmlText(benefit)}</li>`).join("")}</ul>` : "";
+  <ul>${US_DIGITAL_BENEFITS.map((benefit) => `<li>${escapeHtmlText(benefit)}</li>`).join("")}</ul>
+  <p>A licensed dentist reviews and approves assessment reports before delivery. Dr. Din replies are AI-generated and not individually dentist-reviewed. Reports are informational and do not replace an in-person dental exam.</p>` : "";
   const benefitPrices = showPrices ? `
-  <h2>Benefit Plan pricing</h2>
+  <h2>Benefits Plan pricing</h2>
   ${US_BENEFIT_OFFERS.map((offer) => `<section>
     <h3>${escapeHtmlText(offer.label)}: ${escapeHtmlText(offer.price)}${escapeHtmlText(offer.cadence)}</h3>
     <p>${escapeHtmlText(offer.commitment)}. ${escapeHtmlText(offer.total)}. ${escapeHtmlText(offer.members)}.</p>
-    <p>${escapeHtmlText(US_PLAN_DISCLOSURE)}. ${escapeHtmlText(US_PLAN_ELIGIBILITY)}</p>
-  </section>`).join("\n")}` : "";
+    ${offer.cadence === "/year" ? `<p>${escapeHtmlText(offer.price)} paid for the year.</p>` : ""}
+  </section>`).join("\n")}
+  <p>${escapeHtmlText(US_PLAN_DISCLOSURE)}. Treatment is paid separately. <a href="/us/faqs/">Read availability and membership FAQs</a>.</p>` : "";
   const appPrices = page.path === "/us/pricing" ? `
   <h2>Separate app-only options</h2>
   ${US_APP_ONLY_OFFERS.map((offer) => `<section>
@@ -87,53 +91,52 @@ function generateUsPageContent(path: string): string | null {
   const faqContent = faqs.length ? `
   <h2>Questions before you choose</h2>
   ${faqs.map((faq) => `<section><h3>${escapeHtmlText(faq.question)}</h3><p>${escapeHtmlText(faq.answer)}</p></section>`).join("\n")}` : "";
-  const joinReview = isJoin ? `
-  <section aria-labelledby="us-join-review">
-    <h2 id="us-join-review">Review your membership before payment</h2>
+  const joinSelection = isJoin ? `
+  <section id="plan-selection" aria-labelledby="us-plan-selection-title">
+    <h2 id="us-plan-selection-title">Choose Individual or Family, then Monthly or Yearly</h2>
     <p>Individual is for one person. Family includes up to four total people, including the account holder. Monthly billing is an annual plan with 12 payments.</p>
-    <p>Before any payment, the approved flow must check eligibility and provide Terms and Conditions, Privacy Policy, Consent and the DentaSmart Benefit Agreement for review and acceptance.</p>
-    <p>Due today, transaction currency, taxes, fees, renewal rules and the exact cancellation route are not verified here. No all-in charge is quoted.</p>
-    <p id="us-payment-preview">Web checkout is not connected in this staging preview. You cannot pay, enroll or activate a membership here.</p>
+    <p>Continue to the existing DentaSmart login to buy a Benefits Plan. Confirm eligibility and read the membership agreement, billing and cancellation terms before purchase. Dental treatment is paid separately.</p>
     <p>${escapeHtmlText(US_PLAN_DISCLOSURE)}. ${escapeHtmlText(US_PLAN_ELIGIBILITY)}</p>
-    <button type="button" data-us-payment-state="blocked" disabled aria-describedby="us-payment-preview">Continue to payment (not connected)</button>
+    <a href="${escapeHtmlText(US_BENEFITS_LOGIN_URL)}">Continue to login</a>
   </section>` : "";
 
+  const partnerGroups = US_PARTNER_GROUPS.filter(group => page.path === "/us/partners" || page.path === group.href.replace(/\/$/, ""));
   const partnerContent = isPartner ? `
-    ${page.path === "/us/partners" ? `<h2>Choose who you serve</h2><nav>${US_PARTNER_AUDIENCES.map(item => `<section><h3><a href="${escapeHtmlText(item.href)}">${escapeHtmlText(item.title)}</a></h3><p>${escapeHtmlText(item.text)}</p></section>`).join("")}</nav>` : ""}
+    ${partnerGroups.map(group => `<section><h2><a href="${escapeHtmlText(group.href)}">${escapeHtmlText(group.title)}</a></h2><p>${escapeHtmlText(group.description)}</p><nav>${group.items.map(item => `<section><h3><a href="${escapeHtmlText(item.href)}">${escapeHtmlText(item.title)}</a></h3><p>${escapeHtmlText(item.description)}</p></section>`).join("")}</nav></section>`).join("")}
     ${(content.sections || []).map(section => `<section><h2>${escapeHtmlText(section.title)}</h2><p>${escapeHtmlText(section.text)}</p></section>`).join("")}
     <section id="partner-discussion"><h2>Discuss a partnership</h2><p>Tell us your organization type, locations, current benefit or care model, and the use case you want to explore. Scope costs, responsibilities, consent and operational checks before rollout.</p><a href="mailto:support@dentasmart.ai?subject=DentaSmart%20partnership%20discussion">Email the DentaSmart team</a><p>Opens your email app only. No submission form. Do not email patient names, records, images or health information.</p><p>A discussion does not activate a partnership, enroll members or join a clinic to the discount network.</p></section>` : "";
-  const calculatorContent = isCalculator ? `<section id="cost-calculator"><h2>One-year entered cost subtotals</h2><p>Enable JavaScript to use the local calculator. Inputs are temporary and are not sent, saved or added to the URL.</p><p>Insurance subtotal = full annual premiums + patient treatment estimate after policy terms. Benefit Plan subtotal = annual membership cost + confirmed participating-office treatment quote for the same people and care.</p><p>Individual: $150 paid annually or $15/month for 12 payments ($180 total). Family: $300 paid annually or $30/month for 12 payments ($360 total). Family includes up to four total people, including the account holder. Monthly billing is an annual commitment. Treatment is separate.</p><p>Organization contributions split premiums and membership between employer and members; treatment stays member-paid in this limited comparison. No self-funded claim forecast, coverage calculation, assumed care reduction or guaranteed savings. Taxes, processing fees and other charges outside the inputs are not included.</p><p>An eligibility declaration does not verify enrollment eligibility. The Benefit Plan is unavailable outside eligible U.S. locations, including Vermont, Utah and Washington.</p><a href="/us/join/">Review Benefit Plan choices</a><a href="/us/partners/">Discuss an organization proposal</a></section>` : "";
+  const calculatorContent = isCalculator ? `<section id="cost-calculator"><h2>One-year entered cost subtotals</h2><p>Enable JavaScript to use the local calculator. Inputs are temporary and are not sent, saved or added to the URL.</p><p>Insurance subtotal = full annual premiums + patient treatment estimate after policy terms. Benefits Plan subtotal = annual membership cost + confirmed participating-office treatment quote for the same people and care.</p><p>Individual: $150 paid annually or $15/month for 12 payments ($180 total). Family: $300 paid annually or $30/month for 12 payments ($360 total). Family includes up to four total people, including the account holder. Monthly billing is an annual commitment. Treatment is separate.</p><p>Organization contributions split premiums and membership between employer and members; treatment stays member-paid in this limited comparison. No self-funded claim forecast, coverage calculation, assumed care reduction or guaranteed savings. Taxes, processing fees and other charges outside the inputs are not included.</p><p>An eligibility declaration does not verify enrollment eligibility. Confirm eligibility before purchase.</p><a href="/us/join/">Compare Benefits Plan choices</a><a href="/us/partners/">Discuss an organization proposal</a></section>` : "";
   const calculatorLink = ["/us/pricing", "/us/dental-discount-plan-vs-insurance"].includes(page.path) || isPartner ? `<section><h2>Compare known dental costs</h2><p>Compare full annual premiums and the estimated patient share with membership and a confirmed participating-office quote for the same people and care. The tool does not decide coverage or promise savings.</p><a href="/us/compare-dental-costs/">Use the dental cost calculator</a></section>` : "";
+  const insuranceComparison = page.path === "/us/dental-discount-plan-vs-insurance" || isCalculator ? `
+  <section><h2>What insurance and membership pay for</h2><p>Dental insurance may pay for eligible covered care under the policy. Premiums, deductibles, covered services, annual limits and your share of treatment costs depend on that policy.</p><p>${escapeHtmlText(US_BENEFIT_NAME)} provides app reports and access to discounted fees at participating dentists. Members pay treatment costs directly; membership does not pay claims or reimburse treatment. Compare quotes for the same care. Discounts may not combine with insurance, and membership price alone is not a reason to cancel a policy.</p></section>` : "";
 
   return `
 <article>
   <p>${escapeHtmlText(brand.productName)} · ${escapeHtmlText(brand.tagline)}</p>
   <h1>${escapeHtmlText(page.heading)}</h1>
   <p>${escapeHtmlText(page.intro)}</p>
-  <p>${escapeHtmlText(US_PLAN_DISCLOSURE)}. ${escapeHtmlText(US_PLAN_ELIGIBILITY)}</p>
-  <p>Staging preview. Benefit Plan enrollment and participating-dentist ZIP lookup are not available here.</p>
   <section><h2>${escapeHtmlText(content.answerTitle)}</h2><p>${escapeHtmlText(content.answer)}</p></section>
   <h2>Your next steps</h2>
-  <ol aria-label="Benefit Plan joining steps">${content.steps.map((step) => `<li><h3>${escapeHtmlText(step.title)}</h3><p>${escapeHtmlText(step.text)}</p></li>`).join("")}</ol>
+  <ol aria-label="Benefits Plan joining steps">${content.steps.map((step) => `<li><h3>${escapeHtmlText(step.title)}</h3><p>${escapeHtmlText(step.text)}</p></li>`).join("")}</ol>
   ${benefitDetails}
   ${benefitPrices}
   ${appPrices}
-  ${joinReview}
+  ${joinSelection}
   ${partnerContent}
   ${calculatorContent}
   ${calculatorLink}
+  ${insuranceComparison}
   ${faqContent}
   <section><h2>${escapeHtmlText(content.payoffTitle)}</h2><p>${escapeHtmlText(content.payoff)}</p></section>
-  ${!isJoin && !isPartner && !isCalculator ? `<section aria-label="Choose a Benefit Plan">
-    <p>${escapeHtmlText(US_PLAN_DISCLOSURE)}. ${escapeHtmlText(US_PLAN_ELIGIBILITY)}</p>
-    <a href="/us/join/">Choose your plan</a>
-    <p>Web checkout is not connected in this staging preview.</p>
+  ${!isJoin && !isPartner && !isCalculator ? `<section aria-label="Buy Benefits Plan">
+    <a href="${escapeHtmlText(US_BENEFITS_LOGIN_URL)}">Buy Benefits Plan</a>
   </section>` : ""}
+  <p>The U.S. ${escapeHtmlText(US_BENEFIT_NAME)} bundles Complete Care app benefits with access to participating dentists’ discounted fees. The standalone Personal AI Dentist app is available internationally without the dental discount network.</p>
   <nav aria-label="U.S. information">
     <a href="/us/benefit-plan/">${escapeHtmlText(US_BENEFIT_NAME)}</a> |
     <a href="/us/pricing/">U.S. pricing</a> |
-    <a href="/us/find-a-dentist/">Participating-dentist information</a> |
     <a href="/us/faqs/">U.S. FAQs</a> |
+    <a href="/">Personal AI Dentist</a> |
     <a href="/us/download/">App download</a> |
     <a href="/us/partners/">Partners</a> |
     <a href="/us/compare-dental-costs/">Dental cost calculator</a>

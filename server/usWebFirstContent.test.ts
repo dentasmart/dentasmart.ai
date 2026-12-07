@@ -1,11 +1,13 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { US_PAGE_CONTENT } from "../shared/usPageContent";
-import { US_PAGES, US_CORE_FAQS } from "../shared/usBenefits";
+import { US_BENEFITS_LOGIN_URL, US_PAGES, US_CORE_FAQS } from "../shared/usBenefits";
+vi.mock("./blogDb", () => ({ listBlogPosts: vi.fn().mockResolvedValue({ posts: [], total: 0 }) }));
+import { resolveSSRContent } from "./ssrContent";
 const source = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 describe("brand-aligned web-first U.S. copy", () => {
-  it("has exactly the fifteen registered page owners", () => {
+  it("has exactly the twenty-three registered page owners", () => {
     expect(Object.keys(US_PAGE_CONTENT)).toEqual(US_PAGES.map(p => p.path));
     expect(US_CORE_FAQS).toHaveLength(23);
   });
@@ -25,8 +27,11 @@ describe("brand-aligned web-first U.S. copy", () => {
     expect(content.answer).toMatch(/DentaSmart/);
     expect(content.payoff).toBeTruthy();
     expect(content.primaryHref).not.toMatch(/apps\.apple|play\.google|create-saas/);
-    const expected = page.path.startsWith("/us/partners") ? "#partner-discussion" : page.path === "/us/compare-dental-costs" ? "#cost-calculator" : page.path === "/us/join" ? "/us/join/#plan-selection" : "/us/join/";
-    expect(content.primaryHref).toBe(expected);
+    if (page.path.startsWith("/us/partners")) expect(content.primaryHref).toBe("#partner-discussion");
+    else if (page.path === "/us/compare-dental-costs") expect(content.primaryHref).toBe("#cost-calculator");
+    else if (page.path === "/us/download") expect(content.primaryHref).toBe("#app-stores");
+    else expect([US_BENEFITS_LOGIN_URL, "/us/join/", "/us/join/#plan-selection", "#plan-selection"]).toContain(content.primaryHref);
+    expect(JSON.stringify(content)).not.toMatch(/staging|checkout.{0,20}not connected|(?:payment|enrollment|purchase).{0,30}(?:unavailable|disabled)|Check my ZIP/i);
   });
   it("renders the same answer, steps, FAQs and payoff contract on every route", () => {
     const ui=source("client/src/pages/us/UsExperience.tsx");
@@ -47,14 +52,15 @@ describe("brand-aligned web-first U.S. copy", () => {
     for (const token of ["poppins", "#21b9c6", "#232020", "#d2d9d9", "#ffffff"]) expect(css).toContain(token);
     expect(css).not.toContain("#17333b");
   });
-  it("keeps plan choice local and makes the final payment continuation unavailable", () => {
+  it("continues through shared login without collecting credentials or inventing checkout calls", async () => {
     const ui=source("client/src/pages/us/UsExperience.tsx");
-    expect(ui).toContain('useState<BenefitOffer["id"] | null>(null)');
-    expect(ui).toContain('name="benefit-plan"');
-    expect(ui).toContain("disabled={!selected}");
-    expect(ui).toContain('disabled aria-describedby="web-checkout-status"');
-    expect(ui).toContain("Web checkout is not connected in this staging preview. No payment or enrollment is made.");
-    expect(ui).toContain("setReviewedId(null)");
+    expect(ui).toContain("US_BENEFITS_LOGIN_URL");
+    expect(ui).not.toMatch(/Check my ZIP|function ZipCheck|data-us-payment-state|web-checkout-status|staging preview/i);
     expect(ui).not.toMatch(/fetch\(|\.useMutation\(|localStorage|sessionStorage|document\.cookie|create-saas-account|type="(?:email|password)"/);
+    const html=(await resolveSSRContent("/us/join/"))!.html;
+    const purchaseLinks=[...html.matchAll(/<a href="([^"]+)">(?:Continue to login|Buy Benefits Plan)<\/a>/g)];
+    expect(purchaseLinks.length).toBeGreaterThan(0);
+    for (const [, href] of purchaseLinks) expect(href).toBe(US_BENEFITS_LOGIN_URL.replace(/&/g, "&amp;"));
+    expect(html).not.toMatch(/<form\b|<input\b|data-us-payment-state|<button\b[^>]*disabled|payment.success|membership.activated/i);
   });
 });

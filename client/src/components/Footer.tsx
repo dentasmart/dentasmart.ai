@@ -3,8 +3,11 @@ import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 import { trackAppDownload, getAppStoreUrl, openConsentPreferences } from "@/lib/analytics";
 import { brand } from "@shared/facts";
 import { RegionSelector } from "@/components/us/RegionSelector";
+import { getJourneyHomeHref } from "@/lib/usSiteContext";
 
 export default function Footer() {
+  const homeHref = getJourneyHomeHref();
+
   return (
     <footer className="bg-[#E6F4F6] text-black py-12 border-t border-primary/10">
       <div className="container px-4 mx-auto">
@@ -13,10 +16,12 @@ export default function Footer() {
           {/* Brand Block — left, spans 4 columns */}
           <div className="lg:col-span-4 space-y-6">
             <div className="flex flex-col items-center gap-4 w-fit">
-              <img loading="lazy" src="/images/logo.png"
-                alt="DentaSmart Logo"
-                className="h-12 w-auto"
-              />
+              <Link href={homeHref} aria-label={homeHref === "/us/" ? "DentaSmart United States home" : "DentaSmart home"}>
+                <img loading="lazy" src="/images/logo.png"
+                  alt="DentaSmart Logo"
+                  className="h-12 w-auto"
+                />
+              </Link>
               <p className="text-xl font-light tracking-wide text-black">
                 {brand.tagline}
               </p>
@@ -24,6 +29,11 @@ export default function Footer() {
 
             <div className="max-w-xs" data-region-selector="global-footer">
               <RegionSelector />
+              {homeHref === "/us/" && (
+                <Link href={homeHref} className="inline-flex min-h-11 items-center text-sm font-medium text-black underline underline-offset-4 hover:text-primary">
+                  Back to U.S. site
+                </Link>
+              )}
             </div>
 
             <div className="space-y-4 max-w-sm">
@@ -58,6 +68,11 @@ export default function Footer() {
             <div>
               <p className="font-semibold text-black mb-5 tracking-wide text-base">Product</p>
               <ul className="space-y-3">
+                <li>
+                  <Link href="/features/" className="text-black hover:text-primary transition-colors font-light text-sm">
+                    Explore Personal AI Dentist
+                  </Link>
+                </li>
                 <li>
                   <Link href="/how-it-works/" className="text-black hover:text-primary transition-colors font-light text-sm">
                     How It Works
@@ -112,6 +127,11 @@ export default function Footer() {
             <div>
               <p className="font-semibold text-black mb-5 tracking-wide text-base">Dental Costs</p>
               <ul className="space-y-3">
+                <li>
+                  <Link href="/us/compare-dental-costs/" className="text-black hover:text-primary transition-colors font-light text-sm">
+                    Dental cost calculator
+                  </Link>
+                </li>
                 <li>
                   <Link href="/dental-costs/" className="text-black hover:text-primary transition-colors font-light text-sm">
                     Cost Guide Hub

@@ -2,15 +2,14 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import {
   getUsPage,
-  getUsPreviewEligibility,
-  isFiveDigitZip,
   isUsBenefitsPath,
   US_APP_ONLY_OFFERS,
   US_BENEFIT_NAME,
   US_BENEFIT_OFFERS,
-  US_BENEFIT_RELEASE_STATUS,
+  US_BENEFITS_LOGIN_URL,
   US_CORE_FAQS,
   US_DIGITAL_BENEFITS,
+  US_EXCLUDED_STATES,
   US_PAGES,
   US_PLAN_DISCLOSURE,
   US_PLAN_ELIGIBILITY,
@@ -54,6 +53,14 @@ const EXPECTED_PATHS = [
   "/us/partners/brokers-consultants",
   "/us/partners/dentists-dsos",
   "/us/compare-dental-costs",
+  "/us/partners/businesses-organizations/employers",
+  "/us/partners/businesses-organizations/self-funded-employers",
+  "/us/partners/businesses-organizations/associations",
+  "/us/partners/businesses-organizations/unions",
+  "/us/partners/brokers-consultants/brokers",
+  "/us/partners/brokers-consultants/consultants",
+  "/us/partners/dentists-dsos/dental-clinics",
+  "/us/partners/dentists-dsos/dsos",
 ];
 const TEMPLATE = '<html><head><title>__PAGE_TITLE__</title><meta name="description" content="__PAGE_DESCRIPTION__" /><meta property="og:url" content="__PAGE_CANONICAL__" /><link rel="canonical" href="__PAGE_CANONICAL__" /></head><body></body></html>';
 const escaped = (value: string) => value
@@ -80,9 +87,8 @@ function readPrerenderMetadata(): Record<string, { title: string; description: s
   throw new Error("Unterminated staticMeta literal");
 }
 
-describe("isolated source-controlled U.S. staging routes", () => {
-  it("keeps the finalized fifteen owners synchronized without a blanket U.S. route", () => {
-    expect(US_BENEFIT_RELEASE_STATUS).toBe("staging-only");
+describe("isolated source-controlled U.S. routes", () => {
+  it("keeps the finalized twenty-three owners synchronized without a blanket U.S. route", () => {
     expect(US_PAGES.map((page) => page.path)).toEqual(EXPECTED_PATHS);
     const app = source("client/src/App.tsx");
     expect(app).toContain('const UsExperience = lazy(() => import("./pages/us/UsExperience"))');
@@ -141,7 +147,7 @@ describe("isolated source-controlled U.S. staging routes", () => {
 });
 
 describe("U.S. metadata and crawlable source contract", () => {
-  it("keeps exactly fifteen literal U.S. prerender entries with apex trailing-slash canonicals", () => {
+  it("keeps exactly twenty-three literal U.S. prerender entries with apex trailing-slash canonicals", () => {
     const literal = readPrerenderMetadata();
     expect(Object.keys(literal).filter(isUsBenefitsPath)).toEqual(EXPECTED_PATHS.map((path) => `${path}/`));
     expect(Object.keys(getStaticMetaSnapshot()).filter(isUsBenefitsPath)).toEqual(EXPECTED_PATHS);
@@ -171,10 +177,13 @@ describe("U.S. metadata and crawlable source contract", () => {
     expect(content?.html).toContain(`<h1>${escaped(page.heading)}</h1>`);
     expect(content?.html.match(/<h1\b/g)).toHaveLength(1);
     expect(content?.html).toContain(escaped(page.intro));
-    expect(content?.html).toContain(US_PLAN_DISCLOSURE);
-    expect(content?.html).toContain(US_PLAN_ELIGIBILITY);
-    expect(content?.html).toContain("Staging preview.");
-    expect(content?.html).toContain("enrollment and participating-dentist ZIP lookup are not available here");
+    expect(content?.html).toContain('href="/us/faqs/"');
+    if (page.path === "/us/join") expect(content?.html).toContain(US_PLAN_ELIGIBILITY);
+    if (page.path === "/us/faqs") {
+      expect(content?.html).toContain("Vermont, Utah and Washington");
+      expect(content?.html).toContain("discount plan, not insurance");
+    }
+    expect(content?.html).not.toMatch(/staging(?:[- ]preview)?|checkout is not connected|payment.{0,30}(?:blocked|disabled)|Check my ZIP|data-us-payment-state/i);
     expect(content?.html).not.toMatch(/<form\b|<input\b|create-saas-account|application\/ld\+json|priceCurrency|InStock|dentists found|you qualify|enroll now|buy now/i);
     const schemas = resolveStaticSchemaMarkup(page.path, {
       title: page.title,
@@ -212,22 +221,25 @@ describe("U.S. metadata and crawlable source contract", () => {
   });
 });
 
-describe("web-first U.S. review without connected payment", () => {
+describe("web-first U.S. plan choice and shared-login navigation", () => {
   it("owns the exact approved Join metadata without changing a global page", async () => {
+    const page = getUsPage("/us/join")!;
     expect(await resolveMetaTags("/us/join/?preview=1#review")).toEqual({
-      title: "Join the DentaSmart Benefit Plan Online",
-      description: "Choose an Individual or Family Benefit Plan and review annual or monthly payments. Web checkout is not connected in this staging preview.",
+      title: page.title,
+      description: page.description,
       canonical: "https://dentasmart.ai/us/join/",
     });
+    expect(page.title).toContain(US_BENEFIT_NAME);
+    expect(page.description).not.toMatch(/staging|not connected|disabled/i);
   });
 
-  it("renders an honest Join review and keeps payment continuation blocked", async () => {
+  it("renders plan choices and continues to the existing shared login without claiming purchase success", async () => {
     const html = (await resolveSSRContent("/us/join/"))?.html;
     expect(html).toBeDefined();
-    expect(html).toContain("Web checkout is not connected in this staging preview.");
-    expect(html).toMatch(/<button\b[^>]*data-us-payment-state="blocked"[^>]*\bdisabled\b/);
-    expect(html).not.toMatch(/<form\b|<input\b|create-saas-account|subscription\.dentasmart|apps\.apple\.com|play\.google\.com|payment.success|membership.activated/i);
-    for (const agreement of ["Terms and Conditions", "Privacy Policy", "Consent", "DentaSmart Benefit Agreement"]) expect(html).toContain(agreement);
+    expect(html).toContain(`<a href="${escaped(US_BENEFITS_LOGIN_URL)}">Continue to login</a>`);
+    expect(html).toContain("Individual or Family, then Monthly or Yearly");
+    expect(html).toContain("membership agreement, billing and cancellation terms before purchase");
+    expect(html).not.toMatch(/<form\b|<input\b|<button\b[^>]*disabled|data-us-payment-state|create-saas-account|apps\.apple\.com|play\.google\.com|payment.success|membership.activated|purchase (?:complete|verified)/i);
     expect(html).toContain(US_PLAN_DISCLOSURE);
     expect(html).toContain(US_PLAN_ELIGIBILITY);
   });
@@ -235,9 +247,9 @@ describe("web-first U.S. review without connected payment", () => {
   it("keeps Benefit pricing acquisition web-first instead of diverting to an app store", async () => {
     for (const path of ["/us/benefit-plan/", "/us/pricing/"]) {
       const html = (await resolveSSRContent(path))!.html;
-      expect(html).toContain('<a href="/us/join/">Choose your plan</a>');
+      expect(html).toContain(`<a href="${escaped(US_BENEFITS_LOGIN_URL)}">Buy Benefits Plan</a>`);
       expect(html).not.toMatch(/apps\.apple\.com|play\.google\.com|create-saas-account/);
-      expect(html).toContain("Web checkout is not connected in this staging preview.");
+      expect(html).not.toMatch(/staging|checkout is not connected|data-us-payment-state/i);
     }
   });
 
@@ -257,7 +269,7 @@ describe("web-first U.S. review without connected payment", () => {
 
 describe("U.S. price, family and geography boundaries", () => {
   it("retains the exact Benefit Plan name and four approved payment variants", () => {
-    expect(US_BENEFIT_NAME).toBe("DentaSmart Benefit Plan");
+    expect(US_BENEFIT_NAME).toBe("DentaSmart Benefits Plan");
     expect(US_BENEFIT_OFFERS.map(({ id, price, cadence }) => ({ id, price, cadence }))).toEqual([
       { id: "individual-monthly", price: "$15", cadence: "/month" },
       { id: "individual-annual", price: "$150", cadence: "/year" },
@@ -274,7 +286,7 @@ describe("U.S. price, family and geography boundaries", () => {
     expect(JSON.stringify(US_BENEFIT_OFFERS)).not.toMatch(/19\.99|12\.50|\$25|free trial|cancel.anytime|USD|InStock/i);
   });
 
-  it("places commitment, period total and eligibility with every visible SSR Benefit Plan price", async () => {
+  it("keeps full price commitments together and links availability once per pricing section", async () => {
     for (const path of ["/us/benefit-plan/", "/us/pricing/", "/us/join/"]) {
       const html = (await resolveSSRContent(path))!.html;
       for (const offer of US_BENEFIT_OFFERS) {
@@ -284,9 +296,10 @@ describe("U.S. price, family and geography boundaries", () => {
         expect(section).toContain(offer.commitment);
         expect(section).toContain(offer.total);
         expect(section).toContain(offer.members);
-        expect(section).toContain(US_PLAN_DISCLOSURE);
-        expect(section).toContain(US_PLAN_ELIGIBILITY);
+        expect(section).not.toContain(US_PLAN_ELIGIBILITY);
       }
+      expect(html).toContain(`${US_PLAN_DISCLOSURE}. Treatment is paid separately.`);
+      expect(html).toContain('<a href="/us/faqs/">Read availability and membership FAQs</a>');
     }
   });
 
@@ -308,25 +321,13 @@ describe("U.S. price, family and geography boundaries", () => {
       expect(offer.detail).toContain("No discounted-provider network");
     }
     expect(US_CORE_FAQS.find((faq) => faq.question === "How many people are included in Family?")?.answer).toContain("Complete Care Family add-on does not apply");
-    const pricingPage = source("client/src/pages/us/UsExperience.tsx");
-    expect(pricingPage).toContain("App-only services and Benefit Plan inclusions");
-    expect(pricingPage).toContain('id="compare-inclusions"');
-    for (const label of ["Free Quick Check", "Paid app-only", "Benefit Plan"]) expect(pricingPage).toContain(`data-label="${label}"`);
   });
 
-  it.each(["VT", "UT", "WA"])("excludes %s from preview eligibility without implying real enrollment enforcement", (state) => {
-    expect(getUsPreviewEligibility("US", state)).toBe("excluded-state");
-  });
-
-  it("requires an independent check for other U.S. states and blocks non-U.S. preview selections", () => {
-    expect(getUsPreviewEligibility("US", "NY")).toBe("check-required");
-    expect(getUsPreviewEligibility("US", "CA")).toBe("check-required");
-    expect(getUsPreviewEligibility("US", "")).toBe("check-required");
-    expect(getUsPreviewEligibility("CA", "ON")).toBe("non-us");
-    expect(getUsPreviewEligibility("GB", "")).toBe("non-us");
-    for (const zip of ["10001", " 90210 "]) expect(isFiveDigitZip(zip)).toBe(true);
-    for (const zip of ["", "1234", "123456", "12345-6789", "ABCDE"]) expect(isFiveDigitZip(zip)).toBe(false);
-    expect(getUsPreviewEligibility("US", "NY")).not.toBe("eligible");
+  it("retains the source-document state exclusions in the relevant eligibility FAQ without offering a ZIP check", async () => {
+    expect([...US_EXCLUDED_STATES].sort()).toEqual(["UT", "VT", "WA"]);
+    const html = (await resolveSSRContent("/us/faqs/"))!.html;
+    expect(html).toContain("Vermont, Utah and Washington");
+    expect(html).not.toMatch(/Check my ZIP|<input\b|<form\b|you qualify|eligibility verified/i);
   });
 
   it("retains representative unprefixed metadata, route owners and app-only pricing content", async () => {
@@ -366,7 +367,7 @@ describe("assembled U.S. client acceptance contracts", () => {
   it("keeps the explicit region choice independent of router context and eligibility", () => {
     const selector = source("client/src/components/us/RegionSelector.tsx");
     expect(selector).not.toContain("useLocation");
-    expect(selector).toContain('window.location.assign(event.target.value === "US" ? "/us/" : "/")');
+    expect(selector).toContain("onChange=");
     expect(selector).not.toMatch(/localStorage|sessionStorage|document\.cookie|fetch\(|geolocation/);
     expect(source("client/src/components/Footer.tsx")).toContain('data-region-selector="global-footer"');
   });

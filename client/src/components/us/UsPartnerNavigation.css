@@ -1,0 +1,203 @@
+/* Scoped to the U.S. header; the existing 767px / 1240px breakpoints stay intact. */
+.us-experience .us-header .us-nav-shell {
+  position: relative;
+  flex-wrap: nowrap;
+  column-gap: clamp(12px, 1.6vw, 24px);
+}
+
+.us-experience .us-header .us-desktop-nav {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: clamp(10px, 1.2vw, 18px);
+}
+
+.us-experience .us-header .us-partner-navigation {
+  flex: 0 0 auto;
+  font-family: 'Poppins', sans-serif;
+}
+
+.us-experience .us-header .us-partner-navigation-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.us-experience .us-header .us-partner-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--us-teal, #007784);
+  background: #fff;
+  cursor: pointer;
+}
+
+.us-experience .us-header .us-partner-toggle:hover,
+.us-experience .us-header .us-partner-toggle[aria-expanded='true'] {
+  background: var(--us-pale, #e0f7fa);
+  border-color: var(--us-rule, #d2d9d9);
+}
+
+.us-experience .us-header .us-partner-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.us-experience .us-header .us-partner-panel {
+  position: absolute;
+  z-index: 40;
+  inset-inline: 0;
+  top: calc(100% - 8px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+  width: min(960px, 100%);
+  max-height: min(70vh, 680px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-inline: auto;
+  padding: 26px;
+  border: 1px solid var(--us-rule, #d2d9d9);
+  border-top: 3px solid var(--us-brand, #21b9c6);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--us-ink, #232020);
+  box-shadow: 0 18px 44px #17333b24;
+}
+
+.us-experience .us-header .us-partner-panel[hidden] {
+  display: none !important;
+}
+
+.us-experience .us-header .us-partner-group {
+  min-width: 0;
+}
+
+.us-experience .us-header .us-partner-group h2 {
+  margin: 0;
+  font-size: .92rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  text-wrap: initial;
+}
+
+.us-experience .us-header .us-partner-panel a {
+  display: block;
+  min-height: 44px;
+  padding: 10px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--us-ink, #232020);
+  font-size: .81rem;
+  line-height: 1.55;
+  white-space: normal;
+  text-align: left;
+}
+
+.us-experience .us-header .us-partner-group h2 a {
+  color: var(--us-teal, #007784);
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.us-experience .us-header .us-partner-panel a:hover,
+.us-experience .us-header .us-partner-panel a[aria-current='page'] {
+  color: var(--us-teal, #007784);
+  background: #eefafb;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.us-experience .us-header .us-partner-group-description {
+  margin: 0 10px 14px;
+  color: var(--us-muted, #575454);
+  font-size: .74rem;
+  line-height: 1.65;
+}
+
+.us-experience .us-header .us-partner-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--us-rule, #d2d9d9);
+}
+
+.us-experience .us-header .us-partner-group li + li {
+  margin-top: 3px;
+}
+
+.us-experience .us-header .us-partner-item-title,
+.us-experience .us-header .us-partner-item-description {
+  display: block;
+}
+
+.us-experience .us-header .us-partner-item-title {
+  font-weight: 500;
+}
+
+.us-experience .us-header .us-partner-item-description {
+  margin-top: 3px;
+  color: var(--us-muted, #575454);
+  font-size: .72rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.us-experience .us-header .us-partner-navigation :where(a, button):focus-visible {
+  outline: 3px solid var(--us-teal, #007784);
+  outline-offset: 3px;
+}
+
+.us-experience .us-header .us-partner-navigation-mobile .us-partner-navigation-row {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--us-rule, #d2d9d9);
+}
+
+.us-experience .us-header .us-partner-navigation-mobile .us-partner-navigation-row > a {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-height: 50px;
+  padding-block: 12px;
+  font-size: .98rem;
+}
+
+.us-experience .us-header .us-partner-navigation-mobile .us-partner-navigation-row > a[aria-current='page'] {
+  color: var(--us-teal, #007784);
+  font-weight: 600;
+}
+
+.us-experience .us-header .us-partner-navigation-mobile .us-partner-toggle {
+  width: 44px;
+}
+
+.us-experience .us-header .us-partner-navigation-mobile .us-partner-panel {
+  position: static;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-height: none;
+  gap: 22px;
+  margin-block: 12px;
+  padding: 16px;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .us-experience .us-header .us-partner-toggle svg {
+    transition: transform 160ms cubic-bezier(.23, 1, .32, 1);
+  }
+}
+
+/* The existing tablet layout shows both top links and a hamburger. Once the
+   hamburger is expanded, expose only its Partners disclosure to assistive tech. */
+@media (max-width: 1240px) {
+  .us-experience .us-header .us-partner-mobile-expanded .us-partner-navigation-desktop {
+    display: none;
+  }
+}

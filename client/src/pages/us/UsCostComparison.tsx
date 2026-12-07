@@ -45,15 +45,15 @@ function Subtotals({ result }: { result: UsCostComparisonResult }) {
     <div className="us-comparison us-calc-table">
       <table>
         <caption>Same entered people and proposed care, over one year. These routes have different benefits and terms.</caption>
-        <thead><tr><th scope="col">Cost component</th><th scope="col">Dental insurance</th><th scope="col">DentaSmart Benefit Plan</th></tr></thead>
+        <thead><tr><th scope="col">Cost component</th><th scope="col">Dental insurance</th><th scope="col">DentaSmart Benefits Plan</th></tr></thead>
         <tbody>
-          <tr><th scope="row">{organization ? "Full group annual premium / membership cost" : "Full annual premium / membership cost"}</th><td data-label="Dental insurance">{dollars(insurance.annualFixedCents)}</td><td data-label="DentaSmart Benefit Plan">{dollars(membership.annualFixedCents)}</td></tr>
-          <tr><th scope="row">Entered patient treatment amount{organization ? " (member-paid)" : ""}</th><td data-label="Dental insurance">{dollars(insurance.memberTreatmentCents)}</td><td data-label="DentaSmart Benefit Plan">{dollars(membership.memberTreatmentCents)}</td></tr>
+          <tr><th scope="row">{organization ? "Full group annual premium / membership cost" : "Full annual premium / membership cost"}</th><td data-label="Dental insurance">{dollars(insurance.annualFixedCents)}</td><td data-label="DentaSmart Benefits Plan">{dollars(membership.annualFixedCents)}</td></tr>
+          <tr><th scope="row">Entered patient treatment amount{organization ? " (member-paid)" : ""}</th><td data-label="Dental insurance">{dollars(insurance.memberTreatmentCents)}</td><td data-label="DentaSmart Benefits Plan">{dollars(membership.memberTreatmentCents)}</td></tr>
           {organization && <>
-            <tr><th scope="row">Employer subtotal</th><td data-label="Dental insurance">{dollars(insurance.employerCents)}</td><td data-label="DentaSmart Benefit Plan">{dollars(membership.employerCents)}</td></tr>
-            <tr><th scope="row">Member subtotal, including treatment</th><td data-label="Dental insurance">{dollars(insurance.memberCents)}</td><td data-label="DentaSmart Benefit Plan">{dollars(membership.memberCents)}</td></tr>
+            <tr><th scope="row">Employer subtotal</th><td data-label="Dental insurance">{dollars(insurance.employerCents)}</td><td data-label="DentaSmart Benefits Plan">{dollars(membership.employerCents)}</td></tr>
+            <tr><th scope="row">Member subtotal, including treatment</th><td data-label="Dental insurance">{dollars(insurance.memberCents)}</td><td data-label="DentaSmart Benefits Plan">{dollars(membership.memberCents)}</td></tr>
           </>}
-          <tr className="us-calc-combined"><th scope="row">Combined cost subtotal{organization ? " (employer + members)" : ""}</th><td data-label="Dental insurance">{dollars(insurance.combinedCents)}</td><td data-label="DentaSmart Benefit Plan">{dollars(membership.combinedCents)}</td></tr>
+          <tr className="us-calc-combined"><th scope="row">Combined cost subtotal{organization ? " (employer + members)" : ""}</th><td data-label="Dental insurance">{dollars(insurance.combinedCents)}</td><td data-label="DentaSmart Benefits Plan">{dollars(membership.combinedCents)}</td></tr>
         </tbody>
       </table>
     </div>
@@ -92,7 +92,7 @@ export default function UsCostComparison() {
     <div className="us-section-heading">
       <p className="us-eyebrow">Local one-year comparison</p>
       <h2 id="us-calc-title">Add up premiums or membership, plus the quoted care.</h2>
-      <div className="us-section-intro"><p>Use confirmed estimates for the same people and proposed care. Enter the full yearly insurance premium and the insurer/office-estimated patient treatment amount. Compare that subtotal with one year of Benefit membership plus the participating office’s confirmed treatment quote.</p><p className="us-disclosure">The DentaSmart Benefit Plan is a discount membership, not insurance. Members pay the office for treatment. Discounts cannot be assumed to combine with insurance.</p></div>
+      <div className="us-section-intro"><p>Use confirmed estimates for the same people and proposed care. Enter the full yearly insurance premium and the insurer/office-estimated patient treatment amount. Compare that subtotal with one year of Benefits Plan membership plus the participating office’s confirmed treatment quote.</p><p className="us-disclosure">The DentaSmart Benefits Plan is a discount membership, not insurance. Members pay the office for treatment. Discounts cannot be assumed to combine with insurance.</p></div>
     </div>
 
     <div className="us-card us-calc-inputs">
@@ -116,7 +116,7 @@ export default function UsCostComparison() {
           <option value="excludedstate">Includes Vermont, Utah or Washington</option>
           <option value="nonUS">Includes someone outside the U.S.</option>
         </select>
-        <p id="us-calc-geography-help" className="us-small">The Benefit Plan is unavailable in VT, UT, WA and outside the United States. This local declaration does not independently verify eligibility. For a group, every included member must meet the declared geography.</p>
+        <p id="us-calc-geography-help" className="us-small">The Benefits Plan is unavailable in VT, UT, WA and outside the United States. This local declaration does not independently verify eligibility. For a group, every included member must meet the declared geography.</p>
         <FieldError field="geography" errors={errors} />
       </div>
 
@@ -140,7 +140,7 @@ export default function UsCostComparison() {
       </fieldset>}
 
       <fieldset id={fieldId("membershipBilling")} className="us-calc-fieldset" aria-describedby={describedBy("membershipBilling", "us-calc-billing-help")}>
-        <legend>Benefit membership billing</legend>
+        <legend>Benefits Plan membership billing</legend>
         <div className="us-calc-options">
           <label className="us-calc-choice"><input type="radio" name="us-calc-billing" value="annual" checked={input.membershipBilling === "annual"} onChange={() => update("membershipBilling", "annual")} /><span>Annual payment: Individual $150/year; Family $300/year</span></label>
           <label className="us-calc-choice"><input type="radio" name="us-calc-billing" value="monthly" checked={input.membershipBilling === "monthly"} onChange={() => update("membershipBilling", "monthly")} /><span>12 monthly installments: Individual $15/month ($180/year); Family $30/month ($360/year)</span></label>
@@ -160,7 +160,7 @@ export default function UsCostComparison() {
 
       <fieldset className="us-calc-fieldset">
         <legend>Participating-office treatment quote</legend>
-        {numberField("participatingTreatmentQuote", input.mode === "organization" ? "Confirmed participating-office group treatment quote ($)" : "Confirmed participating-office treatment quote ($)", "One confirmed total for the same people and proposed care under the Benefit Plan. Treatment is paid directly to the participating office. Do not include membership cost here.")}
+        {numberField("participatingTreatmentQuote", input.mode === "organization" ? "Confirmed participating-office group treatment quote ($)" : "Confirmed participating-office treatment quote ($)", "One confirmed total for the same people and proposed care under the Benefits Plan. Treatment is paid directly to the participating office. Do not include membership cost here.")}
       </fieldset>
 
       {input.mode === "organization" && <fieldset className="us-calc-fieldset" aria-describedby="us-calc-contribution-help">
@@ -168,7 +168,7 @@ export default function UsCostComparison() {
         <p id="us-calc-contribution-help" className="us-small">Enter each employer contribution from 0% to 100%, with up to two decimal places. Treatment stays member-paid. The employer share rounds to the nearest cent; members pay the remaining premium or membership amount plus treatment.</p>
         <div className="us-form-row">
           {numberField("employerPremiumContributionPercent", "Employer contribution to insurance premium (%)", "Applies only to the full group annual insurance premium.", "percent")}
-          {numberField("employerMembershipContributionPercent", "Employer contribution to Benefit membership (%)", "Applies only to the annualized retail membership cost.", "percent")}
+          {numberField("employerMembershipContributionPercent", "Employer contribution to Benefits Plan membership (%)", "Applies only to the annualized retail membership cost.", "percent")}
         </div>
       </fieldset>}
 
@@ -194,12 +194,12 @@ export default function UsCostComparison() {
 
     <div className="us-prose us-calc-method">
       <h3>What these subtotals leave out</h3>
-      <p>Insurance subtotal = full yearly premium + the entered insurer/office-estimated patient treatment amount. Benefit subtotal = annualized membership cost + the confirmed participating-office quote. The two routes are compared separately; no discounts are stacked. The Benefit membership does not pay claims or reimburse treatment.</p>
+      <p>Insurance subtotal = full yearly premium + the entered insurer/office-estimated patient treatment amount. Benefit subtotal = annualized membership cost + the confirmed participating-office quote. The two routes are compared separately; no discounts are stacked. The Benefits Plan membership does not pay claims or reimburse treatment.</p>
       <p>Only one year and the entered care are included. Employer care allowances, administrative charges, taxes, processing fees and other charges are outside these subtotals and must be confirmed separately. No inflation, future utilization or care reduction is assumed.</p>
       <p>Organizations must use the same all-member group and care total for both routes. Retail membership prices are not live group quotes. Self-funded or mixed groups need a scoped comparison separately; this premium-based calculator does not simulate claims or make actuarial predictions.</p>
       <p>A lower entered subtotal does not establish equivalent benefits or guarantee savings. Do not cancel insurance or choose care based on this calculator. Confirm coverage, office participation, exact fees, eligibility and agreement terms with the insurer and office.</p>
-      <div className="us-actions"><Link href="/us/join/" className="us-button">Review web plan options</Link><Link href="/us/partners/" className="us-button us-button-outline">Discuss an organization comparison</Link></div>
-      <p className="us-small">Follow-on information only. This staging preview cannot enroll members or accept payment.</p>
+      <div className="us-actions"><Link href="/us/join/" className="us-button">Review Benefits Plan options</Link><Link href="/us/partners/" className="us-button us-button-outline">Discuss an organization comparison</Link></div>
+      <p className="us-small">This comparison does not purchase a membership. Review Benefits Plan choices, then continue through DentaSmart login to review your account and payment details.</p>
     </div>
   </section>;
 }

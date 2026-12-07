@@ -8,7 +8,7 @@ describe("Phase 4-B first-viewport image delivery", () => {
   it("keeps the visible Home phone images eager and sizes them to their rendered layout", () => {
     const source = projectFile("client/src/pages/Home.tsx");
 
-    expect(source).toContain('src="/manus-storage/dentasmart-app-oral-health-score_ef84a3c3.webp"');
+    expect(source).toContain('src="https://dentasmart.ai/manus-storage/dentasmart-app-oral-health-score_ef84a3c3.webp"');
     expect(source).toContain('loading="eager" fetchPriority="high" width="1080" height="2337"');
     expect(source).toContain('src="/manus-storage/dentasmart-app-free-quick-check_303190e3.webp"');
     expect(source).toContain('loading="eager" width="828" height="1792"');

@@ -288,6 +288,14 @@ const staticOnlyRoutes: RouteEntry[] = [
   { path: "/us/partners/brokers-consultants", label: "Dental benefit partnerships for brokers", type: "Single Page" },
   { path: "/us/partners/dentists-dsos", label: "Dental Clinic & DSO Partnerships", type: "Single Page" },
   { path: "/us/compare-dental-costs", label: "Dental Cost Comparison Calculator", type: "Single Page" },
+  { path: "/us/partners/businesses-organizations/employers", label: "Employee Dental Benefits for Employers and Businesses", type: "Single Page" },
+  { path: "/us/partners/businesses-organizations/self-funded-employers", label: "Dental Benefit Pilots for Self-Funded Employers", type: "Single Page" },
+  { path: "/us/partners/businesses-organizations/associations", label: "Voluntary Dental Member Benefits for Associations", type: "Single Page" },
+  { path: "/us/partners/businesses-organizations/unions", label: "Voluntary Dental Benefits for Union Members", type: "Single Page" },
+  { path: "/us/partners/brokers-consultants/brokers", label: "Dental Benefit Partnerships for Brokers", type: "Single Page" },
+  { path: "/us/partners/brokers-consultants/consultants", label: "Dental Benefits Partnerships for Consultants", type: "Single Page" },
+  { path: "/us/partners/dentists-dsos/dental-clinics", label: "Partnerships for Independent Dental Clinics", type: "Single Page" },
+  { path: "/us/partners/dentists-dsos/dsos", label: "Dental Support Organization Partnerships", type: "Single Page" },
 ];
 
 /**

@@ -458,6 +458,14 @@ function Router() {
         <Route path="/us/partners/brokers-consultants" component={UsExperience} />
         <Route path="/us/partners/dentists-dsos" component={UsExperience} />
         <Route path="/us/compare-dental-costs" component={UsExperience} />
+        <Route path="/us/partners/businesses-organizations/employers" component={UsExperience} />
+        <Route path="/us/partners/businesses-organizations/self-funded-employers" component={UsExperience} />
+        <Route path="/us/partners/businesses-organizations/associations" component={UsExperience} />
+        <Route path="/us/partners/businesses-organizations/unions" component={UsExperience} />
+        <Route path="/us/partners/brokers-consultants/brokers" component={UsExperience} />
+        <Route path="/us/partners/brokers-consultants/consultants" component={UsExperience} />
+        <Route path="/us/partners/dentists-dsos/dental-clinics" component={UsExperience} />
+        <Route path="/us/partners/dentists-dsos/dsos" component={UsExperience} />
 
         {/* Catch-all 404 */}
         <Route path="/404" component={NotFound} />

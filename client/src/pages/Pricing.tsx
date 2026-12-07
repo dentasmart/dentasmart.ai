@@ -8,7 +8,6 @@ import { Check, X, Shield, Sparkles, Zap, ArrowRight, Users } from "lucide-react
 import { DownloadSection } from "@/components/DownloadSection";
 import ExternalSources from "@/components/ExternalSources";
 import { motion } from "framer-motion";
-import { WaitlistPopup } from "@/components/WaitlistPopup";
 import { trackConversionEvent } from "@/lib/analytics";
 import { getTreatmentPlanReviewTargetId } from "@/lib/treatmentPlanReviewHash";
 import QuickAnswerBlock from "@/components/QuickAnswerBlock";
@@ -25,7 +24,6 @@ const pricingFaqs = [
 ];
 
 export default function Pricing() {
-  const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
   const [planType, setPlanType] = useState<"individual" | "family">("individual");
   const [location] = useLocation();
 
@@ -431,8 +429,6 @@ export default function Pricing() {
           </div>
         </div>
       </section>
-
-      <WaitlistPopup isOpen={isWaitlistOpen} onClose={() => setIsWaitlistOpen(false)} />
 
       {/* Compare Plans */}
       <section className="py-6 bg-white">
