@@ -40,10 +40,20 @@
 
   <body>
     <div id="root"></div>
+    <template id="dentasmart-visitor-script">
+      <script async src="/_ov/o.js" data-key="og_pk_u3GLuyr2Hwb_iSKYjq8q4w" data-endpoint="/_ov" data-consent="pending" data-dentasmart-active-origami></script>
+    </template>
     <script>
-      window.origami = window.origami || function () { (origami.q = origami.q || []).push(arguments) };
+      // Do not load a visitor SDK into the local-only benefits calculator.
+      if (!/^\/us\/compare-dental-costs\/?$/.test(window.location.pathname)) {
+        window.origami = window.origami || function () { (origami.q = origami.q || []).push(arguments) };
+        var template = document.getElementById("dentasmart-visitor-script");
+        var source = template.content.querySelector("script");
+        var script = document.createElement("script");
+        Array.from(source.attributes).forEach(function (attribute) { script.setAttribute(attribute.name, attribute.value); });
+        document.body.appendChild(script);
+      }
     </script>
-    <script async src="/_ov/o.js" data-key="og_pk_u3GLuyr2Hwb_iSKYjq8q4w" data-endpoint="/_ov" data-consent="pending"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 

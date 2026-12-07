@@ -1,5 +1,5 @@
 import { ANALYTICS_CONSENT_VERSION } from "@shared/analyticsContract";
-import { isEmailUnsubscribePath } from "@shared/privacyRoutes";
+import { isDentalCalculatorPath, isEmailUnsubscribePath } from "@shared/privacyRoutes";
 
 export const CONSENT_STORAGE_KEY = "dentasmart_consent_v1";
 export const CONSENT_CHANGED_EVENT = "dentasmart:consent-changed";
@@ -46,7 +46,9 @@ export function hasMarketingConsent(): boolean {
 }
 
 export function canTrackCurrentPath(): boolean {
-  return typeof window !== "undefined" && !isEmailUnsubscribePath(window.location.pathname);
+  return typeof window !== "undefined"
+    && !isEmailUnsubscribePath(window.location.pathname)
+    && !isDentalCalculatorPath(window.location.pathname);
 }
 
 export function setConsentPreferences(next: Pick<ConsentPreferences, "analytics" | "marketing">): ConsentPreferences {

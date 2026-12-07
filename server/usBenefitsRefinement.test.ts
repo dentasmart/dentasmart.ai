@@ -1,5 +1,8 @@
 import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import UsCostComparison from "../client/src/pages/us/UsCostComparison";
 import {
   US_BENEFIT_NAME,
   US_BENEFITS_LOGIN_URL,
@@ -71,10 +74,17 @@ describe("approved U.S. Benefits Plan refinement", () => {
     expect(html).toContain("Reports are informational and do not replace an in-person dental exam");
   });
 
-  it("removes stale staging presentation from the calculator without turning it into checkout", () => {
+  it("removes stale staging presentation while keeping the calculator local and official purchase routing separate", async () => {
     const source = readFileSync(new URL("../client/src/pages/us/UsCostComparison.tsx", import.meta.url), "utf8");
-    expect(source).not.toMatch(/staging preview|Check my ZIP|enrollment is not enabled|checkout is not connected/i);
-    expect(source).toContain("This comparison does not purchase a membership");
-    expect(source).toContain("DentaSmart login");
+    const html = renderToStaticMarkup(createElement(UsCostComparison));
+    const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    for (const content of [source, html]) expect(content).not.toMatch(/staging preview|Check my ZIP|enrollment is not enabled|checkout is not connected|checkout\/session|payment\.success|membership\.activated|transaction (?:verified|successful)/i);
+    expect(text).toContain("This calculator does not enroll anyone.");
+    expect(text).toContain("Browser saves stay on this device; no account is created.");
+    expect(text).toContain("Official app or purchase links are separate from this local comparison.");
+    expect(html).not.toMatch(/<form\b|type="submit"|name="(?:card|payment|email|patientName)"/i);
+    expect(html).toContain('href="/us/download/"');
+    const joining = (await resolveSSRContent("/us/join"))!.html;
+    expect(joining).toContain(`<a href="${escaped(US_BENEFITS_LOGIN_URL)}">Continue to login</a>`);
   });
 });

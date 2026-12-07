@@ -1,0 +1,45 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { US_BENEFIT_OFFERS, US_BENEFITS_LOGIN_URL } from "../shared/usBenefits";
+
+const source = readFileSync(new URL("../client/src/pages/us/UsExperience.tsx", import.meta.url), "utf8");
+const css = readFileSync(new URL("../client/src/pages/us/us-experience.css", import.meta.url), "utf8");
+
+describe("compact U.S. desktop hero", () => {
+  it("retains natural document flow rather than clipping hero content", () => {
+    expect(css).toContain("@media (min-width: 1024px) and (max-height: 800px)");
+    expect(css).toContain("100svh - 330px");
+    expect(css).not.toMatch(/\.us-hero\s*\{[^}]*\b(?:height|max-height):/);
+    expect(css).not.toMatch(/\.us-hero[^{}]*\{[^}]*overflow\s*:\s*(?:hidden|clip)/);
+    expect(css).toContain("object-fit: contain");
+  });
+  it("keeps both product choices and the actual selector at the top of pricing", () => {
+    const pricing = source.slice(source.indexOf("function PricingChoices()"), source.indexOf("const appScreens"));
+    expect(pricing).toContain("DentaSmart Benefits Plan");
+    expect(pricing).toContain("Personal AI Dentist");
+    expect(pricing).toContain("Nationwide Discounted Dental Network");
+    expect(pricing).toContain("<PriceOffers compact />");
+    expect(pricing).toContain("$19.99 per case");
+    expect(pricing).toContain("$29.99 per case");
+    expect(pricing).toContain("$74.99/year Individual");
+    expect(pricing).toContain("$149.99/year Family");
+    expect(pricing).not.toContain('className="us-check-list"');
+  });
+  it("keeps every monthly commitment, total and member count visible in compact selection", () => {
+    const compact = source.slice(source.indexOf("if (compact) return"), source.indexOf("return <><div className=\"us-offer-heading\""));
+    for (const value of ["offer.price", "offer.cadence", "offer.commitment", "offer.total", "offer.members"]) expect(compact).toContain(value);
+    expect(US_BENEFIT_OFFERS.filter(x => x.id.endsWith("monthly")).map(x => [x.price, x.commitment, x.total])).toEqual([
+      ["$15", "Annual plan: 12 monthly payments", "$180 over 12 months"],
+      ["$30", "Annual plan: 12 monthly payments", "$360 over 12 months"],
+    ]);
+    expect(source).toContain("Confirm your final selection after sign-in. Treatment is paid separately.");
+    expect(US_BENEFITS_LOGIN_URL).toBe("https://subscription.dentasmart.ai/login");
+  });
+  it("preserves detailed benefits and free-account chat limits below the compact choices", () => {
+    expect(source).toContain("<DigitalBenefits />");
+    expect(source).toContain("Every AI-generated report is reviewed and approved by licensed dentists before delivery.");
+    expect(source).toContain("Dr. Din replies are AI-generated and not individually dentist-reviewed.");
+    expect(source).toContain("10 Dr. Din messages once per account, not each month");
+    expect(source).toContain("With or without dental insurance");
+  });
+});

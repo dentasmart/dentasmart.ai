@@ -80,7 +80,7 @@
 .us-experience .us-nav-cta .us-disclosure { font-size: .63rem; }
 .us-experience .us-desktop-tools .us-region-selector label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .us-experience .us-region-selector select { color: var(--us-ink) !important; border-color: var(--us-rule) !important; border-radius: 12px !important; }
-.us-experience .us-desktop-tools .us-region-selector select { width: 150px; }
+.us-experience .us-desktop-tools .us-region-selector select { width: 170px; }
 .us-experience .us-menu-toggle { display: none; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; color: var(--us-ink); background: #f4fbfc; border: 1px solid var(--us-rule); border-radius: 50%; }
 .us-experience .us-mobile-navigation { padding-block: 10px 26px; border-top: 1px solid var(--us-rule); }
 .us-experience .us-mobile-navigation nav { display: flex; flex-direction: column; }
@@ -309,7 +309,7 @@
 @media (min-width: 1241px) {
   .us-experience .us-mobile-navigation { display: none !important; }
 }
-@media (min-width: 768px) and (max-width: 1240px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   .us-experience .us-hero:has(.us-app-visual-pair) .us-hero-grid { grid-template-columns: 1fr; }
   .us-experience .us-app-visual-pair { flex-direction: row; gap: 30px; }
   .us-experience .us-hero-copy { max-width: 800px; }
@@ -442,10 +442,6 @@
 }
 
 /* One U.S. bundle beside the globally available standalone app. */
-.us-experience .us-utility-nav { border-top: 1px solid #eef3f3; background: #f7fcfc; }
-.us-experience .us-utility-nav > .us-wrap { display: flex; justify-content: flex-end; align-items: center; gap: 24px; }
-.us-experience .us-utility-nav a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--us-teal); font-size: .76rem; }
-.us-experience .us-utility-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .us-experience .us-pricing-hero { padding-block: 42px 56px; }
 .us-experience .us-pricing-hero h1 { font-size: clamp(2.2rem, 3.6vw, 3.35rem); }
 .us-experience .us-pricing-hero > .us-wrap > .us-hero-intro { max-width: 950px; margin-top: 18px; }
@@ -494,12 +490,68 @@
   .us-experience .us-price-controls { grid-template-columns: 1fr; gap: 16px; }
 }
 @media (max-width: 767px) {
-  .us-experience .us-utility-nav > .us-wrap { justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .us-experience .us-utility-nav a { font-size: .69rem; }
   .us-experience .us-pricing-hero { padding-block: 30px 42px; }
   .us-experience .us-pricing-choice-row { grid-template-columns: 1fr; margin-top: 28px; }
   .us-experience .us-pricing-choice { padding: 25px; }
   .us-experience .us-pricing-choice h2 { font-size: 1.85rem; }
   .us-experience .us-segmented span { font-size: .86rem; }
   .us-experience .us-app-price-summary > p { gap: 12px; font-size: .79rem; }
+}
+
+/* Keep the first decision in view without clipping or constraining text height.
+   Short desktop windows reduce spacing and screenshot size, not readability.
+   Mobile and zoomed/narrow layouts retain their natural document flow. */
+.us-experience .us-pricing-boundary { margin-top: 10px; }
+.us-experience .us-benefit-selector-compact .us-selected-price { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 20px; }
+.us-experience .us-benefit-selector-compact .us-selected-price .us-price { margin: 0; }
+.us-experience .us-compact-price-terms p { font-size: .83rem; line-height: 1.6; }
+.us-experience .us-compact-price-terms .us-offer-members { margin-top: 3px; }
+@media (min-width: 1024px) {
+  .us-experience .us-nav-shell { min-height: 88px; }
+  .us-experience .us-hero { padding-block: clamp(20px, 3.2svh, 36px); }
+  .us-experience .us-hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; }
+  .us-experience .us-hero h1 { font-size: clamp(2.25rem, 3.5vw, 3.25rem); }
+  .us-experience .us-hero-intro { font-size: 1rem; line-height: 1.7; margin-top: 18px; }
+  .us-experience .us-hero .us-eyebrow { margin-bottom: 12px; }
+  .us-experience .us-breadcrumb { margin-bottom: 16px; gap: 6px 9px; line-height: 1.6; }
+  .us-experience .us-hero .us-actions { margin-top: 20px; }
+  .us-experience .us-app-visual-pair { flex-direction: row; gap: 18px; }
+  .us-experience .us-app-screen { width: min(220px, calc((100svh - 330px) * .46)); }
+  .us-experience .us-app-screen figcaption { margin-top: 12px; }
+  .us-experience .us-app-screen figcaption p { margin-top: 5px; }
+  .us-experience .us-app-visual-single { padding: 16px; }
+  .us-experience .us-pricing-hero h1 { font-size: clamp(2rem, 3vw, 2.6rem); }
+  .us-experience .us-pricing-hero > .us-wrap > .us-hero-intro { max-width: none; margin-top: 10px; }
+  .us-experience .us-pricing-choice-row { margin-top: 20px; gap: 22px; }
+  .us-experience .us-pricing-choice { padding: 22px 26px; }
+  .us-experience .us-pricing-choice h2 { font-size: 1.65rem; margin-bottom: 9px; }
+  .us-experience .us-pricing-choice > p { font-size: .87rem; line-height: 1.6; }
+  .us-experience .us-pricing-choice .us-benefit-selector { margin-top: 14px; }
+  .us-experience .us-pricing-choice .us-price-controls { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .us-experience .us-pricing-choice .us-price-controls legend { margin-bottom: 6px; }
+  .us-experience .us-pricing-choice .us-selected-price { margin-block: 12px; padding-top: 12px; }
+  .us-experience .us-pricing-choice .us-price > span:first-child { font-size: 2.5rem; }
+  .us-experience .us-pricing-choice > .us-price { margin-block: 16px 12px; }
+  .us-experience .us-pricing-choice .us-selection-note { margin-top: 8px; }
+  .us-experience .us-pricing-choice .us-app-price-summary { margin-top: 12px; }
+  .us-experience .us-pricing-choice .us-app-price-summary > p { padding-block: 9px; line-height: 1.6; }
+  .us-experience .us-pricing-choice > .us-actions { margin-top: auto; padding-top: 16px; }
+  .us-experience .us-pricing-choice > .us-text-link { font-size: .83rem; }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+  .us-experience .us-hero { padding-block: 18px; }
+  .us-experience .us-hero h1 { font-size: clamp(2.15rem, 3.2vw, 2.9rem); }
+  .us-experience .us-hero-intro { margin-top: 14px; }
+  .us-experience .us-hero .us-eyebrow { margin-bottom: 10px; }
+  .us-experience .us-hero .us-actions { margin-top: 16px; }
+  .us-experience .us-pricing-hero h1 { font-size: 2rem; }
+  .us-experience .us-pricing-choice-row { margin-top: 16px; }
+  .us-experience .us-app-visual-single { padding-block: 12px; }
+  .us-experience .us-pricing-choice { padding: 14px 22px; }
+  .us-experience .us-pricing-choice .us-app-price-summary > p { padding-block: 7px; }
+  .us-experience .us-pricing-choice > .us-actions { padding-top: 12px; }
+  .us-experience .us-pricing-choice h2 { font-size: 1.5rem; }
+}
+@media (max-width: 479px) {
+  .us-experience .us-benefit-selector-compact .us-selected-price { grid-template-columns: 1fr; gap: 12px; }
 }

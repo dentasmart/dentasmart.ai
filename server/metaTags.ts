@@ -1055,13 +1055,13 @@ const staticMeta: Record<string, MetaInfo> = {
     canonical: "https://dentasmart.ai/us/partners/dentists-dsos/",
   },
   "/us/compare-dental-costs/": {
-    title: "Dental Cost Comparison Calculator | Insurance and Benefits Plan",
-    description: "Compare entered annual insurance premiums and patient estimates with DentaSmart membership and a confirmed office quote. See member and employer cost subtotals.",
+    title: "Dental Insurance vs Benefits Plan Calculator",
+    description: "Compare dental insurance, DentaSmart membership and dentist bills for families or employers. Review dated examples, exact math and five-year estimates.",
     canonical: "https://dentasmart.ai/us/compare-dental-costs/",
   },
   "/us/partners/businesses-organizations/employers/": {
     title: "Employee Dental Benefits for Employers and Businesses",
-    description: "Explore an employee dental benefit or app support alongside insurance. Discuss employer contributions, employee enrollment and rollout requirements.",
+    description: "Explore dental support for businesses with 1–19 or 20–200 employees. Discuss a first dental benefit, app support alongside insurance and employer contributions.",
     canonical: "https://dentasmart.ai/us/partners/businesses-organizations/employers/",
   },
   "/us/partners/businesses-organizations/self-funded-employers/": {

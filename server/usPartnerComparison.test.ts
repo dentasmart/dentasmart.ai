@@ -49,13 +49,10 @@ describe("U.S. partner and comparison expansion", () => {
     expect(ui).toContain('id="partner-discussion"');
     expect(ui).not.toMatch(/chatgpt\.site|<iframe|type="email"|\.useMutation\(|fetch\(/);
   });
-  it("gives the comparison a static method, no fabricated interactive result", async () => {
+  it("gives the replacement calculator a truthful static method and local privacy summary", async () => {
     const html=(await resolveSSRContent("/us/compare-dental-costs/"))!.html;
-    for (const text of ["Enable JavaScript", "full annual premiums", "patient treatment estimate", "confirmed participating-office", "same people and care", "No self-funded claim forecast", "not included", "does not verify enrollment eligibility"]) expect(html).toContain(text);
-    expect(html).not.toMatch(/<input|<form|recommended winner|AI savings rate/i);
-    expect(html).toContain("Insurance subtotal = full annual premiums + patient treatment estimate after policy terms");
-    expect(html).toContain("Benefits Plan subtotal = annual membership cost + confirmed participating-office treatment quote");
-    expect(html).toContain("Inputs are temporary and are not sent, saved or added to the URL");
+    for (const text of ["Enable JavaScript", "full annual premiums", "patient treatment estimate", "same people and care", "dated historical examples", "self-funded paid claims plus administration", "0% AI care reduction", "Local save, autosave", "Answers are not submitted to an API", "share link contains readable scenario assumptions", "does not verify enrollment eligibility"]) expect(html).toContain(text);
+    expect(html).not.toMatch(/<input|<form|recommended winner|Inputs are temporary and are not sent, saved/i);
     const copy=US_PAGE_CONTENT["/us/compare-dental-costs"];
     expect(copy.steps).toHaveLength(3);
     expect(copy.faqs).toHaveLength(5);

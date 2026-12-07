@@ -128,14 +128,14 @@ export const US_PAGES = [
     "title": "DentaSmart Benefits Plan | Personal AI Dentist and Dental Discounts",
     "description": "DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network in the U.S. Compare membership, app-only options and care costs.",
     "heading": "One plan for dental clarity and discounted care.",
-    "intro": "Dental costs can be hard to plan. DentaSmart Benefits Plan pairs your Personal AI Dentist with the Nationwide Discounted Dental Network in the U.S. Understand your submitted dental images and compare participating dentists’ fees before choosing care."
+    "intro": "Dental estimates can be unclear when you have no insurance or your coverage falls short. DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network for U.S. adults. Understand care and compare participating-office fees."
   },
   {
     "path": "/us/benefit-plan",
     "title": "DentaSmart Benefits Plan | U.S. Dental Discount Membership",
     "description": "Explore dentist-reviewed app reports and the Nationwide Discounted Dental Network for U.S. members. Discount plan, not insurance.",
-    "heading": "Understand your dental care and compare what you’ll pay.",
-    "intro": "A confusing estimate can leave you unsure what to do next. DentaSmart Benefits Plan brings Personal AI Dentist and the Nationwide Discounted Dental Network together in one U.S. membership."
+    "heading": "Understand your care. Compare dental costs.",
+    "intro": "No dental insurance, a policy limit or an unclear estimate can make care hard to plan. DentaSmart Benefits Plan combines Personal AI Dentist and the Nationwide Discounted Dental Network in one U.S. membership."
   },
   {
     "path": "/us/pricing",
@@ -177,14 +177,14 @@ export const US_PAGES = [
     "title": "Dental Discount Plan vs. Dental Insurance | DentaSmart",
     "description": "Understand the different payment models of dental discount membership and insurance. Compare actual fees and benefits, without assuming discounts combine.",
     "heading": "Compare dental benefits with dental insurance.",
-    "intro": "Premiums, deductibles and benefit limits can make a dental bill hard to predict. Compare your actual insurance terms with DentaSmart Benefits Plan membership plus a participating dentist’s fee for the same care."
+    "intro": "If you have no dental insurance or your coverage falls short, compare payment routes for the same care. Check actual insurance terms against DentaSmart Benefits Plan membership plus a participating dentist’s confirmed fee."
   },
   {
     "path": "/us/affordable-dental-care",
     "title": "Plan an Affordable Dental Visit | U.S. DentaSmart",
     "description": "Prepare useful questions about an estimate, participating dentists and dental fees. Compare care options without assuming a membership guarantees savings.",
     "heading": "Dental costs are hard to plan",
-    "intro": "Without dental insurance, even booking a visit can feel like a risk to your budget. A clear quote and a better understanding of the proposed care can help you compare options before you commit."
+    "intro": "Dental care can strain your budget when you have no insurance or your policy leaves costs unpaid. A clear estimate and a better understanding of the proposed care can help you compare options before you commit."
   },
   {
     "path": "/us/join",
@@ -196,36 +196,36 @@ export const US_PAGES = [
   {
     "title": "U.S. Dental Benefit and Clinic Partnerships | DentaSmart",
     "description": "Explore DentaSmart partnerships for businesses, organizations, brokers, consultants, dental clinics and DSOs. Compare scope, costs and rollout needs.",
-    "heading": "Find dental support that fits the people you serve",
-    "intro": "Choosing dental support means looking beyond a membership fee. Your employees, clients or patients need to understand care, costs and where to go. Explore DentaSmart’s app tools and the separate Benefits Plan, then discuss the arrangement your group would need.",
+    "heading": "Dental support for the people you serve",
+    "intro": "Explore dental support for employees, members or patients. We focus on businesses with 1–19 or 20–200 employees. Choose your audience to review app tools, costs and proposed partnership roles.",
     "path": "/us/partners"
   },
   {
     "title": "U.S. Employer & Member Benefit Partnerships | DentaSmart",
     "description": "Discuss dental benefits for U.S. employers, self-funded groups, associations and unions. Review contribution options and a measured pilot before rollout.",
     "heading": "Choose dental support that fits your group",
-    "intro": "Start with the benefit you offer today. Discuss DentaSmart as an employee offering when you have no dental benefit, an add-on alongside insurance, or a measured self-funded pilot. Associations and unions can ask about a member offering. The DentaSmart Benefits Plan is a discount plan, not insurance.",
+    "intro": "We focus on businesses with 1–19 or 20–200 employees. Explore a first dental benefit, app support alongside insurance or a member offering for your association or union.",
     "path": "/us/partners/businesses-organizations"
   },
   {
     "title": "Dental benefit partnerships for brokers | DentaSmart",
     "description": "Help clients compare DentaSmart app support, a separate dental discount membership and their actual insurance terms. Discuss a proposed partnership.",
-    "heading": "Help clients compare their dental benefit options",
-    "intro": "Your client needs to know what members get, where they can use it and who pays for care. DentaSmart offers app support and a separate dental discount network through the Benefits Plan. We can discuss how these fit your client's needs before you recommend a proposed arrangement.",
+    "heading": "Help clients compare dental benefits",
+    "intro": "Help clients understand app support, separate dental discount fees and what members pay. Compare DentaSmart Benefits Plan with their actual insurance terms, then agree on duties before any rollout.",
     "path": "/us/partners/brokers-consultants"
   },
   {
     "title": "Dental Clinic & DSO Partnerships | DentaSmart",
     "description": "Discuss a DentaSmart partnership for patient-held dental records, treatment-plan conversations and between-visit app support. Clinic-led options need scoping.",
     "heading": "Dental app partnerships for clinics and DSOs",
-    "intro": "DentaSmart helps patients organize submitted dental records, read assessment reports and prepare questions for their dentist. Independent clinics and dental support organizations can discuss how these tools could fit their care model. A dental support organization (DSO) helps dental practices with business tasks such as staffing, billing and office operations.",
+    "intro": "A dental support organization (DSO) helps practices with business tasks. Clinics and DSOs can discuss DentaSmart tools for patient-held records, treatment-plan questions and support between visits. Consent, clinical roles and costs need agreement before a pilot.",
     "path": "/us/partners/dentists-dsos"
   },
   {
-    "title": "Dental Cost Comparison Calculator | Insurance and Benefits Plan",
-    "description": "Compare entered annual insurance premiums and patient estimates with DentaSmart membership and a confirmed office quote. See member and employer cost subtotals.",
-    "heading": "Put your dental estimates side by side",
-    "intro": "A premium, a membership fee and a dentist’s bill cover different things. Use estimates for the same people and proposed care to compare one year of costs. You can compare a household or an organization without entering patient records.",
+    "title": "Dental Insurance vs Benefits Plan Calculator",
+    "description": "Compare dental insurance, DentaSmart membership and dentist bills for families or employers. Review dated examples, exact math and five-year estimates.",
+    "heading": "Compare dental insurance with DentaSmart",
+    "intro": "See premiums, membership fees and dentist bills together. Compare your household or employee benefit using dated insurance examples or your own policy, then check the assumptions behind each result.",
     "path": "/us/compare-dental-costs"
   },
   ...US_PARTNER_PAGES,

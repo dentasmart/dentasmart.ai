@@ -53,28 +53,29 @@ function PlanCta({ supporting = false }: { supporting?: boolean }) {
   return <div className="us-plan-cta"><div className="us-actions"><Action href={US_BENEFITS_LOGIN_URL}>Buy Benefits Plan</Action>{supporting && <Action href="/us/download/" secondary>Start with the app</Action>}</div></div>;
 }
 
-function OfferDetails({ offer }: { offer: BenefitOffer }) {
+function OfferDetails({ offer, compact = false }: { offer: BenefitOffer; compact?: boolean }) {
+  if (compact) return <><p className="us-price"><span>{offer.price}</span><span className="us-price-cadence">{offer.cadence}</span></p><div className="us-compact-price-terms"><p className="us-offer-commitment">{offer.commitment}</p>{offer.id.endsWith("monthly") && <p>{offer.total}</p>}<p className="us-offer-members">{offer.members}</p></div></>;
   return <><div className="us-offer-heading"><h3>{offer.label}</h3><span>{offer.id.endsWith("monthly") ? "Monthly" : "Yearly"}</span></div>
     <p className="us-price"><span>{offer.price}</span><span className="us-price-cadence">{offer.cadence}</span></p>
     <p className="us-offer-commitment">{offer.commitment}</p><p>{offer.total}</p><p className="us-offer-members">{offer.members}</p></>;
 }
 
-function PriceOffers() {
+function PriceOffers({ compact = false }: { compact?: boolean }) {
   const id = useId();
   const [size, setSize] = useState<"individual" | "family">("individual");
   const [billing, setBilling] = useState<"monthly" | "annual">("annual");
   const offer = US_BENEFIT_OFFERS.find(item => item.id === `${size}-${billing}`)!;
-  return <div className="us-benefit-selector">
+  return <div className={`us-benefit-selector${compact ? " us-benefit-selector-compact" : ""}`}>
     <div className="us-price-controls"><fieldset><legend>Who is it for?</legend><div className="us-segmented">{(["individual", "family"] as const).map(value => <label key={value}><input type="radio" name={`benefit-size-${id}`} value={value} checked={size === value} onChange={() => setSize(value)} /><span>{value === "individual" ? "Individual" : "Family"}</span></label>)}</div></fieldset>
       <fieldset><legend>How will you pay?</legend><div className="us-segmented">{(["monthly", "annual"] as const).map(value => <label key={value}><input type="radio" name={`benefit-billing-${id}`} value={value} checked={billing === value} onChange={() => setBilling(value)} /><span>{value === "monthly" ? "Monthly" : "Yearly"}</span></label>)}</div></fieldset></div>
-    <div className="us-selected-price" aria-live="polite" aria-atomic="true"><OfferDetails offer={offer} /></div>
-    <Action href={US_BENEFITS_LOGIN_URL}>Buy Benefits Plan</Action><p className="us-small us-selection-note">Choose your final membership and review payment details in your account after sign-in. Dental treatment is paid separately.</p>
+    <div className="us-selected-price" aria-live="polite" aria-atomic="true"><OfferDetails offer={offer} compact={compact} /></div>
+    <Action href={US_BENEFITS_LOGIN_URL}>Buy Benefits Plan</Action><p className="us-small us-selection-note">{compact ? "Confirm your final selection after sign-in. Treatment is paid separately." : "Choose your final membership and review payment details in your account after sign-in. Dental treatment is paid separately."}</p>
   </div>;
 }
 
 function PricingChoices() {
-  return <div className="us-pricing-choice-row" id="benefit-membership"><article className="us-pricing-choice us-pricing-choice-featured"><p className="us-eyebrow">The U.S. app + network bundle</p><h2>DentaSmart Benefits Plan</h2><p className="us-product-pair">Personal AI Dentist <span aria-hidden="true">+</span> Nationwide Discounted Dental Network</p><PriceOffers /><ul className="us-check-list"><li><Check size={18} aria-hidden="true" /><span>Unlimited Quick Checks, Complete Oral Health Checkups and Treatment Plan Reviews while active</span></li><li><Check size={18} aria-hidden="true" /><span>Oral Health Score, history, report tracking and unlimited Dr. Din AI guidance while active</span></li><li><Check size={18} aria-hidden="true" /><span>Access to participating U.S. dentists’ discounted fees, with treatment paid separately</span></li></ul><p className="us-small">A dental discount membership, not insurance. <Link href="/us/faqs/">Read availability and membership FAQs.</Link></p></article>
-    <article className="us-pricing-choice"><p className="us-eyebrow">The standalone app · Available globally</p><h2>Personal AI Dentist</h2><p>Start with a dental question, without a network membership.</p><p className="us-price"><span>$0</span><span className="us-price-cadence">Free Quick Check</span></p><p className="us-small">Unlimited free checks. Free X-ray finding data is limited. Free accounts have 10 Dr. Din messages once per account.</p><div className="us-app-price-summary"><p><strong>Full Quick Check</strong><span>$19.99 per case</span></p><p><strong>Treatment Plan Review</strong><span>$29.99 per case</span></p><p><strong>Complete Care</strong><span>$74.99/year Individual<br />$149.99/year Family</span></p></div><ul className="us-check-list"><li><Check size={18} aria-hidden="true" /><span>Assessments based on your submitted mouth photos or supported X-rays</span></li><li><Check size={18} aria-hidden="true" /><span>Every AI-generated report reviewed and approved by licensed dentists before delivery</span></li><li><Check size={18} aria-hidden="true" /><span>iOS and Android. No dental discount network.</span></li></ul><div className="us-actions"><Action href="/us/download/" secondary>Start with the app</Action></div><Link className="us-text-link" href="#app-only">See app-only details <ArrowRight size={16} aria-hidden="true" /></Link></article></div>;
+  return <div className="us-pricing-choice-row" id="benefit-membership"><article className="us-pricing-choice us-pricing-choice-featured"><h2>DentaSmart Benefits Plan</h2><p className="us-product-pair">Personal AI Dentist <span aria-hidden="true">+</span> Nationwide Discounted Dental Network</p><PriceOffers compact /><p className="us-small us-pricing-boundary">U.S. dental discount membership, not insurance. <Link href="/us/faqs/">Availability and FAQs</Link></p></article>
+    <article className="us-pricing-choice"><h2>Personal AI Dentist</h2><p>Standalone app, available globally. No dental discount network.</p><p className="us-price"><span>$0</span><span className="us-price-cadence">Free Quick Check</span></p><p className="us-small">Unlimited free checks. Free X-ray findings are limited. iOS and Android.</p><div className="us-app-price-summary"><p><strong>Full Quick Check</strong><span>$19.99 per case</span></p><p><strong>Treatment Plan Review</strong><span>$29.99 per case</span></p><p><strong>Complete Care</strong><span>$74.99/year Individual<br />$149.99/year Family</span></p></div><div className="us-actions"><Action href="/us/download/" secondary>Start with the app</Action></div><Link className="us-text-link" href="#app-only">See app-only details <ArrowRight size={16} aria-hidden="true" /></Link></article></div>;
 }
 
 const appScreens = {
@@ -147,6 +148,7 @@ function BillingDetails() {
 
 function PricingBody() {
   return <><nav className="us-page-tabs us-wrap" aria-label="Pricing sections"><a href="#benefit-membership">Benefits Plan &amp; Personal AI Dentist</a><a href="#app-only">App-only details</a><a href="#billing-details">Billing details</a><Link href="/us/compare-dental-costs/">Cost calculator</Link></nav>
+    <p className="us-wrap us-small us-spaced">Free accounts include 10 Dr. Din messages once per account, not each month. Free X-ray finding data is limited.</p>
     <section className="us-section us-wrap" id="compare-inclusions"><SectionHeading title="Choose the support you need."><p>DentaSmart Benefits Plan includes Personal AI Dentist and the U.S. network. The standalone app is available globally, without network access. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Dr. Din replies are AI-generated and not individually dentist-reviewed.</p></SectionHeading><div className="us-pricing-include"><DigitalBenefits /><div className="us-card us-prose"><h3>Dental treatment is paid separately</h3><p>The membership gives you access to discounted fees at participating dentists. It does not pay claims or reimburse bills. Confirm participation, care availability and the exact fee with the office.</p><Link href="/us/dental-discount-plan-vs-insurance/" className="us-text-link">Benefits Plan vs. insurance <ArrowRight size={16} aria-hidden="true" /></Link><Link href="/us/faqs/" className="us-text-link">Read membership FAQs <ArrowRight size={16} aria-hidden="true" /></Link></div></div></section>
     <section className="us-section us-wrap" id="app-only"><SectionHeading eyebrow="Standalone Personal AI Dentist" title="App-only options, available globally."><p>Choose a digital service without joining DentaSmart Benefits Plan. These options do not include the dental discount network.</p></SectionHeading><div className="us-app-offers">{US_APP_ONLY_OFFERS.map(offer => <article className="us-card" key={offer.name}><div><h3>{offer.name}</h3><p>{offer.detail}</p></div><div className="us-app-offer-cost"><p><strong>{offer.price}</strong><span>{offer.billing}</span></p><Link className="us-text-link" href={offer.href}>View app-only option <ArrowRight size={16} aria-hidden="true" /></Link></div></article>)}</div><div className="us-pricing-footnotes"><p>Complete Care Family includes up to four total people, including the account holder. Additional active app-only family members are $19.99/year each after those four. This add-on does not apply to DentaSmart Benefits Plan.</p><p>Complete Care renews annually unless changed or cancelled under applicable billing rules, at the active plan price. Active add-ons contribute to its renewal total.</p><p>Already an active Benefits Plan member? Your included digital assessments are part of that membership. You do not need to buy them again as app-only assessments.</p></div></section><CostComparisonLink />
     <section className="us-wrap us-section us-section-compact" id="billing-details"><SectionHeading title="Read the billing terms before you commit."><p>Confirm your membership, full amount due and agreements through DentaSmart login before paying.</p></SectionHeading><BillingDetails /><PlanCta /></section></>;
@@ -186,7 +188,7 @@ function AffordableBody() {
 }
 
 function CostComparisonLink() {
-  return <section className="us-band"><div className="us-wrap us-split"><SectionHeading eyebrow="Compare known costs" title="Put the same care and people on both sides."><p>Use full annual insurance premiums, the estimated patient share and a confirmed participating-office quote. Organization mode separates employer and member costs.</p></SectionHeading><div className="us-card us-prose"><h3>A one-year cost comparison</h3><p>The tool adds your entered estimates. It does not decide coverage, forecast care or promise savings. Discount-plan fees and insurance benefits may not combine.</p><Action href="/us/compare-dental-costs/" secondary>Use the dental cost calculator</Action></div></div></section>;
+  return <section className="us-band"><div className="us-wrap us-split"><SectionHeading eyebrow="Compare dental costs" title="See membership, premiums and dentist bills together."><p>Compare a household or workforce using dated insurance examples or your actual policy. Check the same people and care, with separate member and employer costs.</p></SectionHeading><div className="us-card us-prose"><h3>One year, five years and the math behind both</h3><p>Review estimates and source assumptions, then confirm policy terms and participating-office fees. Results do not decide coverage or promise savings. Discount fees and insurance benefits may not combine.</p><Action href="/us/compare-dental-costs/" secondary>Use the dental cost calculator</Action></div></div></section>;
 }
 
 function PartnerBody({ content, path }: { content: PageContent; path: string }) {
@@ -205,7 +207,7 @@ function JoinBody() {
 
 const eyebrowByPath: Record<string, string> = {
   "/us": "DentaSmart · United States",
-  "/us/benefit-plan": "For life without dental insurance",
+  "/us/benefit-plan": "With or without dental insurance",
   "/us/pricing": "Compare your options",
   "/us/find-a-dentist": "Before you choose a plan",
   "/us/how-it-works": "App reports and membership",
@@ -252,14 +254,14 @@ export default function UsExperience() {
     <SEO title={page.title} description={page.description} canonical={`https://dentasmart.ai${page.path}/`} textMetadataOwner="us" />
     <UsNavigation />
     <main id="us-main" tabIndex={-1}>
-      {isPricing ? <section className="us-hero us-pricing-hero"><div className="us-wrap"><p className="us-eyebrow">DentaSmart pricing</p><h1>{content.heading}</h1><p className="us-hero-intro">{content.intro}</p><PricingChoices /></div></section> : <section className="us-hero"><div className="us-wrap us-hero-grid"><div className="us-hero-copy">
+      {isPricing ? <section className="us-hero us-pricing-hero"><div className="us-wrap"><h1>{content.heading}</h1><p className="us-hero-intro">{content.intro}</p><PricingChoices /></div></section> : <section className="us-hero"><div className="us-wrap us-hero-grid"><div className="us-hero-copy">
         {!isHome && <nav className="us-breadcrumb" aria-label="Breadcrumb"><Link href="/us/">United States</Link><span aria-hidden="true">/</span>{isPartner && page.path !== "/us/partners" && <><Link href="/us/partners/">Partners</Link><span aria-hidden="true">/</span></>}{partnerGroup && <><Link href={partnerGroup.href}>{partnerGroup.title}</Link><span aria-hidden="true">/</span></>}<span>{page.path.split("/").pop()?.replace(/-/g, " ")}</span></nav>}
-        <p className="us-eyebrow">{eyebrowByPath[page.path] || (isPartner ? "DentaSmart partnerships" : "Compare entered dental costs")}</p><h1>{content.heading}</h1><p className="us-hero-intro">{content.intro}</p>
+        <p className="us-eyebrow">{eyebrowByPath[page.path] || (isPartner ? "DentaSmart partnerships" : "Compare dental insurance and membership")}</p><h1>{content.heading}</h1><p className="us-hero-intro">{content.intro}</p>
         <div className="us-actions"><Action href={content.primaryHref}>{content.primaryCta}</Action>{!isPartner && !isCalculator && !isJoin && !isDownload && <Action href="/us/download/" secondary>Start with the app</Action>}</div>
         <p className="us-small us-spaced">U.S. bundle: Personal AI Dentist + Nationwide Discounted Dental Network. <Link className="us-inline-link" href="/">Explore the globally available standalone app.</Link></p>
       </div><AppVisual path={page.path} visualRole={content.visualRole} /></div></section>}
       <section className="us-answer-section us-wrap" aria-labelledby="us-answer-title"><div className="us-answer-card"><p className="us-eyebrow">A clear answer</p><h2 id="us-answer-title">{content.answerTitle}</h2><p>{content.answer}</p></div></section>
-      <ThreeSteps content={content} path={page.path} />
+      {!isCalculator && <ThreeSteps content={content} path={page.path} />}
       {page.path === "/us" && <HomeBody />}
       {page.path === "/us/benefit-plan" && <BenefitBody />}
       {page.path === "/us/pricing" && <PricingBody />}
@@ -271,7 +273,7 @@ export default function UsExperience() {
       {page.path === "/us/affordable-dental-care" && <AffordableBody />}
       {isJoin && <JoinBody />}
       {isPartner && <PartnerBody content={content} path={page.path} />}
-      {isCalculator && <UsCostComparison />}
+      {isCalculator && <><UsCostComparison /><ThreeSteps content={content} path={page.path} /></>}
       <section className="us-section us-wrap us-faq-section" aria-labelledby="us-faq-title"><div><p className="us-eyebrow">Before you decide</p><h2 id="us-faq-title">{page.path === "/us/faqs" ? "Benefits Plan FAQs" : "Questions about this next step"}</h2>{page.path !== "/us/faqs" && <Link href="/us/faqs/" className="us-text-link">Read all Benefits Plan FAQs <ArrowRight size={16} aria-hidden="true" /></Link>}</div><FaqList items={faqs} /></section>
       <section className="us-final-section"><div className="us-wrap"><div className="us-final-card"><h2>{content.payoffTitle}</h2><p>{content.payoff}</p><div className="us-actions"><Action href={content.primaryHref}>{content.primaryCta}</Action></div><div className="us-actions"><Action href="/us/compare-dental-costs/" secondary>Use the cost calculator</Action><Action href="/us/download/" secondary>Download the app</Action></div></div><SafetyNote /></div></section>
     </main>

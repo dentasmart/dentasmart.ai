@@ -1,9 +1,16 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Router } from "wouter";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import UsCostComparison from "../client/src/pages/us/UsCostComparison";
+import { Results } from "../client/src/components/us/calculator/Results";
+import { calculateScenario, createDefaultScenario } from "../shared/dentalCalculator";
+import {
+  AUTOSAVE_KEY, BROWSER_SAVE_KEY, clearBrowserScenario, createDocument, createShareLink,
+  exportScenarioJson, makeSnapshot, normalizeScenario, parseScenarioDocument,
+  readShareFragment, restoreAutosave, restoreFromBrowser, saveAutosave, saveInBrowser,
+} from "../client/src/lib/dentalCalculator/state";
 import {
   calculateUsCostComparison,
   validateUsCostComparison,
@@ -217,36 +224,160 @@ describe("local one-year entered-input cost comparison", () => {
     }
   });
 
-  it("initially renders blank labelled controls and no fabricated or automatic result", () => {
+  it("starts on labelled default answers and exposes a separate engine-backed five-year comparison", () => {
     const html = renderToStaticMarkup(createElement(Router, { ssrPath: "/us/compare-dental-costs/" }, createElement(UsCostComparison)));
-    expect(html).toContain('id="cost-calculator" class="us-section us-wrap"');
+    expect(html).toContain('id="cost-calculator"');
+    expect(html).toContain('data-testid="dental-calculator" data-screen="answers"');
+    expect(html).toContain('aria-label="Calculator steps"');
+    expect(html).toContain('aria-current="step"><span>1</span> Your answers');
+    expect(html).toContain('data-testid="calculator-compare"');
     expect(html).toContain('aria-live="polite" aria-atomic="true"');
-    expect(html).toContain('type="button"');
-    expect(html).not.toMatch(/<form\b|type="submit"|\bchecked=""/);
-    expect(html.match(/type="number"/g)).toHaveLength(3);
+    expect(html).not.toMatch(/<form\b|type="submit"/);
     const numericInputs = html.match(/<input\b[^>]*type="number"[^>]*>/g) ?? [];
-    for (const input of numericInputs) expect(input).toContain('value=""');
-    expect(html).not.toContain('id="us-calc-results-title"');
-    expect(html).toContain('href="/us/join/"');
-    expect(html).toContain('href="/us/partners/"');
+    expect(numericInputs.length).toBeGreaterThan(3);
+    for (const input of numericInputs) {
+      const id = input.match(/\bid="([^"]+)"/)?.[1];
+      expect(id).toBeTruthy();
+      expect(html).toContain(`<label for="${id}">`);
+    }
+    expect(numericInputs.some(input => input.includes('value="40"'))).toBe(true);
+    expect(html).not.toContain('data-testid="calculator-results"');
+    for (const label of ["Individual / family", "Employer", "No dental plan", "Not checked", "Save scenario JSON", "Open saved JSON", "Download branded PDF", "Save in this browser", "Copy comparison link"]) expect(html).toContain(label);
+    expect(html).toContain("not dental insurance");
+    expect(html).toContain("not individually dentist-reviewed");
+
+    const scenario = createDefaultScenario();
+    const base = calculateScenario(scenario, "base");
+    expect(base.caseType).toBe("base");
+    expect(base.rows.every(row => row.years.length === 5)).toBe(true);
+    const results = renderToStaticMarkup(createElement(Results, {
+      scenario, base, whatIf: null,
+      view: { screen: "comparison", selectedOptionId: "benefit", perspective: "member" },
+      onView: () => undefined, update: () => undefined, manual: false, onAutomatic: () => undefined,
+    }));
+    for (const text of ['data-testid="calculator-results"', "Edit answers", "Five-year planning", "Five-year total", "Year 5", "0% AI care savings", "not confirmed available quotes", "Do not cancel coverage"]) expect(results).toContain(text);
+    const selected = base.rows.find(row => row.id === "benefit")!;
+    expect(results).toContain(selected.years[0].memberCost!.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2 }));
   });
 
-  it("uses the validated calculation API and clears stale feedback on every input edit", () => {
+  it("normalizes before the pure engine and invalidates derived results and share feedback on scenario edits", () => {
     const ui = source("client/src/pages/us/UsCostComparison.tsx");
-    expect(ui).toContain("setOutcome(calculateUsCostComparison(input))");
-    expect(ui).toMatch(/function update[\s\S]*?setInput\([\s\S]*?setOutcome\(null\)/);
-    const handlers = [...ui.matchAll(/onChange=\{([^\n]*?)\}/g)];
-    expect(handlers.length).toBeGreaterThan(5);
-    for (const handler of handlers) expect(handler[1]).toContain("update(");
-    for (const method of ["deductible", "copays", "coinsurance", "waiting periods", "benefit limits", "exclusions", "network rules", "does not independently verify", "Self-funded or mixed groups", "Employer care allowances", "not a live", "full yearly premium", "not insurance"]) expect(ui).toContain(method);
+    // Results are derived, not a second stale outcome state: scenario is the memo dependency.
+    const calculation = ui.slice(ui.indexOf("const calculated ="), ui.indexOf("const suggestedId ="));
+    expect(calculation).toMatch(/useMemo[\s\S]*?normalizeScenario\(scenario\)/);
+    expect(calculation).toMatch(/if\s*\(!checked\.ok\s*\|\|\s*!checked\.scenario\)\s*return\s*\{\s*base:\s*null,\s*whatIf:\s*null/);
+    expect(calculation).toMatch(/base:\s*calculateScenario\(checked\.scenario,\s*"base"\)/);
+    expect(calculation).toMatch(/scenario\.aiWhatIf\.enabled\s*\?\s*calculateScenario\(checked\.scenario,\s*"aiWhatIf"\)\s*:\s*null/);
+    expect(calculation).toMatch(/\},\s*\[scenario\]\)/);
+    expect(ui).not.toMatch(/setOutcome|\[\s*(?:base|whatIf|calculated)\s*,[^\]]*\]\s*=\s*useState/);
+    const update = ui.slice(ui.indexOf("function update("), ui.indexOf("function switchAudience("));
+    expect(update).toMatch(/setScenario\(\(previous\)\s*=>\s*updater\(previous\)\)/);
+    expect(update).toMatch(/setErrors\(\[\]\)/);
+    expect(update).toMatch(/setShareUrl\(""\)/);
+    const compare = ui.slice(ui.indexOf("function compare("), ui.indexOf("function applyDocument("));
+    expect(compare).toMatch(/if\s*\(calculated\.errors\.length\s*\|\|\s*!calculated\.base\)[\s\S]*?return;/);
+    expect(compare).toMatch(/screen:\s*"comparison"/);
+    expect(ui).toMatch(/view\.screen\s*===\s*"comparison"\s*&&\s*calculated\.base\s*\?\s*\(\s*<Results[\s\S]*?base=\{calculated\.base\}[\s\S]*?\)\s*:\s*\(\s*<Answers/);
+    expect(source("client/src/components/us/calculator/Results.tsx")).toMatch(/onClick=\{\(\)\s*=>\s*onView\(\{\s*screen:\s*"answers"\s*\}\)\}/);
+    for (const component of ["Answers", "CareEditor", "PolicyEditor", "Results"]) expect(source(`client/src/components/us/calculator/${component}.tsx`)).not.toMatch(/setScenario|calculateUsCostComparison/);
+    expect(source("client/src/components/us/calculator/common.tsx")).toMatch(/event\.target\.value\s*===\s*""[\s\S]*?nullable\s*\?\s*null\s*:\s*Number\.NaN/);
+
+    const scenario = createDefaultScenario();
+    const original = JSON.stringify(scenario);
+    const before = calculateScenario(scenario, "base");
+    expect(JSON.stringify(scenario)).toBe(original);
+    const edited = { ...scenario, household: { ...scenario.household, members: scenario.household.members.map(member => ({ ...member, care: "moderate" as const })) } };
+    const after = calculateScenario(edited, "base");
+    expect(after.rows.find(row => row.id === "benefit")!.years[0].memberCost).not.toBe(before.rows.find(row => row.id === "benefit")!.years[0].memberCost);
+    expect(normalizeScenario({ ...edited, neededMonth: NaN }).ok).toBe(false);
+    const snapshot = makeSnapshot(createDocument(edited));
+    expect(snapshot.base).toEqual(after);
+    edited.household.members[0].age = 41;
+    expect(snapshot.document.scenario.household.members[0].age).toBe(40);
+    expect(Object.isFrozen(snapshot)).toBe(true);
+    expect(ui).toMatch(/const snapshot\s*=\s*makeSnapshot\(documentNow\(\)\)[\s\S]*?await exportPdf\(snapshot\)/);
   });
 
-  it("has no persistence, transmission, tracking, clinical fields or winner model", () => {
+  it("allows validated local save and fragment sharing without scenario transmission, medical records or false insurance availability", () => {
     const ui = source("client/src/pages/us/UsCostComparison.tsx");
-    const model = source("shared/usCostComparison.ts");
-    for (const text of [ui, model]) expect(text).not.toMatch(/localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest|navigator\.|URLSearchParams|sendBeacon|trackEvent|useMutation|useQuery|<form\b|type="(?:file|submit)"|onSubmit|dangerouslySetInnerHTML/);
-    expect(model).not.toMatch(/winner|savings|claimsEstimate|careReduction|inflation|carrier|procedureCode/i);
-    const ids = [...ui.matchAll(/numberField\("([^"]+)"/g)].map((match) => match[1]);
-    expect(ids).toEqual(["individualMemberships", "familyMemberships", "annualInsurancePremium", "insurancePatientTreatment", "participatingTreatmentQuote", "employerPremiumContributionPercent", "employerMembershipContributionPercent"]);
+    const files = ["client/src/pages/us/UsCostComparison.tsx", "shared/usCostComparison.ts"];
+    for (const directory of ["client/src/components/us/calculator", "client/src/lib/dentalCalculator", "shared/dentalCalculator"]) {
+      for (const file of readdirSync(new URL(`../${directory}/`, import.meta.url)).filter(file => /\.tsx?$/.test(file))) files.push(`${directory}/${file}`);
+    }
+    for (const file of files) {
+      const text = source(file);
+      expect(text, file).not.toMatch(/XMLHttpRequest|WebSocket|EventSource|sendBeacon|trackEvent|useMutation|useQuery|document\.cookie|sessionStorage|dangerouslySetInnerHTML|<form\b|type="submit"|onSubmit|(?:from\s*|import\s*\()["'][^"']*(?:axios|trpc|analytics)[^"']*["']/);
+      if (!file.endsWith("/pdf.ts")) expect(text, file).not.toMatch(/\bfetch\s*\(|navigator\.(?!clipboard\b)/);
+    }
+    // Branding reads are not a scenario API: only fixed same-origin public fonts/logo, no credentials/body.
+    const pdf = source("client/src/lib/dentalCalculator/pdf.ts");
+    expect(pdf.match(/\bfetch\s*\(/g)).toHaveLength(1);
+    expect(pdf).toMatch(/fetch\(path,\s*\{\s*mode:\s*"same-origin",\s*credentials:\s*"omit",\s*redirect:\s*"error",\s*referrerPolicy:\s*"no-referrer"\s*\}\)/);
+    expect(pdf).toMatch(/const STATIC_ASSETS\s*=\s*\["\/calculator-assets\/poppins-regular\.ttf",\s*"\/calculator-assets\/poppins-semibold\.ttf",\s*"\/images\/dentasmart_logo_official\.png"\]\s*as const/);
+    expect(ui).toMatch(/\[autosaveEnabled,\s*setAutosaveEnabled\]\s*=\s*useState\(false\)/);
+    expect(ui).toMatch(/!initialized\s*\|\|\s*!autosaveEnabled\s*\|\|\s*restoreChoices\.length\s*\|\|\s*!calculated\.base/);
+    expect(ui).toContain("Your current answers have not been replaced.");
+    expect(ui).toContain("Links are not encrypted.");
+    expect(ui).toContain("Browser saves stay on this device; no account is created.");
+    expect(ui).toMatch(/type="file"[\s\S]*?accept="\.json,application\/json"/);
+    expect(ui).toMatch(/if\s*\(file\.size\s*>\s*MAX_JSON_BYTES\)[\s\S]*?return;/);
+    expect(ui).toMatch(/parseScenarioDocument\(await file\.text\(\)\)[\s\S]*?if\s*\(!result\.ok\)[\s\S]*?return;[\s\S]*?applyDocument\(result\.document/);
+
+    const scenario = createDefaultScenario();
+    const document = createDocument(scenario);
+    expect(parseScenarioDocument(exportScenarioJson(document))).toMatchObject({ ok: true, document });
+    const store = new Map<string, string>();
+    vi.stubGlobal("localStorage", { getItem: (key: string) => store.get(key) ?? null, setItem: (key: string, value: string) => store.set(key, value), removeItem: (key: string) => store.delete(key) });
+    try {
+      expect(BROWSER_SAVE_KEY).not.toBe(AUTOSAVE_KEY);
+      expect(saveInBrowser(document).ok).toBe(true);
+      const edited = createDocument({ ...scenario, neededMonth: 4 });
+      expect(saveAutosave(edited).ok).toBe(true);
+      expect(restoreFromBrowser()).toMatchObject({ ok: true, document });
+      expect(restoreAutosave()).toMatchObject({ ok: true, document: edited });
+      clearBrowserScenario();
+      expect(restoreFromBrowser().ok).toBe(false);
+      expect(restoreAutosave().ok).toBe(false);
+      vi.stubGlobal("localStorage", { setItem: () => { throw new Error("Storage blocked"); } });
+      expect(saveInBrowser(document)).toMatchObject({ ok: false, error: expect.stringContaining("JSON") });
+    } finally { vi.unstubAllGlobals(); }
+    const link = createShareLink(document, "https://dentasmart.ai/us/compare-dental-costs/?private=token&utm_source=old#old");
+    expect(link.ok).toBe(true);
+    if (!link.ok) throw new Error(link.error);
+    const url = new URL(link.url);
+    expect(url.search).toBe("");
+    expect(url.hash).toMatch(/^#ds-calc=/);
+    expect(readShareFragment(url.hash)).toMatchObject({ ok: true, document });
+    expect(createShareLink(document, "http://dentasmart.ai/us/compare-dental-costs/").ok).toBe(false);
+    const privateSource = createDefaultScenario();
+    privateSource.policyOverrides.cigna = { sourceUrl: "https://example.org/quote?private=token" };
+    expect(createShareLink(createDocument(privateSource), url.origin + url.pathname).ok).toBe(false);
+    for (const field of ["diagnosis", "medicalRecords", "patientName", "email", "phone", "ssn"]) {
+      expect(normalizeScenario({ ...scenario, [field]: "private" }).ok, field).toBe(false);
+      expect(normalizeScenario({ ...scenario, household: { ...scenario.household, members: [{ ...scenario.household.members[0], [field]: "private" }] } }).ok, field).toBe(false);
+      expect(parseScenarioDocument(JSON.stringify({ ...document, scenario: { ...scenario, [field]: "private" } })).ok, field).toBe(false);
+    }
+    const base = calculateScenario(scenario);
+    const insurance = base.rows.filter(row => row.kind === "insurance");
+    expect(insurance.length).toBeGreaterThan(0);
+    expect(insurance.every(row => !row.rankingEligible && row.years.every(year => year.availability !== "eligible"))).toBe(true);
+    expect(insurance.map(row => row.id)).not.toContain(base.recommendation.lowestCostId);
+    const unmatched = insurance.find(row => row.years[0].priced && row.years[0].availability === "unmatched")!;
+    expect(unmatched).toBeDefined();
+    const html = renderToStaticMarkup(createElement(Results, { scenario, base, whatIf: null, view: { screen: "comparison", selectedOptionId: unmatched.id, perspective: "member" }, onView: () => undefined, update: () => undefined, manual: true, onAutomatic: () => undefined }));
+    expect(html).toContain("Check inputs before comparing savings");
+    expect(html).toContain("unmatched illustration");
+    expect(html).toContain("Not an available-offer ranking");
+    expect(html).toContain("matching local quote and policy details are needed");
+    expect(html).not.toContain("Estimated annual savings");
+    for (const state of ["UT", "VT", "WA"]) {
+      const result = calculateScenario({ ...scenario, state });
+      const benefit = result.rows.find(row => row.id === "benefit")!;
+      expect(benefit.rankingEligible).toBe(false);
+      expect(benefit.years.every(year => !year.priced && year.availability === "ineligible" && year.memberCost === null)).toBe(true);
+    }
+    const unknown = calculateScenario({ ...scenario, policyOverrides: { cigna: { monthly: null } } }).rows.find(row => row.id === "insurance:cigna")!;
+    expect(unknown.rankingEligible).toBe(false);
+    expect(unknown.years.every(year => !year.priced && year.memberCost === null)).toBe(true);
   });
 });

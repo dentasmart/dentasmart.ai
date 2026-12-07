@@ -1,14 +1,15 @@
-/* Scoped to the U.S. header; the existing 767px / 1240px breakpoints stay intact. */
+/* Header-only breakpoint: one desktop row at 1440px+, hamburger below it.
+   The page's existing 767px / 1240px content breakpoints stay independent. */
 .us-experience .us-header .us-nav-shell {
   position: relative;
   flex-wrap: nowrap;
-  column-gap: clamp(12px, 1.6vw, 24px);
+  column-gap: clamp(12px, 1.2vw, 20px);
 }
 
 .us-experience .us-header .us-desktop-nav {
   flex: 0 0 auto;
   flex-wrap: nowrap;
-  gap: clamp(10px, 1.2vw, 18px);
+  gap: clamp(12px, .9vw, 18px);
 }
 
 .us-experience .us-header .us-partner-navigation {
@@ -61,7 +62,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   margin-inline: auto;
-  padding: 26px;
+  padding: 18px;
   border: 1px solid var(--us-rule, #d2d9d9);
   border-top: 3px solid var(--us-brand, #21b9c6);
   border-radius: 18px;
@@ -94,7 +95,7 @@
   border: 0;
   border-radius: 8px;
   color: var(--us-ink, #232020);
-  font-size: .81rem;
+  font-size: .875rem;
   line-height: 1.55;
   white-space: normal;
   text-align: left;
@@ -114,13 +115,6 @@
   text-underline-offset: 3px;
 }
 
-.us-experience .us-header .us-partner-group-description {
-  margin: 0 10px 14px;
-  color: var(--us-muted, #575454);
-  font-size: .74rem;
-  line-height: 1.65;
-}
-
 .us-experience .us-header .us-partner-group ul {
   list-style: none;
   margin: 0;
@@ -130,23 +124,6 @@
 
 .us-experience .us-header .us-partner-group li + li {
   margin-top: 3px;
-}
-
-.us-experience .us-header .us-partner-item-title,
-.us-experience .us-header .us-partner-item-description {
-  display: block;
-}
-
-.us-experience .us-header .us-partner-item-title {
-  font-weight: 500;
-}
-
-.us-experience .us-header .us-partner-item-description {
-  margin-top: 3px;
-  color: var(--us-muted, #575454);
-  font-size: .72rem;
-  font-weight: 400;
-  line-height: 1.65;
 }
 
 .us-experience .us-header .us-partner-navigation :where(a, button):focus-visible {
@@ -194,10 +171,26 @@
   }
 }
 
-/* The existing tablet layout shows both top links and a hamburger. Once the
-   hamburger is expanded, expose only its Partners disclosure to assistive tech. */
-@media (max-width: 1240px) {
-  .us-experience .us-header .us-partner-mobile-expanded .us-partner-navigation-desktop {
+/* Do not expose a second set of links beside the hamburger on tablets.
+   The !important mobile display overrides the legacy min-width:1241px rule. */
+@media (max-width: 1439px) {
+  .us-experience .us-header .us-desktop-nav,
+  .us-experience .us-header .us-desktop-tools {
     display: none;
+  }
+
+  .us-experience .us-header .us-menu-toggle {
+    display: inline-flex;
+  }
+
+  .us-experience .us-header .us-mobile-navigation:not([hidden]) {
+    display: block !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .us-experience .us-header .us-menu-toggle,
+  .us-experience .us-header .us-mobile-navigation {
+    display: none !important;
   }
 }

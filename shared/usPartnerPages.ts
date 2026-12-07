@@ -5,12 +5,12 @@ export const US_PARTNER_GROUPS = [
   {
     "href": "/us/partners/businesses-organizations/",
     "title": "Businesses & organizations",
-    "description": "Choose an employee benefit or a voluntary member offering.",
+    "description": "Explore dental support for businesses with 1–19 or 20–200 employees, or a voluntary member offering.",
     "items": [
       {
         "href": "/us/partners/businesses-organizations/employers/",
         "title": "Employers & businesses",
-        "description": "Explore an employee dental benefit or app support alongside insurance. Discuss employer contributions, employee enrollment and rollout requirements."
+        "description": "Explore dental support for businesses with 1–19 or 20–200 employees. Discuss a first dental benefit, app support alongside insurance and employer contributions."
       },
       {
         "href": "/us/partners/businesses-organizations/self-funded-employers/",
@@ -69,9 +69,9 @@ export const US_PARTNER_PAGES = [
   {
     "path": "/us/partners/businesses-organizations/employers",
     "title": "Employee Dental Benefits for Employers and Businesses",
-    "description": "Explore an employee dental benefit or app support alongside insurance. Discuss employer contributions, employee enrollment and rollout requirements.",
-    "heading": "Discuss a dental benefit for your employees",
-    "intro": "You may be considering a first dental benefit or looking for app support alongside existing insurance. Before choosing an offering, you need to know what employees get, who pays and how enrollment would work."
+    "description": "Explore dental support for businesses with 1–19 or 20–200 employees. Discuss a first dental benefit, app support alongside insurance and employer contributions.",
+    "heading": "Dental support for your employees",
+    "intro": "We focus on businesses with 1–19 or 20–200 employees. Explore a first dental benefit or app support alongside insurance, then confirm contributions and enrollment before rollout."
   },
   {
     "path": "/us/partners/businesses-organizations/self-funded-employers",
@@ -84,14 +84,14 @@ export const US_PARTNER_PAGES = [
     "path": "/us/partners/businesses-organizations/associations",
     "title": "Voluntary Dental Member Benefits for Associations",
     "description": "Explore a voluntary dental offering for association members. Discuss member locations, app support, payment, enrollment and your association’s communication role.",
-    "heading": "A voluntary dental offering for your association’s members",
-    "intro": "Your members may live in different states and have different dental needs. Before adding an offering, your association needs to know who it could serve and what you would be responsible for explaining."
+    "heading": "Dental support for association members",
+    "intro": "Members may live in different states and have different dental needs. Before adding a voluntary offering, check who it could serve, what members pay and what your association would explain."
   },
   {
     "path": "/us/partners/businesses-organizations/unions",
     "title": "Voluntary Dental Benefits for Union Members",
     "description": "Discuss a voluntary union member dental offering, with app support, a U.S. discount network and clear responsibilities alongside existing benefits.",
-    "heading": "Discuss a voluntary dental offering for your union",
+    "heading": "Voluntary dental support for union members",
     "intro": "Members may have different dental benefits depending on their employer. Your union needs a clear account of what an optional offering adds, what members pay and who answers their questions."
   },
   {
@@ -99,37 +99,37 @@ export const US_PARTNER_PAGES = [
     "title": "Dental Benefit Partnerships for Brokers",
     "description": "Discuss a client offering with DentaSmart. Compare member locations, existing insurance, app benefits and network fees before agreeing on responsibilities.",
     "heading": "Dental benefit partnerships for brokers",
-    "intro": "A client may want dental support, but you need to explain what members would receive, what they would pay and how it fits their current benefits. Start with those questions before discussing a client offering."
+    "intro": "Help clients explain what members receive, what they pay and how an offering fits existing benefits. Agree on duties, enrollment and support before presenting a proposal."
   },
   {
     "path": "/us/partners/brokers-consultants/consultants",
     "title": "Dental Benefits Partnerships for Consultants",
     "description": "Scope a proposed dental benefit evaluation for your client. Compare member needs, existing insurance, app benefits and the separate network payment model.",
-    "heading": "Scope a dental benefit evaluation for your client",
+    "heading": "Evaluate a dental benefit for your client",
     "intro": "Your client needs a clear reason to consider another benefit. Start with the member need, the existing insurance terms and the question an evaluation should answer."
   },
   {
     "path": "/us/partners/dentists-dsos/dental-clinics",
     "title": "Partnerships for Independent Dental Clinics",
     "description": "Explore a DentaSmart partnership for an independent dental clinic, with patient-held reports, Treatment Plan Review and a clearly scoped pilot.",
-    "heading": "App support for your clinic's patient conversations",
-    "intro": "Consider a partnership when your practice wants to explore support for patients' questions between visits or treatment plan discussions. Start with one defined use and the staff time it would need."
+    "heading": "App support for patient conversations",
+    "intro": "Explore support for patient questions between visits or during treatment-plan discussions. Start with one use, the staff time it needs and clear consent before a pilot."
   },
   {
     "path": "/us/partners/dentists-dsos/dsos",
     "title": "Dental Support Organization Partnerships",
     "description": "Explore a DentaSmart partnership for your dental support organization. Discuss patient questions, practice responsibilities and a proposed multi-location pilot.",
-    "heading": "Discuss a partnership for your dental support organization",
-    "intro": "Dental support organizations help practices with business tasks such as staffing, billing and operations. A partnership discussion may fit when your DSO wants to explore app support for patient questions across several practices, with clear responsibilities for each location."
+    "heading": "App support across your dental practices",
+    "intro": "Dental support organizations (DSOs) help practices with business tasks. Explore app support for patient questions across practices, with agreed clinical roles, patient consent and costs before a pilot."
   }
 ] as const;
 
 export const US_PARTNER_PAGE_CONTENT = {
   "/us/partners/businesses-organizations/employers": {
-    "heading": "Discuss a dental benefit for your employees",
-    "intro": "You may be considering a first dental benefit or looking for app support alongside existing insurance. Before choosing an offering, you need to know what employees get, who pays and how enrollment would work.",
+    "heading": "Dental support for your employees",
+    "intro": "We focus on businesses with 1–19 or 20–200 employees. Explore a first dental benefit or app support alongside insurance, then confirm contributions and enrollment before rollout.",
     "answerTitle": "When does an employer partnership fit?",
-    "answer": "Talk with DentaSmart when you want to discuss an employee membership benefit. The DentaSmart Benefits Plan combines Complete Care app benefits with access to the Nationwide Discounted Dental Network. It is a discount membership, not insurance. Any employer rollout needs operational confirmation before employees enroll.",
+    "answer": "Talk with DentaSmart when you want to discuss an employee membership benefit. Other business sizes can also contact us. The DentaSmart Benefits Plan combines Complete Care app benefits with access to the Nationwide Discounted Dental Network. It is a discount membership, not insurance. Any employer rollout needs operational confirmation before employees enroll.",
     "steps": [
       {
         "title": "1. Describe your workforce",
@@ -250,8 +250,8 @@ export const US_PARTNER_PAGE_CONTENT = {
     "seoIntent": "Serve self-funded employers evaluating a measured dental benefit pilot, with clear baseline, TPA, aggregate-data and member-review boundaries rather than insurance replacement or claims-savings promises."
   },
   "/us/partners/businesses-organizations/associations": {
-    "heading": "A voluntary dental offering for your association’s members",
-    "intro": "Your members may live in different states and have different dental needs. Before adding an offering, your association needs to know who it could serve and what you would be responsible for explaining.",
+    "heading": "Dental support for association members",
+    "intro": "Members may live in different states and have different dental needs. Before adding a voluntary offering, check who it could serve, what members pay and what your association would explain.",
     "answerTitle": "When an association partnership may fit",
     "answer": "Discuss DentaSmart when your association wants to explore voluntary dental support for members. Start with member needs and locations, then agree on the proposed payment, enrollment and support arrangements before sharing an offer.",
     "steps": [
@@ -312,7 +312,7 @@ export const US_PARTNER_PAGE_CONTENT = {
     "seoIntent": "Help association decision-makers evaluate a voluntary dental member offering, distinguish app and discount-network benefits, and discuss proposed communication, payment, enrollment and support responsibilities."
   },
   "/us/partners/businesses-organizations/unions": {
-    "heading": "Discuss a voluntary dental offering for your union",
+    "heading": "Voluntary dental support for union members",
     "intro": "Members may have different dental benefits depending on their employer. Your union needs a clear account of what an optional offering adds, what members pay and who answers their questions.",
     "answerTitle": "When a union partnership may fit",
     "answer": "Discuss DentaSmart when your union wants to explore voluntary dental app support alongside members’ existing benefits. The discussion should cover member needs, locations, proposed payment, enrollment and support before anyone is invited to join.",
@@ -375,7 +375,7 @@ export const US_PARTNER_PAGE_CONTENT = {
   },
   "/us/partners/brokers-consultants/brokers": {
     "heading": "Dental benefit partnerships for brokers",
-    "intro": "A client may want dental support, but you need to explain what members would receive, what they would pay and how it fits their current benefits. Start with those questions before discussing a client offering.",
+    "intro": "Help clients explain what members receive, what they pay and how an offering fits existing benefits. Agree on duties, enrollment and support before presenting a proposal.",
     "answerTitle": "When a partnership may fit",
     "answer": "Talk with DentaSmart when a client wants to consider app-based dental support or a discount membership. Compare the client's needs, eligible member locations and existing insurance terms. A proposed offering needs agreed commercial duties, enrollment and support arrangements before you present it as ready for members.",
     "steps": [
@@ -436,7 +436,7 @@ export const US_PARTNER_PAGE_CONTENT = {
     "seoIntent": "Help brokers evaluating a DentaSmart client offering understand when to discuss a partnership, what members receive and which commercial and support duties require agreement."
   },
   "/us/partners/brokers-consultants/consultants": {
-    "heading": "Scope a dental benefit evaluation for your client",
+    "heading": "Evaluate a dental benefit for your client",
     "intro": "Your client needs a clear reason to consider another benefit. Start with the member need, the existing insurance terms and the question an evaluation should answer.",
     "answerTitle": "When does a consultant partnership fit?",
     "answer": "Discuss a partnership with DentaSmart when your client wants to evaluate app support alongside existing dental benefits or explore a discount membership. Consultants can help scope a defined evaluation or proposed pilot. Agree on its purpose, member locations and responsibilities before recommending a rollout.",
@@ -498,8 +498,8 @@ export const US_PARTNER_PAGE_CONTENT = {
     "seoIntent": "Serve consultants assessing a dental benefit partnership or defined client evaluation, with clear app, discount membership, eligibility and responsibility boundaries."
   },
   "/us/partners/dentists-dsos/dental-clinics": {
-    "heading": "App support for your clinic's patient conversations",
-    "intro": "Consider a partnership when your practice wants to explore support for patients' questions between visits or treatment plan discussions. Start with one defined use and the staff time it would need.",
+    "heading": "App support for patient conversations",
+    "intro": "Explore support for patient questions between visits or during treatment-plan discussions. Start with one use, the staff time it needs and clear consent before a pilot.",
     "answerTitle": "When does a clinic partnership fit?",
     "answer": "DentaSmart can support treatment discussions through patient-held submitted history and dentist-reviewed assessment reports, including Treatment Plan Review. A clinic partnership could scope clinic-first routing or review by your clinic's licensed dentists. These are proposals to agree before a pilot, not settings available today.",
     "steps": [
@@ -560,8 +560,8 @@ export const US_PARTNER_PAGE_CONTENT = {
     "seoIntent": "Serve independent dental clinic owners assessing a DentaSmart partnership for treatment discussions and between-visit app support. Explain current report capabilities separately from proposed clinic workflows, payment arrangements and pilot responsibilities."
   },
   "/us/partners/dentists-dsos/dsos": {
-    "heading": "Discuss a partnership for your dental support organization",
-    "intro": "Dental support organizations help practices with business tasks such as staffing, billing and operations. A partnership discussion may fit when your DSO wants to explore app support for patient questions across several practices, with clear responsibilities for each location.",
+    "heading": "App support across your dental practices",
+    "intro": "Dental support organizations (DSOs) help practices with business tasks. Explore app support for patient questions across practices, with agreed clinical roles, patient consent and costs before a pilot.",
     "answerTitle": "What could a DSO partnership involve?",
     "answer": "DentaSmart offers patient-held submitted history, dentist-reviewed assessment reports and Treatment Plan Review to support treatment discussions. Patients can also ask app questions between visits. A DSO could discuss a proposed pilot that defines clinical oversight, practice involvement and patient choice before any rollout.",
     "steps": [

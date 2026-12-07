@@ -11,7 +11,17 @@ const links = [
   { href: "/us/pricing/", label: "Pricing" },
   { href: "/us/compare-dental-costs/", label: "Calculator" },
   { href: "/us/download/", label: "Download app" },
+  { href: "/us/how-it-works/", label: "How it works" },
+  { href: "/us/faqs/", label: "FAQs" },
+  { href: "/", label: "Explore App" },
 ];
+
+// Navigation labels stay short; the shared descriptions remain available to pages.
+const partnerLabels: Record<string, string> = {
+  "/us/partners/businesses-organizations/employers/": "Employers",
+  "/us/partners/dentists-dsos/dental-clinics/": "Dental clinics",
+  "/us/partners/dentists-dsos/dsos/": "DSOs",
+};
 
 type PartnerSurface = "desktop" | "mobile";
 
@@ -104,13 +114,11 @@ export default function UsNavigation() {
                   {group.title}
                 </Link>
               </h2>
-              <p className="us-partner-group-description">{group.description}</p>
               <ul>
                 {group.items.map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} onClick={closeNavigation}>
-                      <span className="us-partner-item-title">{item.title}</span>
-                      <span className="us-partner-item-description">{item.description}</span>
+                      {partnerLabels[item.href] ?? item.title}
                     </Link>
                   </li>
                 ))}
@@ -130,7 +138,7 @@ export default function UsNavigation() {
           <img src="/images/logo.png" alt="DentaSmart" width="178" height="50" />
           <span>Better Teeth. Lower Costs</span>
         </Link>
-        <nav className={`us-desktop-nav${open ? " us-partner-mobile-expanded" : ""}`} aria-label="U.S. main navigation">
+        <nav className="us-desktop-nav" aria-label="U.S. main navigation">
           {links.map((link) => (
             <Link key={link.href} href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined} onClick={closeNavigation}>
               {link.label}
@@ -159,19 +167,13 @@ export default function UsNavigation() {
           {open ? <X size={25} aria-hidden="true" /> : <Menu size={25} aria-hidden="true" />}
         </button>
       </div>
-      <div className="us-utility-nav"><div className="us-wrap"><Link href="/us/how-it-works/" onClick={closeNavigation}>How it works</Link><Link href="/us/faqs/" onClick={closeNavigation}>FAQs</Link><Link href="/" onClick={closeNavigation}>Explore Personal AI Dentist <ArrowRight size={14} aria-hidden="true" /></Link></div></div>
       <div className="us-mobile-navigation" id="us-mobile-navigation" hidden={!open}>
         <nav aria-label="U.S. mobile navigation" className="us-wrap" onClick={(event) => {
           if ((event.target as HTMLElement).closest("a")) closeNavigation();
         }}>
-          <Link href="/us/" aria-current={isCurrent("/us/") ? "page" : undefined}>U.S. home</Link>
+          <Link href="/us/" aria-current={isCurrent("/us/") ? "page" : undefined} onClick={closeNavigation}>U.S. home</Link>
           {links.map((link) => <Link key={link.href} href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined} onClick={closeNavigation}>{link.label}</Link>)}
           {partnerNavigation("mobile")}
-          <Link href="/us/compare-dental-costs/">Compare dental costs</Link>
-          <Link href="/us/how-it-works/">How it works</Link>
-          <Link href="/us/faqs/">FAQs</Link>
-          <Link href="/">Explore Personal AI Dentist</Link>
-          <Link href="/us/download/">Get the app</Link>
           <div className="us-mobile-plan-cta">
             <a href={US_BENEFITS_LOGIN_URL} className="us-button">Buy Benefits Plan <ArrowRight size={17} aria-hidden="true" /></a>
           </div>

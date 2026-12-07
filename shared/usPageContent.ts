@@ -11,7 +11,7 @@ export type UsPageContent = {
 export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
   "/us": {
     "heading": "One plan for dental clarity and discounted care.",
-    "intro": "Dental costs can be hard to plan. DentaSmart Benefits Plan pairs your Personal AI Dentist with the Nationwide Discounted Dental Network in the U.S. Understand your submitted dental images and compare participating dentists’ fees before choosing care.",
+    "intro": "Dental estimates can be unclear when you have no insurance or your coverage falls short. DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network for U.S. adults. Understand care and compare participating-office fees.",
     "answerTitle": "Your Personal AI Dentist + Nationwide Discounted Dental Network",
     "answer": "Use dentist-reviewed reports to understand your mouth photos, supported X-rays and treatment considerations. An active DentaSmart Benefits Plan also gives you access to discounted fees at participating U.S. dentists. You pay the office for treatment. If you only want the app, Personal AI Dentist is available globally without the network.",
     "steps": [
@@ -58,8 +58,8 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "seoIntent": ""
   },
   "/us/benefit-plan": {
-    "heading": "Understand your dental care and compare what you’ll pay.",
-    "intro": "A confusing estimate can leave you unsure what to do next. DentaSmart Benefits Plan brings Personal AI Dentist and the Nationwide Discounted Dental Network together in one U.S. membership.",
+    "heading": "Understand your care. Compare dental costs.",
+    "intro": "No dental insurance, a policy limit or an unclear estimate can make care hard to plan. DentaSmart Benefits Plan combines Personal AI Dentist and the Nationwide Discounted Dental Network in one U.S. membership.",
     "answerTitle": "Two benefits in one U.S. membership",
     "answer": "DentaSmart Benefits Plan includes Personal AI Dentist and the Nationwide Discounted Dental Network. The app explains submitted dental information through reports reviewed and approved by licensed dentists. The network gives members access to participating dentists’ discounted fees. Treatment is paid separately to the office.",
     "steps": [
@@ -347,7 +347,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
   },
   "/us/dental-discount-plan-vs-insurance": {
     "heading": "Compare dental benefits with dental insurance.",
-    "intro": "Premiums, deductibles and benefit limits can make a dental bill hard to predict. Compare your actual insurance terms with DentaSmart Benefits Plan membership plus a participating dentist’s fee for the same care.",
+    "intro": "If you have no dental insurance or your coverage falls short, compare payment routes for the same care. Check actual insurance terms against DentaSmart Benefits Plan membership plus a participating dentist’s confirmed fee.",
     "answerTitle": "How a dental discount plan differs from insurance",
     "answer": "DentaSmart’s dentist-reviewed app reports help you understand findings from submitted mouth photos or supported X-rays. The DentaSmart Benefits Plan adds a separate Nationwide Discounted Dental Network. You pay participating dentists directly at applicable discounted fees; membership does not pay claims or reimburse treatment. Compare those fees with your insurance estimate. Reports do not replace an in-person exam.",
     "steps": [
@@ -395,7 +395,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
   },
   "/us/affordable-dental-care": {
     "heading": "Dental costs are hard to plan",
-    "intro": "Without dental insurance, even booking a visit can feel like a risk to your budget. A clear quote and a better understanding of the proposed care can help you compare options before you commit.",
+    "intro": "Dental care can strain your budget when you have no insurance or your policy leaves costs unpaid. A clear estimate and a better understanding of the proposed care can help you compare options before you commit.",
     "answerTitle": "Understand the care and compare the costs",
     "answer": "DentaSmart's app provides dentist-reviewed assessment reports to help you understand submitted mouth photos or supported X-rays and discuss proposed care. The separate DentaSmart Benefits Plan includes app benefits plus access to discounted fees through the Nationwide Discounted Dental Network. You pay participating dentists directly for treatment.",
     "steps": [
@@ -490,8 +490,8 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "seoIntent": ""
   },
   "/us/partners": {
-    "heading": "Find dental support that fits the people you serve",
-    "intro": "Choosing dental support means looking beyond a membership fee. Your employees, clients or patients need to understand care, costs and where to go. Explore DentaSmart’s app tools and the separate Benefits Plan, then discuss the arrangement your group would need.",
+    "heading": "Dental support for the people you serve",
+    "intro": "Explore dental support for employees, members or patients. We focus on businesses with 1–19 or 20–200 employees. Choose your audience to review app tools, costs and proposed partnership roles.",
     "answerTitle": "Start with your audience and its next decision",
     "answer": "DentaSmart helps people understand submitted mouth photos, supported X-rays and treatment recommendations through dentist-reviewed assessment reports and separate Dr. Din AI chat. The Benefits Plan adds access to participating dentists’ discounted fees for U.S. members. Members pay dentists directly. Businesses and advisers can discuss a member offering; clinics can explore a scoped software partnership. Clinic-led review, routing and commercial arrangements are proposals to agree, not ready-to-use integrations.",
     "steps": [
@@ -539,9 +539,9 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
   },
   "/us/partners/businesses-organizations": {
     "heading": "Choose dental support that fits your group",
-    "intro": "Start with the benefit you offer today. Discuss DentaSmart as an employee offering when you have no dental benefit, an add-on alongside insurance, or a measured self-funded pilot. Associations and unions can ask about a member offering. The DentaSmart Benefits Plan is a discount plan, not insurance.",
+    "intro": "We focus on businesses with 1–19 or 20–200 employees. Explore a first dental benefit, app support alongside insurance or a member offering for your association or union.",
     "answerTitle": "App support and a separate dental discount route",
-    "answer": "Active DentaSmart Benefits Plan membership includes unlimited Quick Checks, Complete Oral Health Checkups and Treatment Plan Reviews. Members submit mouth photos or supported X-rays. A licensed dentist reviews and approves assessment findings and reports before release. Dr. Din offers AI chat answers that are not individually dentist-reviewed. The separate Nationwide Discounted Dental Network gives eligible members access to participating dentists’ discounted fees. Members pay dentists directly for treatment. The app does not replace an exam or emergency care. Members and their treating dentists decide care.",
+    "answer": "The DentaSmart Benefits Plan is a discount plan, not insurance. Active membership includes unlimited Quick Checks, Complete Oral Health Checkups and Treatment Plan Reviews. Members submit mouth photos or supported X-rays. A licensed dentist reviews and approves assessment findings and reports before release. Dr. Din offers AI chat answers that are not individually dentist-reviewed. The separate Nationwide Discounted Dental Network gives eligible members access to participating dentists’ discounted fees. Members pay dentists directly for treatment. The app does not replace an exam or emergency care. Members and their treating dentists decide care.",
     "sections": [
       {
         "title": "If you do not offer dental benefits",
@@ -600,8 +600,8 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "seoIntent": ""
   },
   "/us/partners/brokers-consultants": {
-    "heading": "Help clients compare their dental benefit options",
-    "intro": "Your client needs to know what members get, where they can use it and who pays for care. DentaSmart offers app support and a separate dental discount network through the Benefits Plan. We can discuss how these fit your client's needs before you recommend a proposed arrangement.",
+    "heading": "Help clients compare dental benefits",
+    "intro": "Help clients understand app support, separate dental discount fees and what members pay. Compare DentaSmart Benefits Plan with their actual insurance terms, then agree on duties before any rollout.",
     "answerTitle": "Compare app support, discount fees and insurance separately",
     "answer": "The app helps members understand submitted dental images and records through dentist-reviewed reports. The DentaSmart Benefits Plan includes paid app features and access to the separate Nationwide Discounted Dental Network. It is a discount membership, not insurance. Members pay participating dental offices directly for care. Compare that payment model with the client's actual insurance benefits and terms.",
     "sections": [
@@ -663,7 +663,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
   },
   "/us/partners/dentists-dsos": {
     "heading": "Dental app partnerships for clinics and DSOs",
-    "intro": "DentaSmart helps patients organize submitted dental records, read assessment reports and prepare questions for their dentist. Independent clinics and dental support organizations can discuss how these tools could fit their care model. A dental support organization (DSO) helps dental practices with business tasks such as staffing, billing and office operations.",
+    "intro": "A dental support organization (DSO) helps practices with business tasks. Clinics and DSOs can discuss DentaSmart tools for patient-held records, treatment-plan questions and support between visits. Consent, clinical roles and costs need agreement before a pilot.",
     "answerTitle": "Give patients a record they can return to between visits",
     "answer": "Patients can keep submitted mouth photos, supported X-rays, visit records and assessment reports in the DentaSmart app. Treatment Plan Review helps them prepare questions about proposed care. Dr. Din offers AI help with reports, dental terms and history between visits, within the patient's app plan. We propose scoping a clinic-led partnership around these tools. Review ownership, patient consent, record sharing and routing back to your clinic need agreement before a pilot. These are proposed partner configurations, not current settings or verified connections to clinic systems.",
     "sections": [
@@ -724,48 +724,48 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "seoIntent": ""
   },
   "/us/compare-dental-costs": {
-    "heading": "Put your dental estimates side by side",
-    "intro": "A premium, a membership fee and a dentist’s bill cover different things. Use estimates for the same people and proposed care to compare one year of costs. You can compare a household or an organization without entering patient records.",
-    "answerTitle": "Compare membership plus care with premiums plus your share",
-    "answer": "The DentaSmart Benefits Plan subtotal adds the annual membership price to a confirmed participating-office treatment quote. The insurance subtotal adds full annual premiums to the patient amount estimated by the insurer and office. The tool does not decide coverage or treatment. Organization mode splits premium and membership contributions between employer and members. These are entered-input subtotals, not equivalent benefits, an all-in quote or a promise of savings.",
+    "heading": "Compare dental insurance with DentaSmart",
+    "intro": "See premiums, membership fees and dentist bills together. Compare your household or employee benefit using dated insurance examples or your own policy, then check the assumptions behind each result.",
+    "answerTitle": "See the full cost and who pays it",
+    "answer": "DentaSmart Benefits Plan pairs your Personal AI Dentist with discounted fees at participating dentists. This calculator compares that membership plus dentist bills with insurance premiums and the patient share of care. It models deductibles, payment limits and other entered policy terms. Results are estimates, not quotes or coverage decisions. Insurance can cost less in some scenarios.",
     "steps": [
       {
-        "title": "Get estimates for the same care",
-        "text": "Ask the office and insurer for the patient amount after policy terms. Separately confirm the participating dentist’s Benefits Plan fee. Use the same people, care and year. Do not enter names, images, symptoms or records."
+        "title": "Describe your current situation",
+        "text": "Choose individual or family, or employer. Select your current dental benefit, location and expected care. Use a dated example to explore, or enter the terms of your actual policy. Do not enter names or patient records."
       },
       {
-        "title": "Enter costs and membership choices",
-        "text": "Choose household or organization, the membership size and annual payment or 12 monthly installments. Enter full annual insurance premiums and both treatment estimates. For a group, enter whole membership counts and each employer contribution."
+        "title": "Compare costs for the same people",
+        "text": "Review member, employer and combined costs for one year and five years. Open the math to check fees, premiums, deductibles and payment limits. The base comparison assumes no reduction in care from using the app."
       },
       {
-        "title": "Review the costs and terms together",
-        "text": "Compare the subtotals and, for a group, who pays each part. Check omitted fees, network access and the benefits you would keep or give up. Then review a Benefits Plan on the website or discuss an organization proposal. Do not cancel insurance based on this tool alone."
+        "title": "Check the estimates before choosing",
+        "text": "Confirm your policy, dentist participation and written fees. Save or download the comparison for that discussion. Review Benefits Plan choices or keep insurance and add the app when that fits. Do not cancel insurance based on this calculator alone."
       }
     ],
-    "payoffTitle": "Know which numbers still need checking",
-    "payoff": "A side-by-side view can help you discuss the full year’s membership or premium cost and the same proposed care. Bring the estimates back to the office or your adviser before choosing a payment route.",
-    "primaryCta": "Compare my entered costs",
+    "payoffTitle": "Take a clearer comparison to your next discussion",
+    "payoff": "Check which costs are known, which are assumptions and who would pay more or less. Confirm the details with the dentist, insurer or benefits adviser before you choose.",
+    "primaryCta": "Start my comparison",
     "primaryHref": "#cost-calculator",
     "faqs": [
       {
-        "question": "Does this calculator work out my insurance coverage?",
-        "answer": "No. Enter the patient treatment amount estimated by the office and insurer after deductibles, copays or coinsurance, benefit limits, waiting periods, exclusions and network rules. The tool adds that estimate to full annual premiums. It does not determine benefits, adjudicate claims or deduct those costs again."
+        "question": "Are these insurance prices live quotes?",
+        "answer": "No. Preloaded plans are dated public examples. A starting price, average price or assumed family premium is not a quote for you, your state or your workforce. Open the sources and policy details. Your own matched quote and policy terms are the better basis for a decision."
       },
       {
-        "question": "What Benefits Plan prices does it use?",
-        "answer": "Individual is $150 paid annually or $15/month for 12 payments, totaling $180. Family is $300 paid annually or $30/month for 12 payments, totaling $360. Monthly billing is a 12-month commitment. Family includes up to four total people, including the account holder. Dental treatment is paid separately. Discount plan, this is not insurance."
+        "question": "What DentaSmart prices does the calculator use?",
+        "answer": "Benefits Plan Individual is $150 paid annually or $15/month for 12 payments, totaling $180. Family is $300 paid annually or $30/month for 12 payments, totaling $360, for up to four total people. More than four needs a verified quote. App-only is $74.99/year Individual or $149.99/year Family, with $19.99/year for each additional family member beyond four. Dentist bills are separate. The Benefits Plan is a discount membership, not insurance."
       },
       {
-        "question": "What can change the comparison?",
-        "answer": "Different care, people, office fees, policy terms or contributions can change the result. Confirm actual participation and quotes. Taxes, processing fees and other charges outside the inputs are not included. The tool assumes no reduction in treatment from using the app and does not forecast care or recommend a winner."
+        "question": "Does the app automatically reduce the estimated dentist bill?",
+        "answer": "No. The base result assumes 0% care reduction from the app. An optional what-if view tests a separate assumption for nonroutine expense. It is not a measured DentaSmart result, a clinical prediction or a promise of savings, and it does not change the base recommendation."
       },
       {
-        "question": "Can an organization use this as a group quote?",
-        "answer": "No. Organization mode adds the selected membership counts at the listed prices and shows entered contributions for the same group and care. It is not a negotiated group quote, claims forecast or self-funded model. Compare self-funded claims, administration or mixed groups through a separately scoped discussion."
+        "question": "Can employers compare insurance and self-funded benefits?",
+        "answer": "Yes. Employer mode separates employer, employee and combined costs. It supports no existing benefit, purchased insurance or self-funded paid claims plus administration. Workforce care mixes, estimated family premiums and future growth are planning assumptions, not a group quote or actuarial forecast. A care allowance is a funding idea, not legal or tax advice."
       },
       {
-        "question": "Are costs saved or sent anywhere?",
-        "answer": "Calculator values stay in this page’s temporary state and clear when it is reloaded. The calculator does not send inputs to an API, store them, add them to the URL or create a lead. Do not enter patient information. Eligibility declarations do not verify enrollment eligibility. The Benefits Plan is unavailable outside eligible U.S. locations, including Vermont, Utah and Washington."
+        "question": "Where are my answers saved or shared?",
+        "answer": "Calculations run in your browser. Optional autosave and explicit saves use this browser only, and exports download to your device. An optional share link contains your scenario assumptions in its URL fragment; anyone with the link can read them. Do not enter patient information. The Benefits Plan is U.S.-only and unavailable in Vermont, Utah and Washington. Location selection does not verify eligibility or dentist participation."
       }
     ],
     "visualRole": "report",
@@ -778,7 +778,7 @@ export const US_PARTNER_AUDIENCES = [
   {
     "href": "/us/partners/businesses-organizations/",
     "title": "Businesses & organizations",
-    "text": "Review an employee or member offering, contribution options or a measured self-funded pilot."
+    "text": "Explore dental support for businesses with 1–19 or 20–200 employees, a member offering or a self-funded pilot."
   },
   {
     "href": "/us/partners/brokers-consultants/",

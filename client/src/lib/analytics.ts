@@ -10,7 +10,7 @@ import {
   isCanonicalAnalyticsEvent,
   normalizeAnalyticsPath,
 } from "@shared/analyticsContract";
-import { isEmailUnsubscribePath } from "@shared/privacyRoutes";
+import { isDentalCalculatorPath, isEmailUnsubscribePath } from "@shared/privacyRoutes";
 import { createPageviewDeliveryState } from "@shared/pageviewState";
 import {
   type ConsentPreferences,
@@ -83,7 +83,7 @@ const legacyEventMap: Partial<Record<AnalyticsEvent, AnalyticsEvent>> = {
 };
 
 export function shouldDisableAnalyticsForPath(path: string): boolean {
-  return isEmailUnsubscribePath(path);
+  return isEmailUnsubscribePath(path) || isDentalCalculatorPath(path);
 }
 
 function getEnv(name: string): string | null {

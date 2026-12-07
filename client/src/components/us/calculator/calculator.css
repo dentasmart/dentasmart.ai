@@ -1,0 +1,885 @@
+/* Calculator-only styles. The official U.S. shell owns header, hero and footer. */
+.dc-root {
+  --dc-teal: #21b9c6;
+  --dc-teal-dark: #076573;
+  --dc-ink: #232020;
+  --dc-muted: #505d60;
+  --dc-line: #d2d9d9;
+  --dc-pale: #eefafa;
+  color: var(--dc-ink);
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dc-root *,
+.dc-root *::before,
+.dc-root *::after {
+  box-sizing: border-box;
+}
+.dc-root h2,
+.dc-root h3,
+.dc-root h4,
+.dc-root p,
+.dc-root ul,
+.dc-root dl,
+.dc-root figure {
+  margin: 0;
+}
+.dc-root h2 {
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.25;
+  font-weight: 600;
+  scroll-margin-top: 7rem;
+}
+.dc-root h3 {
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.dc-root h4 {
+  font-size: 1.03rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.dc-root p + p {
+  margin-top: 0.65rem;
+}
+.dc-root ul {
+  padding-left: 1.4rem;
+}
+.dc-root li + li {
+  margin-top: 0.4rem;
+}
+.dc-root strong {
+  font-weight: 600;
+}
+.dc-root button,
+.dc-root input,
+.dc-root select,
+.dc-root textarea {
+  font: inherit;
+}
+.dc-root :is(input, select, textarea) {
+  color: var(--dc-ink);
+}
+.dc-root
+  :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible,
+.dc-math-dialog > button:focus-visible {
+  outline: 3px solid #075866;
+  outline-offset: 3px;
+}
+.dc-root .dc-stack {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+.dc-root .dc-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+.dc-root .dc-kicker {
+  color: var(--dc-teal-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.65;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+.dc-root .dc-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.dc-root .dc-steps button {
+  border: 1px solid var(--dc-line);
+  border-radius: 2rem;
+  min-height: 48px;
+  padding: 0.5rem 0.9rem;
+  color: var(--dc-muted);
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+.dc-root .dc-steps button[aria-current="step"] {
+  background: var(--dc-pale);
+  color: var(--dc-teal-dark);
+  border-color: var(--dc-teal-dark);
+  font-weight: 600;
+}
+.dc-root .dc-steps button span {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  background: #e8eeef;
+  border-radius: 50%;
+  margin-right: 0.3rem;
+  font-size: 0.8rem;
+}
+.dc-root .dc-intro {
+  max-width: 70ch;
+  color: var(--dc-muted);
+}
+.dc-root .dc-top-cards,
+.dc-root .dc-two-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  min-width: 0;
+}
+.dc-root .dc-card {
+  background: #fff;
+  border: 1px solid var(--dc-line);
+  border-radius: 18px;
+  padding: clamp(1rem, 2.5vw, 1.8rem);
+  min-width: 0;
+}
+.dc-root .dc-card > * + *,
+.dc-root .dc-details-body > * + *,
+.dc-root .dc-policy > * + *,
+.dc-root .dc-math-plan > * + * {
+  margin-top: 1rem;
+}
+.dc-root .dc-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+.dc-root .dc-grid {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.dc-root .dc-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dc-root .dc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  text-align: left;
+}
+.dc-root .dc-field label,
+.dc-root label.dc-field,
+.dc-root .dc-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.dc-root .dc-field :is(input, select, textarea) {
+  border: 1px solid #a4b3b5;
+  border-radius: 9px;
+  min-height: 48px;
+  padding: 0.65rem 0.75rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: #fff;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.dc-root .dc-field textarea {
+  resize: vertical;
+  word-break: break-all;
+}
+.dc-root .dc-field input:invalid:not(:placeholder-shown) {
+  border-color: #9d4a14;
+}
+.dc-root .dc-help {
+  color: var(--dc-muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  font-weight: 400;
+}
+.dc-root .dc-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.dc-root .dc-choice {
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--dc-line);
+  border-radius: 12px;
+  padding: 0.85rem;
+  min-height: 98px;
+  cursor: pointer;
+  min-width: 0;
+}
+.dc-root .dc-choice strong {
+  display: block;
+  font-size: 0.95rem;
+}
+.dc-root .dc-choice span {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  margin-top: 0.25rem;
+  color: var(--dc-muted);
+}
+.dc-root .dc-choice.is-selected {
+  background: var(--dc-pale);
+  border: 2px solid var(--dc-teal-dark);
+  padding: calc(0.85rem - 1px);
+}
+.dc-root .dc-ai {
+  background: var(--dc-pale);
+  border: 1px solid #9dd9df;
+  border-left: 5px solid var(--dc-teal);
+  border-radius: 18px;
+  padding: clamp(1rem, 2.5vw, 1.8rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.2rem 2rem;
+}
+.dc-root .dc-ai > .dc-help {
+  grid-column: 1 / -1;
+}
+.dc-root .dc-ai h3 + p {
+  margin-top: 0.65rem;
+}
+.dc-root .dc-ai ul {
+  font-size: 0.93rem;
+}
+.dc-root .dc-ai-compact {
+  border-left-width: 3px;
+}
+.dc-root .dc-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.dc-root .dc-check input {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin-top: 0.1rem;
+  accent-color: var(--dc-teal-dark);
+}
+.dc-root .dc-check + .dc-help {
+  padding-left: 2rem;
+}
+.dc-root .dc-details {
+  border: 1px solid var(--dc-line);
+  background: #fff;
+  border-radius: 12px;
+  min-width: 0;
+}
+.dc-root .dc-details > summary {
+  padding: 1rem 1.1rem;
+  min-height: 52px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 12px;
+}
+.dc-root .dc-details[open] > summary {
+  background: #f4f8f8;
+  border-radius: 12px 12px 0 0;
+  border-bottom: 1px solid var(--dc-line);
+}
+.dc-root .dc-details-body {
+  padding: 1.1rem;
+  min-width: 0;
+}
+.dc-root .dc-details .dc-details {
+  border-radius: 9px;
+}
+.dc-root .dc-info {
+  font-size: 0.85rem;
+  color: var(--dc-teal-dark);
+}
+.dc-root .dc-info summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: list-item;
+  padding: 0.5rem 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dc-root .dc-info p {
+  color: var(--dc-muted);
+  padding: 0.75rem;
+  background: #f3f8f8;
+  border-radius: 8px;
+}
+.dc-root .dc-member {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--dc-line);
+}
+.dc-root .dc-member > * + * {
+  margin-top: 1rem;
+}
+.dc-root .dc-procedures {
+  display: grid;
+  gap: 1rem;
+}
+.dc-root .dc-procedure {
+  border: 1px solid var(--dc-line);
+  border-radius: 12px;
+  padding: 1rem;
+  min-width: 0;
+}
+.dc-root .dc-procedure legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0 0.4rem;
+  max-width: 100%;
+}
+.dc-root .dc-procedure > button {
+  margin-top: 0.8rem;
+}
+.dc-root .dc-add-procedure {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+  margin: 1rem 0;
+}
+.dc-root .dc-add-procedure > .dc-field {
+  flex: 1 1 260px;
+}
+.dc-root .dc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+.dc-root .dc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 0.72rem 1.15rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: normal;
+  text-align: center;
+  max-width: 100%;
+}
+.dc-root .dc-primary {
+  background: var(--dc-ink);
+  border-color: var(--dc-ink);
+  color: #fff;
+}
+.dc-root .dc-primary:hover {
+  background: #394345;
+}
+.dc-root .dc-secondary {
+  background: #fff;
+  border-color: #8ba6aa;
+  color: var(--dc-teal-dark);
+}
+.dc-root .dc-secondary:hover {
+  background: var(--dc-pale);
+}
+.dc-root .dc-quiet {
+  background: transparent;
+  color: var(--dc-teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-inline: 0.25rem;
+}
+.dc-root .dc-button-small {
+  font-size: 0.82rem;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+}
+.dc-root button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.dc-root .dc-text-link {
+  color: var(--dc-teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  font-weight: 500;
+}
+.dc-root .dc-count-strip {
+  background: var(--dc-pale);
+  padding: 0.85rem;
+  border-radius: 9px;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+.dc-root .dc-note {
+  background: #f3f7f7;
+  border-left: 3px solid #8fb4b9;
+  padding: 0.9rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.dc-root .dc-warning,
+.dc-root .dc-error {
+  background: #fff7eb;
+  border: 1px solid #e4bd8c;
+  border-left: 4px solid #a45e16;
+  padding: 1rem;
+  border-radius: 9px;
+  color: #603608;
+}
+.dc-root .dc-error {
+  margin-top: 1rem;
+}
+.dc-root .dc-compare-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.dc-root .dc-compare-action > .dc-primary {
+  min-width: 230px;
+}
+.dc-root .dc-compare-action > p {
+  flex: 1 1 250px;
+}
+.dc-root .dc-mix-summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.65rem;
+  padding: 0;
+}
+.dc-root .dc-mix-summary li {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.8rem;
+  border: 1px solid var(--dc-line);
+  border-radius: 9px;
+  font-size: 0.82rem;
+}
+.dc-root .dc-mix-summary strong {
+  font-size: 1.2rem;
+  color: var(--dc-teal-dark);
+}
+.dc-root .dc-result-hero {
+  padding: clamp(1.1rem, 3vw, 2rem);
+  background: var(--dc-pale);
+  border: 1px solid #9ed5db;
+  border-top: 5px solid var(--dc-teal);
+  border-radius: 18px;
+}
+.dc-root .dc-result-hero > * + * {
+  margin-top: 0.8rem;
+}
+.dc-root .dc-result-hero h3 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+.dc-root .dc-savings {
+  font-size: clamp(2.25rem, 7vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--dc-teal-dark);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.dc-root .dc-added {
+  background: #fff9ef;
+  border-color: #dfc49e;
+  border-top-color: #a45e16;
+}
+.dc-root .dc-added .dc-savings {
+  color: #8a4b0c;
+}
+.dc-root .dc-selected-card {
+  border-top: 4px solid var(--dc-teal);
+}
+.dc-root .dc-status {
+  display: inline-block;
+  padding: 0.25rem 0.55rem;
+  margin-top: 0.3rem;
+  border-radius: 5px;
+  color: #40575a;
+  background: #edf2f2;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+.dc-root .dc-status-unpriced {
+  color: #784207;
+  background: #fff1dc;
+}
+.dc-root .dc-amounts {
+  margin: 0;
+}
+.dc-root .dc-amounts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 0.8rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #e6ebeb;
+  font-size: 0.87rem;
+  align-items: start;
+}
+.dc-root .dc-amounts dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.dc-root .dc-amounts .dc-total {
+  font-weight: 600;
+  padding: 0.85rem 0.5rem;
+}
+.dc-root .dc-table-region {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--dc-line);
+  border-radius: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+.dc-root table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  text-align: left;
+  background: #fff;
+}
+.dc-root caption {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  color: var(--dc-muted);
+  font-size: 0.8rem;
+  background: #fff;
+}
+.dc-root th,
+.dc-root td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #e1e7e7;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+.dc-root thead th {
+  background: #f0f5f5;
+  font-weight: 600;
+  color: #334d51;
+  min-width: 130px;
+}
+.dc-root tbody th {
+  font-weight: 500;
+  min-width: 160px;
+}
+.dc-root tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.dc-root td {
+  min-width: 120px;
+}
+.dc-root .dc-total {
+  background: #edf8f8;
+  font-weight: 600;
+}
+.dc-root .dc-all-plans {
+  min-width: 930px;
+}
+.dc-root .dc-all-plans th:first-child {
+  width: 29%;
+  min-width: 240px;
+}
+.dc-root .dc-all-plans th small {
+  display: block;
+  font-weight: 400;
+  color: var(--dc-muted);
+  line-height: 1.65;
+  margin-top: 0.5rem;
+}
+.dc-root .dc-all-plans tbody th > span {
+  display: block;
+}
+.dc-root .dc-featured-row > * {
+  background: #f0fbfb;
+}
+.dc-root .dc-featured-row th {
+  border-left: 4px solid var(--dc-teal);
+}
+.dc-root .dc-featured-label {
+  color: var(--dc-teal-dark);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.dc-root .dc-chosen-row > * {
+  box-shadow:
+    inset 0 2px 0 #89cbd3,
+    inset 0 -2px 0 #89cbd3;
+}
+.dc-root .dc-all-plans td:last-child {
+  min-width: 160px;
+}
+.dc-root .dc-all-plans td:last-child > button {
+  display: flex;
+  margin: 0 0 0.5rem;
+}
+.dc-root .dc-access {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.dc-root .dc-access > div {
+  background: #f2f7f7;
+  padding: 0.8rem;
+  border-radius: 9px;
+}
+.dc-root .dc-access dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.dc-root .dc-access dd {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+}
+.dc-root .dc-checklist {
+  color: var(--dc-muted);
+  font-size: 0.9rem;
+}
+.dc-root .dc-chart {
+  border: 1px solid var(--dc-line);
+  border-radius: 12px;
+  padding: 1rem;
+}
+.dc-root .dc-chart figcaption {
+  font-weight: 500;
+}
+.dc-root .dc-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.8rem;
+  margin: 0.65rem 0 1rem;
+}
+.dc-root .dc-chart-legend i {
+  display: inline-block;
+  height: 12px;
+  width: 12px;
+  margin-right: 0.4rem;
+  border-radius: 2px;
+}
+.dc-root .dc-key-before,
+.dc-root .dc-before {
+  background: #7a8b90;
+}
+.dc-root .dc-key-after,
+.dc-root .dc-after {
+  background: #087f8d;
+}
+.dc-root .dc-chart-year {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  align-items: center;
+  margin-top: 1rem;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+}
+.dc-root .dc-chart-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  min-height: 24px;
+}
+.dc-root .dc-bar {
+  display: block;
+  height: 17px;
+  border-radius: 2px;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 65%;
+}
+.dc-root .dc-chart-line > span:last-child {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.dc-root .dc-source-list {
+  display: grid;
+  gap: 1rem;
+}
+.dc-root .dc-source-list article,
+.dc-root .dc-source-plan {
+  padding-block: 1rem;
+  border-top: 1px solid var(--dc-line);
+}
+.dc-root .dc-source-list article > * + *,
+.dc-root .dc-source-plan > * + * {
+  margin-top: 0.5rem;
+}
+.dc-root .dc-disclaimer {
+  font-size: 0.85rem;
+  color: var(--dc-muted);
+  padding: 1rem;
+  background: #f4f6f6;
+  border-radius: 10px;
+}
+.dc-root .dc-files {
+  margin-top: 2rem;
+}
+.dc-root .dc-file-input {
+  display: none;
+}
+.dc-root .dc-file-feedback:not(:empty) {
+  padding: 0.85rem 1rem;
+  background: #f1f8f8;
+  border-radius: 9px;
+  border: 1px solid #a9d5d9;
+  font-size: 0.9rem;
+}
+.dc-root .dc-download-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.dc-root .dc-restore {
+  margin-bottom: 1.5rem;
+  border: 2px solid var(--dc-teal-dark);
+}
+.dc-root .dc-restore-choice {
+  border-top: 1px solid var(--dc-line);
+  padding: 1rem 0;
+}
+.dc-root .dc-restore-choice button {
+  margin-top: 0.5rem;
+}
+.dc-root .dc-privacy {
+  margin-top: 1.5rem;
+}
+/* Dialog portals sit outside .dc-root. Keep the scroll inside the dialog only. */
+.dc-math-dialog {
+  width: min(1240px, calc(100vw - 2rem)) !important;
+  max-width: none !important;
+  max-height: min(90dvh, 1100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1rem, 2vw, 1.5rem) !important;
+  background: #fff;
+}
+.dc-math-dialog > button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.dc-math-dialog .dc-root > * + * {
+  margin-top: 1rem;
+}
+.dc-math-dialog [data-slot="dialog-header"] {
+  padding-right: 2.2rem;
+}
+.dc-math-dialog [data-slot="dialog-title"] {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+.dc-math-dialog [data-slot="dialog-description"] {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+.dc-root .dc-math-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+.dc-root .dc-math-plan {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .dc-root .dc-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .dc-root .dc-math-columns {
+    grid-template-columns: 1fr;
+  }
+  .dc-root .dc-top-cards .dc-choice-grid {
+    grid-template-columns: 1fr;
+  }
+  .dc-root .dc-choice {
+    min-height: 78px;
+  }
+}
+@media (max-width: 680px) {
+  .dc-root .dc-top-cards,
+  .dc-root .dc-two-cards,
+  .dc-root .dc-ai,
+  .dc-root .dc-access {
+    grid-template-columns: 1fr;
+  }
+  .dc-root .dc-top-cards .dc-choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dc-root .dc-card,
+  .dc-root .dc-result-hero,
+  .dc-root .dc-ai {
+    border-radius: 12px;
+  }
+  .dc-root .dc-steps {
+    width: 100%;
+  }
+  .dc-root .dc-steps button {
+    flex: 1 1 130px;
+    font-size: 0.83rem;
+    padding-inline: 0.6rem;
+  }
+  .dc-root .dc-actions > button {
+    flex: 1 1 190px;
+  }
+  .dc-root .dc-details-body {
+    padding: 0.85rem;
+  }
+  .dc-root .dc-details > summary {
+    padding: 0.85rem;
+  }
+  .dc-root .dc-amounts > div {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+  .dc-root .dc-compare-action > .dc-primary {
+    width: 100%;
+  }
+  .dc-root .dc-all-plans {
+    min-width: 850px;
+  }
+  .dc-root .dc-add-procedure > button {
+    width: 100%;
+  }
+  .dc-root .dc-heading-row > button {
+    margin-left: 0;
+  }
+  .dc-math-dialog {
+    width: calc(100vw - 1rem) !important;
+    max-height: 92dvh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-root *,
+  .dc-math-dialog,
+  .dc-math-dialog * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

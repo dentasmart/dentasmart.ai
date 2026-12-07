@@ -88,6 +88,12 @@ function elements(tree: React.ReactNode): Element[] {
   });
   return result;
 }
+function text(tree: React.ReactNode): string {
+  return React.Children.toArray(tree).map(child => {
+    if (typeof child === "string" || typeof child === "number") return String(child);
+    return React.isValidElement<Record<string, any>>(child) ? text(child.props.children) : "";
+  }).join("");
+}
 function find(runner: HookRunner, match: (element: Element) => boolean): Element {
   const element = elements(runner.tree).find(match);
   if (!element) throw new Error("Expected navigation element was not found");
@@ -152,6 +158,20 @@ const expectedGroups = [
 ];
 const partnerHrefs = ["/us/partners/", ...expectedGroups.flatMap(item => [item.href, ...item.children.map(slug => `${item.href}${slug}/`)])];
 
+const mainLinks = [
+  { href: "/us/benefit-plan/", label: "Benefits Plan" },
+  { href: "/us/pricing/", label: "Pricing" },
+  { href: "/us/compare-dental-costs/", label: "Calculator" },
+  { href: "/us/download/", label: "Download app" },
+  { href: "/us/how-it-works/", label: "How it works" },
+  { href: "/us/faqs/", label: "FAQs" },
+  { href: "/", label: "Explore App" },
+  { href: "/us/partners/", label: "Partners" },
+];
+function mainNavigation(runner: HookRunner, surface: Surface) {
+  return find(runner, e => e.type === "nav" && e.props["aria-label"] === (surface === "desktop" ? "U.S. main navigation" : "U.S. mobile navigation"));
+}
+
 describe("U.S. Partners navigation contract", () => {
   it("imports the shared three-group source and exactly eight nested business pages, with no consumer submenu", () => {
     const source = readFileSync(new URL("../client/src/components/us/UsNavigation.tsx", import.meta.url), "utf8");
@@ -169,6 +189,63 @@ describe("U.S. Partners navigation contract", () => {
       expect(links.map(e => e.props.href)).toEqual(partnerHrefs);
       expect(JSON.stringify(group(runner, surface))).not.toMatch(/individual|famil(?:y|ies)|\/us\/benefit-plan\//i);
       expect(elements(panel(runner, surface)).filter(e => e.type === "section")).toHaveLength(3);
+    }
+  });
+
+  it.each(["desktop", "mobile"] as const)("renders concise %s categories and eight audience labels, without descriptions or paragraphs", surface => {
+    const runner = new HookRunner().render();
+    const nodes = elements(panel(runner, surface));
+    expect(nodes.filter(e => e.type === "a").map(e => text(e.props.children))).toEqual([
+      "Businesses & organizations", "Employers", "Self-funded employers", "Associations", "Unions",
+      "Brokers & consultants", "Brokers", "Consultants",
+      "Dentists & DSOs", "Dental clinics", "DSOs",
+    ]);
+    expect(nodes.filter(e => e.type === "p")).toHaveLength(0);
+    expect(nodes.some(e => /description/.test(e.props.className ?? ""))).toBe(false);
+    const renderedText = text(panel(runner, surface).props.children);
+    for (const category of US_PARTNER_GROUPS) {
+      expect(category.description.length).toBeGreaterThan(0);
+      expect(renderedText).not.toContain(category.description);
+      for (const audience of category.items) {
+        expect(audience.description.length).toBeGreaterThan(0);
+        expect(renderedText).not.toContain(audience.description);
+      }
+    }
+  });
+
+  it("uses a single desktop main row, with How it works, FAQs and exact Explore App in both menus", () => {
+    const runner = new HookRunner().render();
+    const nodes = elements(runner.tree);
+    expect(nodes.filter(e => e.props.className?.split(" ").includes("us-nav-shell"))).toHaveLength(1);
+    expect(nodes.some(e => e.props.className?.split(" ").includes("us-utility-nav"))).toBe(false);
+    expect(nodes.filter(e => e.type === "nav")).toHaveLength(2);
+    for (const surface of ["desktop", "mobile"] as const) {
+      const main = elements(mainNavigation(runner, surface)).filter(e => e.type === "a" && mainLinks.some(link => link.href === e.props.href));
+      expect(main.map(e => ({ href: e.props.href, label: text(e.props.children) }))).toEqual(mainLinks);
+      expect(new Set(main.map(e => e.props.href)).size).toBe(mainLinks.length);
+    }
+    expect(text(runner.tree)).not.toContain("Explore Personal AI Dentist");
+  });
+
+  it.each(["desktop", "mobile"] as const)("closes navigation from every %s main link, with no duplicate mobile destinations", surface => {
+    const runner = new HookRunner().render();
+    for (const { href } of mainLinks) {
+      openPartners(runner, surface);
+      const link = elements(mainNavigation(runner, surface)).find(e => e.type === "a" && e.props.href === href)!;
+      click(runner, link);
+      expect(panel(runner, surface).props.hidden).toBe(true);
+      expect(hamburger(runner).props["aria-expanded"]).toBe(false);
+    }
+    const mobileHrefs = elements(mainNavigation(runner, "mobile")).filter(e => e.type === "a").map(e => e.props.href);
+    expect(new Set(mobileHrefs).size).toBe(mobileHrefs.length);
+  });
+
+  it.each(mainLinks)("marks the $label destination current in both main menus", ({ href }) => {
+    mocks.route = href;
+    const runner = new HookRunner().render();
+    for (const surface of ["desktop", "mobile"] as const) {
+      const link = elements(mainNavigation(runner, surface)).find(e => e.type === "a" && e.props.href === href)!;
+      expect(link.props["aria-current"]).toBe("page");
     }
   });
 
@@ -299,6 +376,10 @@ describe("U.S. Partners navigation contract", () => {
     expect(css).toContain("flex-wrap: nowrap");
     expect(css).toContain("white-space: normal");
     expect(css).toContain("prefers-reduced-motion: no-preference");
-    expect(css).toContain("@media (max-width: 1240px)");
+    expect(css).toContain("@media (max-width: 1439px)");
+    expect(css).toContain("@media (min-width: 1440px)");
+    expect(css).toContain(".us-mobile-navigation:not([hidden])");
+    expect(css).toContain("display: block !important");
+    expect(css).not.toMatch(/us-partner-(?:group|item)-description/);
   });
 });
