@@ -982,7 +982,93 @@ const staticMeta: Record<string, MetaInfo> = {
     description:
       "Notice white spots on your teeth? Find out what causes them, prevention tips, and effective treatment options available.",
   },
+  // Literal trailing-slash keys keep the existing prerender canonical builder correct.
+  // Values mirror shared/usBenefits.ts US_PAGES; no imported expressions in this object.
+  "/us/": {
+    title: "Dental Cost Clarity and the DentaSmart Benefit Plan",
+    description: "Explore DentaSmart’s U.S. Benefit Plan, app-only options and a separate discounted-provider fee route. A discount plan, not insurance.",
+    canonical: "https://dentasmart.ai/us/",
+  },
+  "/us/benefit-plan/": {
+    title: "DentaSmart Benefit Plan | U.S. Dental Discount Membership",
+    description: "Explore dentist-reviewed app reports and the Nationwide Discounted Dental Network for eligible U.S. members. Discount plan, not insurance.",
+    canonical: "https://dentasmart.ai/us/benefit-plan/",
+  },
+  "/us/pricing/": {
+    title: "U.S. Pricing | Benefit Plan and App-Only Options",
+    description: "Compare Free Quick Check, paid DentaSmart app services and the U.S. Benefit Plan. Monthly membership billing has a 12-month commitment.",
+    canonical: "https://dentasmart.ai/us/pricing/",
+  },
+  "/us/find-a-dentist/": {
+    title: "Find a Participating Dentist | U.S. Benefit Plan",
+    description: "Check the Benefit Plan’s participating-dentist route and learn what to confirm about participation, procedures and fees before a visit.",
+    canonical: "https://dentasmart.ai/us/find-a-dentist/",
+  },
+  "/us/how-it-works/": {
+    title: "How the DentaSmart Benefit Plan Works",
+    description: "Check participating care, choose a Benefit Plan on the website, then download the app after purchase. Learn about reports, fees and membership.",
+    canonical: "https://dentasmart.ai/us/how-it-works/",
+  },
+  "/us/faqs/": {
+    title: "DentaSmart Benefit Plan FAQs",
+    description: "Plain-language answers about the U.S. discount plan, app-only services, family membership, dentist fees and report review.",
+    canonical: "https://dentasmart.ai/us/faqs/",
+  },
+  "/us/download/": {
+    title: "Download DentaSmart for iOS and Android | U.S.",
+    description: "Download DentaSmart on iOS or Android after a web Benefit Plan purchase, or start with Free Quick Check separately. Installation is not enrollment.",
+    canonical: "https://dentasmart.ai/us/download/",
+  },
+  "/us/dental-discount-plan-vs-insurance/": {
+    title: "Dental Discount Plan vs. Dental Insurance | DentaSmart",
+    description: "Understand the different payment models of dental discount membership and insurance. Compare actual fees and benefits, without assuming discounts combine.",
+    canonical: "https://dentasmart.ai/us/dental-discount-plan-vs-insurance/",
+  },
+  "/us/affordable-dental-care/": {
+    title: "Plan an Affordable Dental Visit | U.S. DentaSmart",
+    description: "Prepare useful questions about an estimate, participating dentists and dental fees. Compare care options without assuming a membership guarantees savings.",
+    canonical: "https://dentasmart.ai/us/affordable-dental-care/",
+  },
+  "/us/join/": {
+    title: "Join the DentaSmart Benefit Plan Online",
+    description: "Choose an Individual or Family Benefit Plan and review annual or monthly payments. Web checkout is not connected in this staging preview.",
+    canonical: "https://dentasmart.ai/us/join/",
+  },
+  "/us/partners/": {
+    title: "U.S. Dental Benefit and Clinic Partnerships | DentaSmart",
+    description: "Explore DentaSmart partnerships for businesses, organizations, brokers, consultants, dental clinics and DSOs. Compare scope, costs and rollout needs.",
+    canonical: "https://dentasmart.ai/us/partners/",
+  },
+  "/us/partners/businesses-organizations/": {
+    title: "U.S. Employer & Member Benefit Partnerships | DentaSmart",
+    description: "Discuss dental benefits for U.S. employers, self-funded groups, associations and unions. Review contribution options and a measured pilot before rollout.",
+    canonical: "https://dentasmart.ai/us/partners/businesses-organizations/",
+  },
+  "/us/partners/brokers-consultants/": {
+    title: "Dental benefit partnerships for brokers | DentaSmart",
+    description: "Help clients compare DentaSmart app support, a separate dental discount membership and their actual insurance terms. Discuss a proposed partnership.",
+    canonical: "https://dentasmart.ai/us/partners/brokers-consultants/",
+  },
+  "/us/partners/dentists-dsos/": {
+    title: "Dental Clinic & DSO Partnerships | DentaSmart",
+    description: "Discuss a DentaSmart partnership for patient-held dental records, treatment-plan conversations and between-visit app support. Clinic-led options need scoping.",
+    canonical: "https://dentasmart.ai/us/partners/dentists-dsos/",
+  },
+  "/us/compare-dental-costs/": {
+    title: "Dental Cost Comparison Calculator | Insurance and Benefit Plan",
+    description: "Compare entered annual insurance premiums and patient estimates with DentaSmart membership and a confirmed office quote. See member and employer cost subtotals.",
+    canonical: "https://dentasmart.ai/us/compare-dental-costs/",
+  },
 };
+
+// Runtime/audit registries use the same slashless keys as shared/routes.ts.
+// Prerender evaluates only the literal above, so it retains canonical trailing slashes.
+for (const path of Object.keys(staticMeta)) {
+  if (path.startsWith("/us/") && path.endsWith("/")) {
+    staticMeta[path.slice(0, -1)] = staticMeta[path];
+    delete staticMeta[path];
+  }
+}
 
 // ─── Dynamic meta resolution ─────────────────────────────────────────
 // Blog posts stored in the database need a DB lookup.
@@ -1105,6 +1191,13 @@ export async function resolveMetaTags(urlPath: string): Promise<MetaInfo | null>
 
   const utilityNoindexMeta = getUtilityNoindexMeta(cleanPath);
   if (utilityNoindexMeta) return utilityNoindexMeta;
+
+  // The isolated U.S. staging island is source-controlled, never CMS/DB-backed.
+  // A boundary match alone is not a known page and must not synthesize metadata.
+  if (cleanPath === "/us" || cleanPath.startsWith("/us/")) {
+    const usStaticHit = staticMeta[cleanPath];
+    return usStaticHit ? { ...usStaticHit } : null;
+  }
 
   // 0. DB override  -  admin-managed, takes precedence over staticMeta
   if (Date.now() - pageOverrideCacheTime > PAGE_OVERRIDE_CACHE_TTL) {

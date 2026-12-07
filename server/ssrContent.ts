@@ -17,6 +17,21 @@
 import { listBlogPosts } from "./blogDb";
 import { staticRoutes } from "../shared/routes";
 import { oralHealthHubResourceGroups } from "../shared/oralHealthHub";
+import { brand } from "../shared/facts";
+import { US_PAGE_CONTENT, US_PARTNER_AUDIENCES } from "../shared/usPageContent";
+import {
+  getUsPage,
+  isUsBenefitsPath,
+  US_APP_ONLY_OFFERS,
+  US_BENEFIT_NAME,
+  US_BENEFIT_OFFERS,
+  US_CORE_FAQS,
+  US_DIGITAL_BENEFITS,
+  US_PLAN_DISCLOSURE,
+  US_PLAN_ELIGIBILITY,
+  US_PLAN_SAVINGS,
+  US_PLAN_SAVINGS_QUALIFIER,
+} from "../shared/usBenefits";
 
 const SITE_URL = "https://dentasmart.ai";
 const sourceControlledSsrPaths = new Set(staticRoutes.map((route) => route.path.replace(/\/+$/, "") || "/"));
@@ -36,6 +51,94 @@ function escapeHtmlText(value: string): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+}
+
+/** U.S. copy comes only from the approved regional contract, never global prices or DB content. */
+function generateUsPageContent(path: string): string | null {
+  const page = getUsPage(path);
+  if (!page) return null;
+  const content = US_PAGE_CONTENT[page.path];
+  if (!content) return null;
+
+  const isJoin = page.path === "/us/join";
+  const isPartner = page.path === "/us/partners" || page.path.startsWith("/us/partners/");
+  const isCalculator = page.path === "/us/compare-dental-costs";
+  const showBenefits = ["/us", "/us/benefit-plan", "/us/how-it-works", "/us/join"].includes(page.path);
+  const showPrices = page.path === "/us/pricing" || page.path === "/us/benefit-plan" || isJoin;
+  const benefitDetails = showBenefits ? `
+  <h2>${escapeHtmlText(US_BENEFIT_NAME)}</h2>
+  <p>${escapeHtmlText(US_PLAN_SAVINGS)} ${escapeHtmlText(US_PLAN_SAVINGS_QUALIFIER)}</p>
+  <ul>${US_DIGITAL_BENEFITS.map((benefit) => `<li>${escapeHtmlText(benefit)}</li>`).join("")}</ul>` : "";
+  const benefitPrices = showPrices ? `
+  <h2>Benefit Plan pricing</h2>
+  ${US_BENEFIT_OFFERS.map((offer) => `<section>
+    <h3>${escapeHtmlText(offer.label)}: ${escapeHtmlText(offer.price)}${escapeHtmlText(offer.cadence)}</h3>
+    <p>${escapeHtmlText(offer.commitment)}. ${escapeHtmlText(offer.total)}. ${escapeHtmlText(offer.members)}.</p>
+    <p>${escapeHtmlText(US_PLAN_DISCLOSURE)}. ${escapeHtmlText(US_PLAN_ELIGIBILITY)}</p>
+  </section>`).join("\n")}` : "";
+  const appPrices = page.path === "/us/pricing" ? `
+  <h2>Separate app-only options</h2>
+  ${US_APP_ONLY_OFFERS.map((offer) => `<section>
+    <h3>${escapeHtmlText(offer.name)}: ${escapeHtmlText(offer.price)} (${escapeHtmlText(offer.billing)})</h3>
+    <p>${escapeHtmlText(offer.detail)}</p>
+    <a href="${escapeHtmlText(offer.href)}">Explore ${escapeHtmlText(offer.name)}</a>
+  </section>`).join("\n")}` : "";
+  const faqs = page.path === "/us/faqs" ? US_CORE_FAQS : content.faqs;
+  const faqContent = faqs.length ? `
+  <h2>Questions before you choose</h2>
+  ${faqs.map((faq) => `<section><h3>${escapeHtmlText(faq.question)}</h3><p>${escapeHtmlText(faq.answer)}</p></section>`).join("\n")}` : "";
+  const joinReview = isJoin ? `
+  <section aria-labelledby="us-join-review">
+    <h2 id="us-join-review">Review your membership before payment</h2>
+    <p>Individual is for one person. Family includes up to four total people, including the account holder. Monthly billing is an annual plan with 12 payments.</p>
+    <p>Before any payment, the approved flow must check eligibility and provide Terms and Conditions, Privacy Policy, Consent and the DentaSmart Benefit Agreement for review and acceptance.</p>
+    <p>Due today, transaction currency, taxes, fees, renewal rules and the exact cancellation route are not verified here. No all-in charge is quoted.</p>
+    <p id="us-payment-preview">Web checkout is not connected in this staging preview. You cannot pay, enroll or activate a membership here.</p>
+    <p>${escapeHtmlText(US_PLAN_DISCLOSURE)}. ${escapeHtmlText(US_PLAN_ELIGIBILITY)}</p>
+    <button type="button" data-us-payment-state="blocked" disabled aria-describedby="us-payment-preview">Continue to payment (not connected)</button>
+  </section>` : "";
+
+  const partnerContent = isPartner ? `
+    ${page.path === "/us/partners" ? `<h2>Choose who you serve</h2><nav>${US_PARTNER_AUDIENCES.map(item => `<section><h3><a href="${escapeHtmlText(item.href)}">${escapeHtmlText(item.title)}</a></h3><p>${escapeHtmlText(item.text)}</p></section>`).join("")}</nav>` : ""}
+    ${(content.sections || []).map(section => `<section><h2>${escapeHtmlText(section.title)}</h2><p>${escapeHtmlText(section.text)}</p></section>`).join("")}
+    <section id="partner-discussion"><h2>Discuss a partnership</h2><p>Tell us your organization type, locations, current benefit or care model, and the use case you want to explore. Scope costs, responsibilities, consent and operational checks before rollout.</p><a href="mailto:support@dentasmart.ai?subject=DentaSmart%20partnership%20discussion">Email the DentaSmart team</a><p>Opens your email app only. No submission form. Do not email patient names, records, images or health information.</p><p>A discussion does not activate a partnership, enroll members or join a clinic to the discount network.</p></section>` : "";
+  const calculatorContent = isCalculator ? `<section id="cost-calculator"><h2>One-year entered cost subtotals</h2><p>Enable JavaScript to use the local calculator. Inputs are temporary and are not sent, saved or added to the URL.</p><p>Insurance subtotal = full annual premiums + patient treatment estimate after policy terms. Benefit Plan subtotal = annual membership cost + confirmed participating-office treatment quote for the same people and care.</p><p>Individual: $150 paid annually or $15/month for 12 payments ($180 total). Family: $300 paid annually or $30/month for 12 payments ($360 total). Family includes up to four total people, including the account holder. Monthly billing is an annual commitment. Treatment is separate.</p><p>Organization contributions split premiums and membership between employer and members; treatment stays member-paid in this limited comparison. No self-funded claim forecast, coverage calculation, assumed care reduction or guaranteed savings. Taxes, processing fees and other charges outside the inputs are not included.</p><p>An eligibility declaration does not verify enrollment eligibility. The Benefit Plan is unavailable outside eligible U.S. locations, including Vermont, Utah and Washington.</p><a href="/us/join/">Review Benefit Plan choices</a><a href="/us/partners/">Discuss an organization proposal</a></section>` : "";
+  const calculatorLink = ["/us/pricing", "/us/dental-discount-plan-vs-insurance"].includes(page.path) || isPartner ? `<section><h2>Compare known dental costs</h2><p>Compare full annual premiums and the estimated patient share with membership and a confirmed participating-office quote for the same people and care. The tool does not decide coverage or promise savings.</p><a href="/us/compare-dental-costs/">Use the dental cost calculator</a></section>` : "";
+
+  return `
+<article>
+  <p>${escapeHtmlText(brand.productName)} · ${escapeHtmlText(brand.tagline)}</p>
+  <h1>${escapeHtmlText(page.heading)}</h1>
+  <p>${escapeHtmlText(page.intro)}</p>
+  <p>${escapeHtmlText(US_PLAN_DISCLOSURE)}. ${escapeHtmlText(US_PLAN_ELIGIBILITY)}</p>
+  <p>Staging preview. Benefit Plan enrollment and participating-dentist ZIP lookup are not available here.</p>
+  <section><h2>${escapeHtmlText(content.answerTitle)}</h2><p>${escapeHtmlText(content.answer)}</p></section>
+  <h2>Your next steps</h2>
+  <ol aria-label="Benefit Plan joining steps">${content.steps.map((step) => `<li><h3>${escapeHtmlText(step.title)}</h3><p>${escapeHtmlText(step.text)}</p></li>`).join("")}</ol>
+  ${benefitDetails}
+  ${benefitPrices}
+  ${appPrices}
+  ${joinReview}
+  ${partnerContent}
+  ${calculatorContent}
+  ${calculatorLink}
+  ${faqContent}
+  <section><h2>${escapeHtmlText(content.payoffTitle)}</h2><p>${escapeHtmlText(content.payoff)}</p></section>
+  ${!isJoin && !isPartner && !isCalculator ? `<section aria-label="Choose a Benefit Plan">
+    <p>${escapeHtmlText(US_PLAN_DISCLOSURE)}. ${escapeHtmlText(US_PLAN_ELIGIBILITY)}</p>
+    <a href="/us/join/">Choose your plan</a>
+    <p>Web checkout is not connected in this staging preview.</p>
+  </section>` : ""}
+  <nav aria-label="U.S. information">
+    <a href="/us/benefit-plan/">${escapeHtmlText(US_BENEFIT_NAME)}</a> |
+    <a href="/us/pricing/">U.S. pricing</a> |
+    <a href="/us/find-a-dentist/">Participating-dentist information</a> |
+    <a href="/us/faqs/">U.S. FAQs</a> |
+    <a href="/us/download/">App download</a> |
+    <a href="/us/partners/">Partners</a> |
+    <a href="/us/compare-dental-costs/">Dental cost calculator</a>
+  </nav>
+</article>`;
 }
 
 function generateOralHealthHubContent(): string {
@@ -664,6 +767,12 @@ async function refreshBlogContentCache(): Promise<void> {
 // ─── Main resolver ───────────────────────────────────────────────────
 export async function resolveSSRContent(urlPath: string): Promise<SSRContent | null> {
   const cleanPath = urlPath.split("?")[0].split("#")[0].replace(/\/+$/, "") || "/";
+
+  // Exact regional owners only; unknown U.S. paths get no fallback or DB lookup.
+  if (isUsBenefitsPath(cleanPath)) {
+    const html = generateUsPageContent(cleanPath);
+    return html ? { html } : null;
+  }
 
   // Homepage
   if (cleanPath === "/") {

@@ -13,6 +13,7 @@ import StickyDownloadBanner from "@/components/StickyDownloadBanner";
 import ExitIntentPopup from "@/components/ExitIntentPopup";
 import { ScrollProgressCTA } from "@/components/ScrollProgressCTA";
 import { isEmailUnsubscribePath } from "@shared/privacyRoutes";
+import { isUsBenefitsPath } from "@shared/usBenefits";
 
 // ── Core pages (lazy-loaded for bundle splitting) ──────────────────────────────
 const NotFound = lazy(() => import("@/pages/NotFound"));
@@ -46,6 +47,7 @@ const ComparePage = lazy(() => import("./pages/ComparePage"));
 const FindADentist = lazy(() => import("./pages/FindADentist"));
 const HubCategory = lazy(() => import("./pages/HubCategory"));
 const SymptomQuiz = lazy(() => import("./pages/SymptomQuiz"));
+const UsExperience = lazy(() => import("./pages/us/UsExperience"));
 
 
 // SEO content pages
@@ -440,6 +442,23 @@ function Router() {
         <Route path="/hub/:category" component={HubCategory} />
         <Route path="/compare/:slug" component={ComparePage} />
 
+        {/* U.S. staging island: exact owners only; unknown /us paths remain 404s. */}
+        <Route path="/us" component={UsExperience} />
+        <Route path="/us/benefit-plan" component={UsExperience} />
+        <Route path="/us/pricing" component={UsExperience} />
+        <Route path="/us/find-a-dentist" component={UsExperience} />
+        <Route path="/us/how-it-works" component={UsExperience} />
+        <Route path="/us/faqs" component={UsExperience} />
+        <Route path="/us/download" component={UsExperience} />
+        <Route path="/us/dental-discount-plan-vs-insurance" component={UsExperience} />
+        <Route path="/us/affordable-dental-care" component={UsExperience} />
+        <Route path="/us/join" component={UsExperience} />
+        <Route path="/us/partners" component={UsExperience} />
+        <Route path="/us/partners/businesses-organizations" component={UsExperience} />
+        <Route path="/us/partners/brokers-consultants" component={UsExperience} />
+        <Route path="/us/partners/dentists-dsos" component={UsExperience} />
+        <Route path="/us/compare-dental-costs" component={UsExperience} />
+
         {/* Catch-all 404 */}
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
@@ -452,6 +471,7 @@ function AppContent() {
   const isAdmin = useIsAdminRoute();
   const [location] = useLocation();
   const isPrivateEmailRoute = isEmailUnsubscribePath(location);
+  const isUsRoute = isUsBenefitsPath(location);
 
   return (
     <>
@@ -460,7 +480,7 @@ function AppContent() {
       {isAdmin ? <AdminRouter /> : (
         <>
           <Router />
-          {!isPrivateEmailRoute && (
+          {!isPrivateEmailRoute && !isUsRoute && (
             <>
               <StickyDownloadBanner />
               <ExitIntentPopup />

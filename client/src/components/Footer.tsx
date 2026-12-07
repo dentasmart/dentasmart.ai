@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 import { trackAppDownload, getAppStoreUrl, openConsentPreferences } from "@/lib/analytics";
 import { brand } from "@shared/facts";
+import { RegionSelector } from "@/components/us/RegionSelector";
 
 export default function Footer() {
   return (
@@ -19,6 +20,10 @@ export default function Footer() {
               <p className="text-xl font-light tracking-wide text-black">
                 {brand.tagline}
               </p>
+            </div>
+
+            <div className="max-w-xs" data-region-selector="global-footer">
+              <RegionSelector />
             </div>
 
             <div className="space-y-4 max-w-sm">

@@ -271,6 +271,23 @@ const staticOnlyRoutes: RouteEntry[] = [
   { path: "/dental-emergencies/dental-emergency-guide", label: "Dental Emergency Guide", type: "Dental Emergency", priority: "0.85", changefreq: "monthly" },
   { path: "/dental-emergencies/knocked-out-tooth", label: "Knocked Out Tooth", type: "Dental Emergency", priority: "0.85", changefreq: "monthly" },
   { path: "/dental-emergencies/severe-toothache", label: "Severe Toothache", type: "Dental Emergency", priority: "0.85", changefreq: "monthly" },
+
+  // U.S. staging-only registrations. Releasing these requires the owner launch gates.
+  { path: "/us", label: "U.S. Dental-Care Options", type: "Single Page" },
+  { path: "/us/benefit-plan", label: "U.S. DentaSmart Benefit Plan", type: "Single Page" },
+  { path: "/us/pricing", label: "U.S. Pricing", type: "Single Page" },
+  { path: "/us/find-a-dentist", label: "U.S. Participating Dentist Information", type: "Single Page" },
+  { path: "/us/how-it-works", label: "How the U.S. Benefit Plan Works", type: "Single Page" },
+  { path: "/us/faqs", label: "U.S. Benefit Plan FAQs", type: "Single Page" },
+  { path: "/us/download", label: "U.S. App Download", type: "Single Page" },
+  { path: "/us/dental-discount-plan-vs-insurance", label: "U.S. Dental Discount Plan vs. Insurance", type: "Comparison" },
+  { path: "/us/affordable-dental-care", label: "U.S. Affordable Dental-Care Planning", type: "Single Page" },
+  { path: "/us/join", label: "Join the DentaSmart Benefit Plan Online", type: "Single Page" },
+  { path: "/us/partners", label: "U.S. Dental Benefit and Clinic Partnerships", type: "Single Page" },
+  { path: "/us/partners/businesses-organizations", label: "U.S. Employer & Member Benefit Partnerships", type: "Single Page" },
+  { path: "/us/partners/brokers-consultants", label: "Dental benefit partnerships for brokers", type: "Single Page" },
+  { path: "/us/partners/dentists-dsos", label: "Dental Clinic & DSO Partnerships", type: "Single Page" },
+  { path: "/us/compare-dental-costs", label: "Dental Cost Comparison Calculator", type: "Single Page" },
 ];
 
 /**

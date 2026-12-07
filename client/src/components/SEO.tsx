@@ -22,6 +22,7 @@ interface SEOProps {
   ogType?: string;
   keywords?: string;
   noindex?: boolean;
+  textMetadataOwner?: "us";
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   article?: {
     publishedTime?: string;
@@ -82,6 +83,7 @@ export default function SEO({
   ogImage,
   ogType,
   noindex,
+  textMetadataOwner,
   jsonLd,
   article,
 }: SEOProps) {
@@ -127,10 +129,10 @@ export default function SEO({
   return (
     <Helmet>
       {pageTitle && <title>{pageTitle}</title>}
-      {description && <meta name="description" content={description} />}
+      {description && <meta name="description" content={description} data-dentasmart-text-owner={textMetadataOwner} />}
       {robots && <meta name="robots" content={robots} />}
-      {pageTitle && <meta property="og:title" content={pageTitle} />}
-      {description && <meta property="og:description" content={description} />}
+      {pageTitle && <meta property="og:title" content={pageTitle} data-dentasmart-text-owner={textMetadataOwner} />}
+      {description && <meta property="og:description" content={description} data-dentasmart-text-owner={textMetadataOwner} />}
       {ogType && <meta property="og:type" content={ogType} />}
       {ogImage && <meta property="og:image" content={ogImage} />}
       {!noindex && normalizedCanonical && (
@@ -139,8 +141,8 @@ export default function SEO({
           <meta property="og:url" content={normalizedCanonical} />
         </>
       )}
-      {pageTitle && <meta name="twitter:title" content={pageTitle} />}
-      {description && <meta name="twitter:description" content={description} />}
+      {pageTitle && <meta name="twitter:title" content={pageTitle} data-dentasmart-text-owner={textMetadataOwner} />}
+      {description && <meta name="twitter:description" content={description} data-dentasmart-text-owner={textMetadataOwner} />}
       {ogImage && <meta name="twitter:image" content={ogImage} />}
       {article?.publishedTime && <meta property="article:published_time" content={article.publishedTime} />}
       {article?.modifiedTime && <meta property="article:modified_time" content={article.modifiedTime} />}
