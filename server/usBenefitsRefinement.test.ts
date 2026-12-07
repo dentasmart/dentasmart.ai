@@ -26,7 +26,9 @@ describe("approved U.S. Benefits Plan refinement", () => {
     const html = (await resolveSSRContent(page.path))!.html;
     const navigation = html.match(/<nav aria-label="U\.S\. information">([\s\S]*?)<\/nav>/)?.[1];
     expect(navigation).toBeDefined();
-    expect(navigation).toContain('<a href="/">Personal AI Dentist</a>');
+    expect(navigation).toContain('<a href="/?view=app">Personal AI Dentist</a>');
+    expect(navigation).not.toContain("Explore App");
+    expect(navigation).toContain('<a href="/us/partners/businesses-organizations/">For businesses</a>');
     expect(navigation).toContain('<a href="/us/download/">App download</a>');
     expect(navigation).toContain('<a href="/us/compare-dental-costs/">Dental cost calculator</a>');
     expect(html).toContain(`The U.S. ${escaped(US_BENEFIT_NAME)} bundles Complete Care app benefits`);

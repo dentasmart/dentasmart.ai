@@ -32,8 +32,8 @@ const products = [
   {
     name: "DentaSmart",
     type: "iOS and Android app",
-    verified: `Unlimited Free Quick Checks, Full Quick Check from ${pricing.fullQuickCheck.priceFormatted} per case, and Oral Health Score features.`,
-    verify: "Confirm that the selected service supports your image type and goal.",
+    verified: `Your Personal AI Dentist, with unlimited Free Quick Checks, Full Quick Check from ${pricing.fullQuickCheck.priceFormatted} per case, and Oral Health Score history.`,
+    verify: "Each assessment needs at least one valid mouth photo or supported X-ray. For Treatment Plan Review, a plan or quote is optional and cannot replace the image.",
     href: "/pricing/",
     linkLabel: "See DentaSmart pricing",
   },
@@ -58,23 +58,23 @@ const products = [
 const faqs = [
   {
     question: "Are AI dental apps accurate?",
-    answer: "Performance varies by app, image quality, image type, and the area being reviewed. Use these tools to organize observations and questions, not for a definitive diagnosis. A licensed dentist is needed for examination, diagnosis, and treatment.",
+    answer: "Performance varies by app, image quality, image type, and the area being reviewed. Use these tools to organize observations and questions, not to confirm your care needs. A licensed dentist is needed for examination and treatment.",
   },
   {
     question: "Can an AI dental app diagnose dental problems?",
-    answer: "An app cannot replace an in-person dental examination and any needed tests. DentaSmart analyzes submitted mouth photos and supported X-rays, then explains findings and priorities in reports reviewed and approved by licensed dentists before delivery. It does not provide prescriptions or hands-on treatment. Review each third-party provider's current limitations before using it.",
+    answer: "An app cannot replace an in-person dental examination and any needed tests. DentaSmart analyzes submitted mouth photos and supported X-rays. Depending on the service and available information, reports include findings, risk assessment, treatment considerations and suggested timelines. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Your treating dentist determines your care. DentaSmart does not provide prescriptions or hands-on treatment. Review each third-party provider's current limitations before using it.",
   },
   {
     question: "How should I compare AI dental apps?",
-    answer: "Compare supported image types, the detail and limitations of the output, total price, privacy information, account requirements, and the next step when a concern needs professional care.",
+    answer: "Compare supported images, report limits, price, privacy, account requirements and next steps for care. DentaSmart's Oral Health Score reflects only areas that can be assessed from the information you submit. Completed assessments add to your score and report history. Dr. Din gives AI answers about your reports, findings and saved dental history, subject to your plan's message allowance. Individual chat answers are not reviewed by a dentist.",
   },
   {
     question: "Are AI dental apps free?",
-    answer: `Some apps are free to download, but checks, reports, consultations, or subscriptions may cost extra. DentaSmart Free Quick Check is unlimited. Full Quick Check is ${pricing.fullQuickCheck.priceFormatted} per case, Treatment Plan Review is ${pricing.treatmentPlanReview.priceFormatted} per case, and Complete Care starts at ${pricing.completeCareIndividual.priceFormatted} per year.`,
+    answer: `Some apps are free to download, but checks, reports, consultations, or subscriptions may cost extra. DentaSmart Free Quick Check is unlimited, with mouth-photo analysis and a limited subset of eligible X-ray findings. Full eligible X-ray findings require paid access. Full Quick Check is ${pricing.fullQuickCheck.priceFormatted} per case, Treatment Plan Review is ${pricing.treatmentPlanReview.priceFormatted} per case, and Complete Care starts at ${pricing.completeCareIndividual.priceFormatted} per year.`,
   },
   {
     question: "Should I use an AI dental app instead of going to a dentist?",
-    answer: "No. Use an app to organize information, monitor what you notice, or prepare questions. See a dentist for professional examination, diagnosis, treatment, and urgent symptoms.",
+    answer: "No. Use an app to organize information, monitor what you notice, or prepare questions. See a dentist for professional examination, treatment, and urgent symptoms.",
   },
 ];
 
@@ -120,7 +120,7 @@ export default function BestAiDentalApps() {
               <span className="italic text-primary">How to Compare Without Guessing</span>
             </h1>
             <p className="mx-auto max-w-2xl text-xl font-light leading-relaxed text-stone-600">
-              Start with your goal, then verify supported images, output limits, total price, privacy information, and when professional care is still required.
+              If you're unsure which app fits your concern, start with your goal. Check supported images, report limits, total price, privacy, and when you still need in-person care.
             </p>
           </motion.div>
         </div>
@@ -138,7 +138,7 @@ export default function BestAiDentalApps() {
       <section className="bg-stone-50 py-14">
         <div className="container mx-auto max-w-5xl px-4">
           <div className="mb-10 text-center">
-            <h2 className="mb-3 text-3xl font-normal text-black">A transparent starting comparison</h2>
+            <h2 className="mb-3 text-3xl font-normal text-black">Compare the options</h2>
             <p className="mx-auto max-w-3xl leading-relaxed text-stone-600">
               DentaSmart controls only its own product information. Third-party features and prices can change, so those details should be checked directly before deciding.
             </p>
@@ -188,7 +188,7 @@ export default function BestAiDentalApps() {
           <div className="mt-8 flex items-start gap-3 rounded-2xl bg-amber-50 p-5 text-amber-900">
             <ShieldCheck className="mt-0.5 h-5 w-5 flex-shrink-0" aria-hidden="true" />
             <p className="leading-relaxed">
-              AI dental apps do not replace professional examination, diagnosis, or treatment. Seek urgent care for severe pain, swelling, uncontrolled bleeding, facial trauma, or a knocked-out tooth.
+              AI dental apps do not replace professional examination or treatment. Seek urgent care for severe pain, swelling, uncontrolled bleeding, facial trauma, or a knocked-out tooth.
             </p>
           </div>
         </div>
@@ -205,9 +205,9 @@ export default function BestAiDentalApps() {
 
       <section className="border-y border-stone-200 bg-white py-12">
         <div className="container mx-auto max-w-3xl px-4 text-center">
-          <h2 className="mb-3 text-2xl font-medium text-black">Ready to review DentaSmart itself?</h2>
+          <h2 className="mb-3 text-2xl font-medium text-black">Explore DentaSmart</h2>
           <p className="mb-6 leading-relaxed text-stone-600">
-            DentaSmart is available on the App Store and Google Play. Review current prices before choosing a check or plan.
+            DentaSmart is available internationally on the App Store and Google Play. Review current prices before choosing a check or plan.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/pricing/">

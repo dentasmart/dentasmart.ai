@@ -15,10 +15,10 @@ import FAQSchema from "@/components/FAQSchema";
 import { pricing } from "@shared/facts";
 
 const pricingFaqs = [
-  { question: "Can I use DentaSmart before paying?", answer: "Yes. Free Quick Check is unlimited and accepts supported mouth photos, supported X-rays, or both. Mouth photos do not require an X-ray. If you add X-rays, the free report shows a reduced subset of eligible finding data." },
+  { question: "Can I use DentaSmart before paying?", answer: "Yes. Free Quick Check is unlimited. Submit at least one valid mouth photo or supported X-ray, or both. Mouth photos do not require an X-ray. If you add X-rays, the free report shows a reduced subset of eligible finding data." },
   { question: "What does Free Quick Check include?", answer: "Free Quick Check analyzes mouth photos, supported X-rays, or both and returns report findings and an Oral Health Score based on assessable areas. Mouth photos do not require an X-ray. Free X-ray reports show limited eligible findings." },
   { question: "What is Full Quick Check?", answer: `Full Quick Check costs ${pricing.fullQuickCheck.priceFormatted} per case and unlocks the paid Quick Check package, including full eligible X-ray insights for that case.` },
-  { question: "When should I choose Treatment Plan Review?", answer: `Choose Treatment Plan Review (${pricing.treatmentPlanReview.priceFormatted} per case) when you have a dentist's treatment plan and want to understand the proposed care, possible alternatives, priorities, and questions to discuss based on available records.` },
+  { question: "When should I choose Treatment Plan Review?", answer: `Choose Treatment Plan Review (${pricing.treatmentPlanReview.priceFormatted} per case) to explore treatment considerations, possible alternatives, priorities, and suggested timelines based on available information. At least one valid mouth photo or supported X-ray is required. A dentist's plan or quote is optional and alone is insufficient.` },
   { question: "How do I manage my subscription?", answer: "Review the current billing, renewal, and cancellation terms during checkout or in your account before you purchase a paid plan." },
   { question: "What does the Complete Care Family plan cover?", answer: `The Complete Care Family plan is ${pricing.completeCareFamily.priceFormatted}/year for up to ${pricing.completeCareFamily.maxMembers} total members, including the primary user. Additional members beyond the included ${pricing.additionalFamilyMember.appliesAfterIncludedMembers} are ${pricing.additionalFamilyMember.priceFormatted}${pricing.additionalFamilyMember.billingLabel}.` },
 ];
@@ -82,7 +82,7 @@ export default function Pricing() {
             />
             <img
               src="/images/optimized/oaONyntFCCtQKvAL-800.webp"
-              alt="Happy family smiling with healthy teeth"
+              alt="Family smiling together"
               className="w-full h-full object-cover object-center"
               loading="eager"
               fetchPriority="high"
@@ -101,11 +101,11 @@ export default function Pricing() {
               className="lg:col-span-7 xl:col-span-6"
             >
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-normal tracking-tight text-black mb-6 leading-[1.1]">
-                Know what's happening <br />
-                <span className="font-normal italic text-primary">before it costs you</span>.
+                Choose a plan <br />
+                <span className="font-normal italic text-primary">for your oral health</span>.
               </h1>
               <p className="text-lg md:text-xl text-stone-700 font-normal max-w-2xl mr-auto leading-relaxed mb-8">
-                Start with unlimited Free Quick Checks. Upgrade one case to Full Quick Check, review a treatment plan, or add year-round monitoring when you need it.
+                Start with your Personal AI Dentist and unlimited Free Quick Checks. Unlock one case, review treatment options, or choose an annual plan to track the records you add.
               </p>
               <p className="mb-5 text-sm leading-relaxed text-stone-600">
                 Not sure which option fits your goal? <Link href="/stories/" className="font-medium text-action hover:underline">See examples of ways to use DentaSmart</Link>.
@@ -152,7 +152,7 @@ export default function Pricing() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Sparkles className="w-5 h-5 text-primary flex-shrink-0" />
             <p className="text-stone-700 text-base">
-              <span className="font-semibold text-black">Free Quick Check is unlimited.</span> Use supported mouth photos, supported X-rays, or both. Full Quick Check unlocks full eligible X-ray insights for one case.
+              <span className="font-semibold text-black">Free Quick Check is unlimited.</span> Submit at least one valid mouth photo or supported X-ray, or both. Free X-ray reports show limited findings; Full Quick Check unlocks full eligible X-ray findings for one case.
             </p>
           </div>
         </div>
@@ -165,7 +165,7 @@ export default function Pricing() {
             <h2 className="text-3xl md:text-4xl font-light text-black mb-3">
               Choose the right level of clarity
             </h2>
-            <p className="text-stone-500 text-lg max-w-2xl mx-auto mb-6">Start free, unlock one case when you need more detail, or monitor your records throughout the year.</p>
+            <p className="text-stone-500 text-lg max-w-2xl mx-auto mb-6">Start free, unlock one case when you need more detail, or track new checks and records throughout the year.</p>
 
             {/* Individual / Family Toggle */}
             <div className="inline-flex items-center bg-stone-100 rounded-full p-1 border border-stone-200">
@@ -228,7 +228,7 @@ export default function Pricing() {
                   planType === "family" ? "One Full Quick Check for one family member's case" : "One Full Quick Check for one case",
                   "Use supported mouth photos, X-rays, or both",
                   "Visible concerns and key insights",
-                  "Oral Health Score",
+                  "Oral Health Score for assessed areas",
                   "Save or share a patient-friendly report",
                   "Dr. Din access for 30 days",
                   "Secure history storage",
@@ -274,15 +274,15 @@ export default function Pricing() {
                   <span className="text-stone-500 ml-2 text-sm">per case</span>
                 </div>
                 <p className="text-stone-600 mt-3 font-light leading-relaxed text-sm">
-                  Upload a dentist-provided treatment plan for a plain-language review of proposed care, possible alternatives, and priorities based on available records.
+                  Review treatment options, priorities, and suggested timelines based on available information. Add a dentist's plan or quote if you have one.
                 </p>
               </div>
 
               <div className="space-y-2.5 mb-6 flex-grow">
                 {[
                   planType === "family" ? "One Treatment Plan Review for one family member's case" : "One Treatment Plan Review for one case",
-                  "Upload a supported dentist treatment plan",
-                  "Review the plan in plain language",
+                  "At least one valid mouth photo or supported X-ray required",
+                  "Dentist plan or quote optional; alone is insufficient",
                   "See questions and context to discuss next",
                   "Treatment Plan Review report",
                   "Plain-English explanations",
@@ -465,7 +465,7 @@ export default function Pricing() {
                 <tbody className="divide-y divide-stone-100">
                   {[
                     { feature: "Price", quickCheck: `${pricing.fullQuickCheck.priceFormatted} per case`, secondOpinion: `${pricing.treatmentPlanReview.priceFormatted} per case`, complete: planType === "individual" ? `${pricing.completeCareIndividual.priceFormatted}/year` : `${pricing.completeCareFamily.priceFormatted}/year` },
-                    { feature: "Purpose", quickCheck: "Full eligible X-ray insights for one supported case", secondOpinion: "Plain-language review of a dentist-provided treatment plan", complete: "Annual plan. Review current details before purchase." },
+                    { feature: "Purpose", quickCheck: "Full eligible X-ray insights for one supported case", secondOpinion: "Treatment considerations and timing; a plan or quote is optional", complete: "Annual plan. Review current details before purchase." },
                     ...(planType === "family" ? [{ feature: "Family capacity", quickCheck: "One case", secondOpinion: "One case", complete: `Up to ${pricing.completeCareFamily.maxMembers} total members; ${pricing.additionalFamilyMember.priceFormatted}/year each after included ${pricing.additionalFamilyMember.appliesAfterIncludedMembers}` }] : []),
                     { feature: "Professional-care boundary", quickCheck: "Does not replace an in-person exam", secondOpinion: "Confirm care needs with your treating dentist", complete: "Does not replace exams or hands-on treatment" },
                   ].map((row, idx) => (
@@ -508,29 +508,24 @@ export default function Pricing() {
             <h2 className="text-3xl md:text-4xl font-light text-black mb-3">
               How a DentaSmart service works
             </h2>
-            <p className="text-stone-500 text-lg">Upload your information, review findings, and discuss care with your dentist</p>
+            <p className="text-stone-500 text-lg">DentaSmart does not replace an in-person exam. Decide care with your treating dentist. For urgent or worsening symptoms, seek prompt dental or medical care; do not wait for a report. For severe symptoms, seek emergency care.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
                 step: "1",
                 title: "Add your information",
-                desc: "Download DentaSmart, create your account, and take supported mouth photos for a free Quick Check. No X-ray is required.",
+                desc: "Download DentaSmart on iOS or Android. Submit at least one valid mouth photo or supported X-ray. You can use either or both.",
               },
               {
                 step: "2",
                 title: "AI analysis and dentist review",
-                desc: "DentaSmart analyzes your submitted information. Every generated report is reviewed and approved by licensed dentists before delivery.",
+                desc: "DentaSmart analyzes your submitted mouth photos, supported X-rays, and other available information. Every AI-generated report is reviewed and approved by licensed dentists before delivery.",
               },
               {
                 step: "3",
-                title: "Review your report",
-                desc: "Read findings and score context. Broader assessments may include treatment considerations, priorities, possible timelines, and risk summaries based on available information.",
-              },
-              {
-                step: "4",
-                title: "Prepare questions and monitor",
-                desc: "Ask Dr. Din AI about your report, discuss findings with your dentist, and track your records when your selected service includes monitoring.",
+                title: "Review your report and track changes",
+                desc: "Read your findings and Oral Health Score. Treatment considerations, suggested timelines and risk assessment depend on your service and submitted information. Ask Dr. Din about your report and compare completed checks in History. Replies are AI-generated, not individually dentist-reviewed.",
               },
             ].map((item, idx) => (
               <motion.div

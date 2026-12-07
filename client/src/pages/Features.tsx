@@ -12,7 +12,7 @@ export default function Features() {
   const features: { title: string; description: string; points: string[]; image: string; isPhone?: boolean }[] = [
     {
       title: "Start with a Free Quick Check",
-      description: "Use supported mouth photos, supported X-rays, or both. Mouth photos do not require an X-ray.\n\nFree Quick Check is unlimited. If you add supported X-rays, the free report shows a reduced subset of eligible finding data. Upgrade one case to Full Quick Check when you want the full eligible X-ray insights.",
+      description: "Each DentaSmart assessment requires at least one valid mouth photo or supported X-ray. You can add both; mouth photos do not require an X-ray.\n\nFree Quick Check is unlimited. If you add supported X-rays, the free report shows a reduced subset of eligible findings. The paid Full Quick Check unlocks full eligible X-ray findings for one case.",
       points: [
         "Unlimited Free Checks: Start again whenever you have new information.",
         "Flexible Inputs: Use mouth photos, supported X-rays, or both.",
@@ -22,40 +22,40 @@ export default function Features() {
       isPhone: true
     },
     {
-      title: "Guided Self-Examination for More Context",
-      description: "Symptoms and observations can add useful context to an image.\n\nWhen offered in your assessment, optional guided self-examination helps you record what you notice alongside your images. Follow the safe in-app instructions; these observations do not replace an in-person examination.",
+      title: "Guided Self-Examination",
+      description: "Symptoms and observations can add useful context to an image.\n\nWhen offered in Complete Oral Health Checkup, optional guided self-examination helps you record what you notice alongside your images. Follow the safe in-app instructions; these observations do not replace an in-person examination.",
       points: [
         "Symptoms: Record tenderness and pain patterns you notice.",
         "Sensitivity: Describe where and when sensitivity occurs.",
         "Visual observations: Describe the area of concern with the available prompts."
       ],
-      image: "/manus-storage/self-examination_c897255b.png",
+      image: "/manus-storage/public/dentasmart-app-guided-examination_e7cce448.webp",
       isPhone: true
     },
     {
       title: "Reports for You and Your Dentist",
-      description: "Every generated report is reviewed and approved by licensed dentists before delivery.\n\nRead findings linked to your submitted photos and X-rays, with plain-language explanations and an Oral Health Score where included. Broader assessments may add treatment considerations, priorities, possible timelines, and risk summaries based on available information. Report formats and actions depend on the selected service.",
+      description: "Every AI-generated report is reviewed and approved by licensed dentists before delivery.\n\nRead detailed findings linked to your submitted mouth photos and supported X-rays, with plain-language explanations and an Oral Health Score. Depending on the service and available information, reports can include treatment considerations, suggested timelines, priorities, and risk assessment to discuss with your dentist. Reports do not replace an in-person examination. Report formats and actions depend on the selected service.",
       points: [
         "For You: Understand findings, score context, and what to watch for.",
         "For Dentist: More technical detail when that report format is included.",
         "Report Sections: Move between score, findings, images, and next steps."
       ],
-      image: "/manus-storage/dentasmart-app-ai-report-sections_5245a13a.webp",
+      image: "/manus-storage/public/dentasmart-app-xray-analysis_f7d36a9f.webp",
       isPhone: true
     },
     {
-      title: "Stop Wondering What Your X-Rays Mean",
-      description: "You should not have to nod along when dental language feels confusing.\n\nDentaSmart analyzes supported dental X-rays and links findings to the submitted view. Overlays and explanations help you understand what the findings mean, why they matter, and what to watch for.",
+      title: "Detailed X-Ray Analysis",
+      description: "DentaSmart analyzes supported dental X-rays and links findings to the submitted view. Color-coded overlays and detailed explanations help you review areas that may need attention, what findings mean, and what to watch for.",
       points: [
         "Visual Context: See color-coded overlays that make areas easier to discuss.",
         "Plain English: Read explanations alongside dental terms.",
         "Visit Preparation: Use findings to prepare questions for your dentist."
       ],
-      image: "/images/optimized/ZDzeChpbpgMeHJVN-800.webp"
+      image: "/manus-storage/public/dentasmart-app-xray-analysis_f7d36a9f.webp"
     },
     {
-      title: "Monitor Visible Changes Between Visits",
-      description: "A photo history can help you notice when something looks different.\n\nWith DentaSmart's mouth image tools, you can add new photos over time and compare them with earlier records. If you notice pain, swelling, bleeding, or another urgent change, contact a dental professional.",
+      title: "Track Changes Between Visits",
+      description: "A photo history can help you notice when something looks different.\n\nWith each new check, you can add mouth photos and compare findings with earlier reports. If you notice pain, swelling, bleeding, or another urgent or worsening change, seek prompt dental or medical care. Do not wait for an app report.",
       points: [
         "New Photos: Add mouth images when you have a change to record.",
         "Change Tracking: Compare visible changes across your saved records.",
@@ -65,38 +65,38 @@ export default function Features() {
       isPhone: true
     },
     {
-      title: "Guidance That Fits Your Routine",
-      description: "DentaSmart reports can include preventive care and maintenance guidance based on the images, symptoms, history, and assessment you submit. Use the available recommendations to plan your routine and discuss care with your dentist.",
+      title: "Treatment Considerations and Suggested Timelines",
+      description: "DentaSmart reports can explain treatment considerations, possible alternatives and suggested timelines, depending on the service and information you submit. Review what each option involves, then discuss your care with your treating dentist.",
       points: [
         "Assessment Context: Guidance based on the information you submit.",
-        "Preventive Care: Review daily-care considerations where included.",
-        "Maintenance: Keep follow-up and care guidance with your report."
+        "Possible Alternatives: Review other approaches where included.",
+        "Suggested Timing: Keep proposed next steps with your report."
       ],
-      image: "/images/optimized/ChlTSVZDNZEOfine-800.webp"
+      image: "/manus-storage/public/dentasmart-app-treatment-considerations_7fcd96e2.webp"
     },
     {
-      title: "See Your Progress, Stay Motivated",
+      title: "Your Oral Health History",
       description: "Compare scores, reports, findings, and dental-visit history over time. Your history keeps earlier information available between visits so you can see what changed in the areas assessed.",
       points: [
         "Visual Record: Compare available scores and findings over time.",
         "History View: Keep reports and dental-visit records together.",
         "Visit Context: Refer to earlier findings in a dental conversation."
       ],
-      image: "/images/optimized/QmtzzNkXnZNbJvtj-800.webp"
+      image: "/manus-storage/dentasmart-app-history_155206e4.webp"
     },
     {
-      title: "Keep Risk Factors in View",
+      title: "Review Your Risk Assessment",
       description: "Depending on your assessment and the information available, reports can summarize risk factors and considerations if care is delayed. Keep recurring findings and relevant habits in view, then discuss them with your dentist.",
       points: [
         "Risk Summary: Review factors supported by your assessment.",
         "Follow-Up Prompts: Keep track of areas you plan to revisit.",
         "Professional Boundary: Bring persistent or urgent concerns to a dentist."
       ],
-      image: "/images/optimized/OmKqTEPOiEaBSwig-800.webp"
+      image: "/manus-storage/public/dentasmart-app-risk-assessment_2facea9c.webp"
     },
     {
       title: "Your Oral Health Score Over Time",
-      description: "Your Oral Health Score is a 0-100 summary of the areas DentaSmart could assess from available photos, X-rays, or other evidence. Areas that could not be assessed are not counted as healthy. Quick Check and Complete Oral Health Checkup have separate score histories.",
+      description: "Your Oral Health Score is a 0-100 summary of the areas DentaSmart could assess from your submitted information. Areas that could not be assessed are not counted as healthy. Quick Check, Complete Oral Health Checkup, and Treatment Plan Review share one score history. Each report keeps its own score.",
       points: [
         "At-a-Glance Summary: Review your score and its assessed coverage.",
         "History View: Compare your score with your earlier records.",
@@ -106,14 +106,14 @@ export default function Features() {
       isPhone: true
     },
     {
-      title: "Ask Dr. Din About Your Report",
-      description: "Dr. Din is DentaSmart's AI oral-health companion. Ask about report findings, your Oral Health Score, treatment explanations, dental history, or everyday oral-health questions. Dr. Din can help you prepare for a dental visit but cannot examine you or provide hands-on care.",
+      title: "Talk to Dr. Din",
+      description: "Dr. Din is DentaSmart's AI oral-health companion. Ask about your report findings, Oral Health Score, treatment considerations, suggested timing, dental history, or everyday oral-health questions. Answers use your available records and context. Individual chat replies are AI-generated and are not individually reviewed by a dentist. Dr. Din cannot examine you or provide hands-on care.",
       points: [
         "Plain-Language Help: Review report language and common dental terms.",
         "Question Preparation: Organize what to discuss with a dentist.",
         "Oral-Health Conversations: Ask follow-up questions about your reports and dental topics."
       ],
-      image: "/manus-storage/dentasmart-app-dr-din_f1bac3a2.webp",
+      image: "/manus-storage/public/dentasmart-app-dr-din-report_3021ed15.webp",
       isPhone: true
     },
     {
@@ -129,13 +129,13 @@ export default function Features() {
     },
     {
       title: "Cost Context Before You Commit",
-      description: "DentaSmart provides cost context for common services and helps you understand a submitted treatment plan. Estimated ranges are not provider quotes and can vary by location, case, and dentist.",
+      description: "Depending on your service and available information, reports can include estimated treatment costs. Treatment Plan Review helps you consider options, suggested timing, and questions for your dentist. It requires at least one valid mouth photo or supported X-ray; a treatment plan or quote is optional and is not enough on its own. Cost estimates are not provider quotes and may vary by location, case, and dentist. You and your treating dentist decide your care.",
       points: [
-        "Cost Ranges: Review typical price context for common services.",
+        "Cost Estimates: Review available estimates for treatment options.",
         "Plan Questions: Identify what to clarify before accepting treatment.",
-        "Budget Planning: Plan ahead instead of reacting to surprise bills."
+        "Budget Planning: Use estimates to prepare for a cost discussion."
       ],
-      image: "/images/optimized/XlgHEMbZpBAbEXnM-800.webp",
+      image: "/manus-storage/public/dentasmart-app-treatment-review-images_1c2cfc71.webp",
       isPhone: true
     }
   ];
@@ -144,7 +144,7 @@ export default function Features() {
     <div className="min-h-screen flex flex-col bg-stone-50 font-sans text-stone-900 selection:bg-stone-200">
       <SEO
         title="DentaSmart Features | Oral Health Reports and Tracking"
-        description="Explore dentist-reviewed reports from mouth photos and X-rays, treatment considerations, Oral Health Score tracking, records, and conversations with Dr. Din AI."
+        description="Explore your Personal AI Dentist: dentist-reviewed photo and supported X-ray analysis, treatment considerations, timelines, risk, scores, and Dr. Din AI."
         canonical="https://dentasmart.ai/features"
       />
       <Navigation />
@@ -185,12 +185,12 @@ export default function Features() {
               className="text-left max-w-2xl lg:col-span-7 xl:col-span-6"
             >
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-normal tracking-tight text-black mb-6 leading-[1.1]">
-                Everything you need to understand <br />
-                <span className="font-normal italic text-primary">your oral health</span>.
+                Your Personal AI Dentist <br />
+                <span className="font-normal italic text-primary">between dental visits</span>.
               </h1>
               
               <p className="text-lg md:text-xl text-stone-700 mb-8 font-normal leading-relaxed text-balance">
-                Analyze mouth photos and X-rays, read dentist-reviewed findings, and talk with Dr. Din AI about your oral health.
+                Get detailed analysis of submitted mouth photos or supported X-rays, dentist-reviewed reports, and answers from Dr. Din AI.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-start">
                 <Link
@@ -243,28 +243,14 @@ export default function Features() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
-                className={`order-1 ${idx % 2 === 0 ? 'md:order-2' : 'md:order-1'} relative ${feature.isPhone ? 'flex items-center justify-center py-8' : 'aspect-[4/5] rounded-3xl overflow-hidden bg-stone-200 shadow-xl'}`}
+                className={`order-1 ${idx % 2 === 0 ? 'md:order-2' : 'md:order-1'} flex items-center justify-center py-6`}
               >
-                {feature.isPhone ? (
-                  <div className="relative w-[240px] sm:w-[280px] md:w-[300px]">
-                    <div className="relative rounded-[2.5rem] sm:rounded-[3rem] border-[6px] sm:border-[8px] border-stone-900 bg-stone-900 shadow-2xl overflow-hidden">
-                      {/* iPhone Notch */}
-                      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80px] sm:w-[100px] h-[22px] sm:h-[28px] bg-stone-900 rounded-b-2xl z-20" />
-                      {/* Screen Content */}
-                      <div className="relative aspect-[9/19.5] overflow-hidden bg-white">
-                        <img loading="lazy" src={feature.image} 
-                          alt={feature.title} 
-                          className="w-full h-full object-cover object-top"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <img loading="lazy" src={feature.image} 
-                    alt={feature.title} 
-                    className="absolute inset-0 w-full h-full object-contain bg-white hover:scale-105 transition-transform duration-700"
-                  />
-                )}
+                <figure className="w-full max-w-[300px]">
+                  <a href={feature.image} target="_blank" rel="noopener noreferrer" className="block rounded-2xl border border-stone-200 bg-stone-50 p-3 shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" aria-label={`Open ${feature.title} example screen at full size (new tab)`}>
+                    <img loading="lazy" src={feature.image} alt={`Example DentaSmart app screen: ${feature.title}`} className="w-full h-auto max-h-[620px] object-contain rounded-xl" />
+                  </a>
+                  <figcaption className="text-center text-sm text-stone-600 mt-4">Example app screen. Open image for full size.{feature.title.includes("Treatment Considerations") || feature.title.includes("Risk Assessment") ? " Illustrative report, not a finding, treatment recommendation or price quote for you." : ""}</figcaption>
+                </figure>
               </motion.div>
             </div>
           ))}
@@ -288,7 +274,7 @@ export default function Features() {
             Your Privacy is Our Priority
           </h2>
           <p className="text-xl text-stone-600 font-light leading-relaxed mb-12">
-            You trust us with your health data, and we take that responsibility seriously. We take the privacy and security of your information seriously.
+            We use safeguards designed to protect the health information you share with DentaSmart.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
             {[

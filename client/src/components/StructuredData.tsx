@@ -21,7 +21,7 @@ export function OrganizationSchema() {
     name: "DentaSmart",
     url: toSchemaUrl(SITE_URL),
     logo: `${SITE_URL}/images/logo.png`,
-    description: "DentaSmart analyzes submitted mouth photos and supported dental X-rays, explains findings and treatment considerations, and tracks oral health records. Licensed dentists review and approve reports before delivery.",
+    description: "Your Personal AI Dentist analyzes submitted mouth photos and supported X-rays, with treatment considerations, suggested timelines, risk assessments, Oral Health Score tracking and Dr. Din conversations. Report details depend on the service and available information. Licensed dentists review and approve reports before delivery.",
     sameAs: [
       company.social.instagram,
       company.social.linkedin,
@@ -51,7 +51,7 @@ export function WebSiteSchema() {
     "@type": "WebSite",
     name: "DentaSmart",
     url: toSchemaUrl(SITE_URL),
-    description: "Your Personal AI Dentist in Your Pocket. DentaSmart provides mouth-photo and supported X-ray analysis, plain-language reports, and oral health tracking. Licensed dentists review and approve reports before delivery. The app does not replace an in-person dental examination.",
+    description: "Your Personal AI Dentist in Your Pocket. DentaSmart provides mouth-photo and supported X-ray analysis, treatment considerations, suggested timelines, risk assessments and Oral Health Score tracking based on your service and information. Talk to Dr. Din about your reports. Licensed dentists review and approve reports before delivery. The app does not replace an in-person dental examination.",
   };
 
   return (
@@ -71,7 +71,7 @@ export function SoftwareApplicationSchema() {
     name: "DentaSmart",
     operatingSystem: "iOS, Android",
     applicationCategory: "HealthApplication",
-    description: "DentaSmart is an AI-powered oral health app with Free Quick Check, Full Quick Check, Treatment Plan Review, Complete Care, Oral Health Score tracking for assessed areas, and help from Dr. Din, its AI oral health companion. Licensed dentists review and approve reports before delivery. The app does not replace an in-person dental examination.",
+    description: "Your Personal AI Dentist analyzes mouth photos and supported X-rays. Reports can include findings, treatment considerations, suggested timelines, risk assessments and an Oral Health Score, based on your service and submitted information. Licensed dentists review and approve reports before delivery. Talk to Dr. Din about reports and history; individual chat answers are AI-generated and not individually dentist-reviewed. The app does not replace an in-person dental examination.",
     url: toSchemaUrl(SITE_URL),
     downloadUrl: toSchemaUrl("/download"),
     offers: [
@@ -246,7 +246,7 @@ export function ProductServiceSchema() {
     "@context": "https://schema.org",
     "@type": "Product",
     name: "DentaSmart AI Oral Health App",
-    description: "AI-powered oral health app for submitted mouth-photo and supported X-ray analysis, Treatment Plan Review, Complete Care, Oral Health Score tracking for assessed areas, and help from Dr. Din, its AI oral health companion. Licensed dentists review and approve reports before delivery.",
+    description: "Personal AI Dentist for mouth-photo and supported X-ray analysis, dentist-reviewed reports, treatment considerations, suggested timelines, risk assessments, Oral Health Score tracking and Dr. Din conversations. Report details depend on the service and submitted information.",
     brand: {
       "@type": "Brand",
       name: "DentaSmart",

@@ -54,8 +54,8 @@ describe("Phase 3 commercial owner integrity", () => {
     expect(stories).not.toContain("Explore Second Opinion");
     expect(secondOpinionHub).toContain("another licensed dentist");
     expect(secondOpinionHub).toContain("/pricing/#treatment-plan-review");
-    expect(home).toContain("With Treatment Plan Review, upload a dentist-provided treatment plan, your questions, and supporting records such as X-rays or bills.");
-    expect(home).toContain("Your report can explain the proposed care, possible alternatives, priorities, and timing considerations based on the information available.");
+    expect(home).toContain("With Treatment Plan Review, submit at least one valid mouth photo or supported X-ray and explain your concerns. Add a dentist's treatment plan or quote if available; it is optional and alone is not enough for an assessment.");
+    expect(home).toContain("Your dentist-approved report can explain treatment considerations, possible alternatives, priorities, suggested timelines, and risk assessment based on the available information. If you add a proposed plan, the report can compare it with the review and flag questions to discuss.");
     expect(home).toContain("An in-person dental examination is still needed to confirm your care needs. Discuss the report with your treating dentist.");
     expect(home).toContain("Cost ranges are estimates, not a quote from your dentist or an insurance coverage decision.");
     expect(home).not.toContain("Get a second opinion when a treatment plan feels serious or expensive");
@@ -100,8 +100,12 @@ describe("Phase 3 commercial owner integrity", () => {
     expect(chatgpt).not.toMatch(/reduce surprise dental costs/i);
     expect(genericComparison).toContain("DentaSmart is not insurance");
     expect(genericComparison).toContain("does not pay dental claims, and does not provide an in-person examination, prescriptions, or hands-on treatment.");
-    expect(genericComparison).toContain("DentaSmart does not substitute for coverage or professional care.");
-    expect(genericComparison).toContain("Licensed dentists review and approve reports before delivery.");
+    expect(genericComparison).toContain("Insurance serves a separate payment role.");
+    expect(genericComparison).toContain("DentaSmart also does not replace professional dental care.");
+    expect(genericComparison).toContain("Every AI-generated report is reviewed and approved by licensed dentists before delivery.");
+    expect(genericComparison).toContain("Dr. Din gives AI answers that are not individually dentist-reviewed.");
+    expect(genericComparison).toContain("Depending on the service and available information, reports cover findings, risk assessment, treatment considerations and suggested timelines.");
+    expect(genericComparison).toContain("For urgent or worsening symptoms, seek prompt dental or medical care instead of waiting for an app report.");
   });
 
   it("keeps affordability guidance educational rather than a treatment, savings, or verification service", () => {

@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     question: "How accurate is an AI teeth scanner?",
-    answer: "DentaSmart does not publish a universal accuracy rate. Findings depend on image quality, the areas shown, and the information submitted. Every generated report is reviewed and approved by licensed dentists before delivery, but it does not replace an in-person dental examination."
+    answer: "DentaSmart does not publish a universal accuracy rate. Findings depend on image quality, the areas shown, and the information submitted. Every AI-generated report is reviewed and approved by licensed dentists before delivery, but it does not replace an in-person dental examination."
   },
   {
     question: "What can DentaSmart detect from a photo?",
@@ -57,7 +57,7 @@ const faqs = [
   },
   {
     question: "How is DentaSmart different from other AI dental apps?",
-    answer: "DentaSmart analyzes mouth photos and supported dental X-rays, creates dentist-reviewed reports, and tracks an Oral Health Score based on assessable areas. You can also talk with Dr. Din, the AI companion, about your reports and oral health. Compare supported inputs, report detail, price, privacy, and examination limits."
+    answer: "DentaSmart is your Personal AI Dentist, with mouth-photo and supported X-ray analysis, dentist-approved reports, and an Oral Health Score based only on assessed areas. Each completed assessment keeps its score and report in History. Ask Dr. Din, the AI companion, about your reports and history. Individual answers are AI-generated, not individually reviewed by a dentist; access depends on your plan."
   }
 ];
 
@@ -76,7 +76,7 @@ export default function FreeAiTeethScanner() {
     <div className="min-h-screen flex flex-col bg-background font-sans text-black selection:bg-primary/20">
       <SEO
         title="Free AI Mouth Photo Analysis | DentaSmart Quick Check"
-        description="Start an unlimited Free Quick Check with mouth photos, no X-ray required. Read dentist-reviewed findings and an Oral Health Score. Free X-ray findings are limited."
+        description="Meet your Personal AI Dentist. Start unlimited Free Quick Checks with a mouth photo or supported X-ray. Dentist-approved reports; free X-ray findings are limited."
         canonical="https://dentasmart.ai/free-ai-teeth-scanner"
         keywords="free AI teeth scanner, AI dental scan, online teeth checkup, AI X-ray analysis, dental photo analysis, free dental scan app"
         jsonLd={faqSchema}
@@ -103,7 +103,7 @@ export default function FreeAiTeethScanner() {
               <span className="italic text-primary">No X-Ray Required</span>
             </h1>
             <p className="text-lg md:text-xl text-stone-600 font-light leading-relaxed max-w-2xl mb-8">
-              Use mouth photos, supported X-rays, or both for an unlimited Free Quick Check. No X-ray is required. Free X-ray reports show limited eligible findings; Full Quick Check unlocks full eligible X-ray insights for one case.
+              DentaSmart is your Personal AI Dentist. Start an unlimited Free Quick Check with at least one valid mouth photo or supported X-ray, or both. No X-ray is required. Free X-ray reports show limited eligible findings; Full Quick Check unlocks full eligible X-ray insights for one case.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link href="/download/">
@@ -158,7 +158,7 @@ export default function FreeAiTeethScanner() {
       {/* What DentaSmart Scans */}
       <section className="py-10 bg-white">
         <div className="container px-4 mx-auto max-w-4xl">
-          <h2 className="text-3xl font-medium text-black mb-8">What DentaSmart Can Help Highlight</h2>
+          <h2 className="text-3xl font-medium text-black mb-8">What Your Images May Show</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-stone-50 rounded-2xl p-6 border border-stone-100">
               <h3 className="text-lg font-medium text-black mb-4 flex items-center gap-2">
@@ -184,7 +184,7 @@ export default function FreeAiTeethScanner() {
             <div className="bg-stone-50 rounded-2xl p-6 border border-stone-100">
               <h3 className="text-lg font-medium text-black mb-4 flex items-center gap-2">
                 <FileText className="w-5 h-5 text-primary" />
-                From a Dental X-Ray
+                From a Supported X-Ray
               </h3>
               <ul className="space-y-2.5">
                 {[
@@ -213,9 +213,9 @@ export default function FreeAiTeethScanner() {
           <div className="space-y-6">
             {[
               { step: "1", title: "Download the app", desc: "DentaSmart is available on iOS and Android and is free to download." },
-              { step: "2", title: "Take a photo or upload an X-ray", desc: "Use your phone camera to photograph your teeth, or upload a dental X-ray image from your dentist. The app guides you through getting a clear shot." },
-              { step: "3", title: "Review your report findings", desc: "DentaSmart analyzes your submitted images and returns findings with plain-language explanations and an Oral Health Score based on assessable areas. Processing time varies by image quality and service." },
-              { step: "4", title: "Understand your next steps", desc: "Use findings to prepare for a dental conversation, and ask Dr. Din AI about your report or oral health. Available report formats and sharing tools depend on your selected service." },
+              { step: "2", title: "Take a photo or upload an X-ray", desc: "Submit at least one valid mouth photo or supported dental X-ray, or both. The app offers guidance for taking clear mouth photos." },
+              { step: "3", title: "Review your report findings", desc: "DentaSmart analyzes your submitted images. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Your Oral Health Score covers only areas that could be assessed." },
+              { step: "4", title: "Understand your next steps", desc: "Depending on your service and the information available, your report may include risk assessment, treatment considerations and suggested timelines. Discuss care and timing with your dentist, and ask Dr. Din AI about your report." },
             ].map((item, i) => (
               <div key={i} className="flex items-start gap-4 bg-white rounded-xl p-5 border border-stone-200">
                 <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
@@ -250,6 +250,7 @@ export default function FreeAiTeethScanner() {
             ))}
           </div>
           <p className="text-sm text-stone-500 mt-4 font-light">
+            Treatment Plan Review also requires at least one valid mouth photo or supported X-ray. A treatment plan or quote is optional and alone is not enough. {" "}
             <Link href="/pricing/" className="text-action hover:underline cursor-pointer">See current prices and service details</Link> before choosing.
           </p>
         </div>
@@ -264,7 +265,7 @@ export default function FreeAiTeethScanner() {
               <h2 className="text-xl font-medium text-amber-800">What DentaSmart Cannot Do</h2>
             </div>
             <p className="text-stone-600 font-light mb-4">
-              DentaSmart analyzes the information you submit. It cannot examine your mouth in person or provide hands-on care. It cannot:
+              DentaSmart analyzes the information you submit. It does not replace an in-person examination or provide hands-on care. It cannot:
             </p>
             <ul className="space-y-2">
               {[
@@ -280,7 +281,7 @@ export default function FreeAiTeethScanner() {
               ))}
             </ul>
             <p className="text-stone-600 font-light mt-4">
-              If DentaSmart flags a concern, follow up with your dentist. A report finding is a reason to discuss care, not a reason to skip your examination.
+              If DentaSmart flags a concern, follow up with your dentist. A report finding is a reason to discuss care, not a reason to skip your examination. For urgent or worsening symptoms, seek prompt professional care. Do not wait for an app report.
             </p>
           </div>
         </div>
@@ -320,7 +321,7 @@ export default function FreeAiTeethScanner() {
             ))}
           </div>
           <p className="text-sm text-stone-500 mt-4 font-light">
-            Compare current information directly with each provider before choosing a tool. <Link href="/best-ai-dental-apps/"><span className="text-action hover:underline cursor-pointer">Read the full comparison</span></Link>.
+            Compare current information directly with each provider before choosing a service. <Link href="/best-ai-dental-apps/"><span className="text-action hover:underline cursor-pointer">Read the full comparison</span></Link>.
           </p>
         </div>
       </section>

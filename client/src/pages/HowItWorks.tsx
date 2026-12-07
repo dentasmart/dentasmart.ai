@@ -14,8 +14,8 @@ export default function HowItWorks() {
   return (
     <div className="min-h-screen flex flex-col bg-white font-sans text-foreground selection:bg-primary/20">
       <SEO
-        title="How DentaSmart Works | AI Oral Health Guide in 4 Steps"
-        description="See how DentaSmart analyzes mouth photos, X-rays, symptoms, and records, with licensed dentist review before reports are delivered."
+        title="How DentaSmart Works | Your Personal AI Dentist in 3 Steps"
+        description="Meet your Personal AI Dentist: mouth-photo or supported X-ray analysis, dentist-reviewed reports, Oral Health Score history, and answers from Dr. Din."
         canonical="https://dentasmart.ai/how-it-works"
       />
       <Navigation />
@@ -30,21 +30,21 @@ export default function HowItWorks() {
             How AI Dental Analysis Works
           </h2>
           <p className="text-lg text-stone-700 leading-relaxed mb-4">
-            DentaSmart uses AI to analyze submitted mouth photos, supported dental X-rays, symptoms, and treatment records. Start with an unlimited Free Quick Check, or submit a broader assessment or a dentist-provided treatment plan for review.
+            DentaSmart is your Personal AI Dentist. It analyzes submitted mouth photos or supported dental X-rays, with symptoms, history, and records adding context for the service you choose. Free Quick Check is unlimited. You can also choose Complete Oral Health Checkup or Treatment Plan Review. Every assessment needs at least one valid mouth photo or supported X-ray; you can add both.
           </p>
           <p className="text-lg text-stone-700 leading-relaxed mb-4">
-            Reports explain findings in plain language and show an Oral Health Score based on assessable areas where included. Depending on the assessment and available information, they may also include treatment considerations, priorities, possible timelines, and risk summaries.
+            Reports explain findings in plain language and show an Oral Health Score based only on areas that could be assessed. Depending on your service and available information, reports may also include treatment considerations, priorities, suggested timelines, and risk assessment. Keep your reports and score history, and ask Dr. Din about your results.
           </p>
           <p className="text-lg text-stone-700 leading-relaxed">
-            Every generated report is reviewed and approved by licensed dentists before delivery. The app does not replace an in-person dental examination or hands-on treatment.
+            Every AI-generated report is reviewed and approved by licensed dentists before delivery. Your treating dentist examines you and decides care with you. The app does not replace an in-person dental examination or hands-on treatment.
           </p>
         </div>
       </section>
 
-      {/* 4-Step Visual Process (New StoryBrand) */}
+      {/* 3-Step Visual Process (New StoryBrand) */}
       <section className="pt-6 pb-6 bg-white">
         <div className="container px-4 mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
             {/* Connecting Line (Desktop) */}
             <div className="hidden md:block absolute top-12 left-[12%] right-[12%] h-px bg-border -z-10"></div>
 
@@ -62,7 +62,7 @@ export default function HowItWorks() {
               </div>
               <h3 className="text-2xl font-medium text-foreground mb-4">Capture</h3>
               <p className="text-muted-foreground font-normal leading-relaxed max-w-xs">
-                Add the supported photos, X-rays, symptoms, or treatment documents needed for your chosen service.
+                Add at least one valid mouth photo or supported X-ray. Include symptoms or records for context where supported.
               </p>
             </motion.div>
 
@@ -80,11 +80,11 @@ export default function HowItWorks() {
               </div>
               <h3 className="text-2xl font-medium text-foreground mb-4">Analyze</h3>
               <p className="text-muted-foreground font-normal leading-relaxed max-w-xs">
-                AI analyzes the submitted information, then licensed dentists review and approve the generated report before delivery.
+                AI analyzes your submitted photos or supported X-rays. Licensed dentists review and approve every AI-generated report before delivery.
               </p>
             </motion.div>
 
-            {/* Step 3: Understand */}
+            {/* Step 3: Review and Act */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -96,27 +96,9 @@ export default function HowItWorks() {
                 <FileText className="w-8 h-8 text-foreground" strokeWidth={1.5} />
                 <div className="absolute -top-2 -right-2 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-medium text-sm">3</div>
               </div>
-              <h3 className="text-2xl font-medium text-foreground mb-4">Understand</h3>
+              <h3 className="text-2xl font-medium text-foreground mb-4">Review and Act</h3>
               <p className="text-muted-foreground font-normal leading-relaxed max-w-xs">
-                Read findings, score context, and any treatment considerations, priorities, and risk summaries included in your assessment.
-              </p>
-            </motion.div>
-
-            {/* Step 4: Act */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.6, duration: 0.6 }}
-              className="flex flex-col items-center text-center group"
-            >
-              <div className="w-24 h-24 bg-white border border-border rounded-full flex items-center justify-center mb-4 shadow-sm group-hover:border-primary group-hover:scale-105 transition-all duration-500 relative z-10">
-                <MessageSquare className="w-8 h-8 text-foreground" strokeWidth={1.5} />
-                <div className="absolute -top-2 -right-2 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-medium text-sm">4</div>
-              </div>
-              <h3 className="text-2xl font-medium text-foreground mb-4">Act</h3>
-              <p className="text-muted-foreground font-normal leading-relaxed max-w-xs">
-                Discuss your report with your dentist, ask Dr. Din AI follow-up questions, and keep track of changes.
+                Review your findings, score, and next steps. Ask Dr. Din AI follow-up questions, discuss your report with your dentist, and compare new checks over time.
               </p>
             </motion.div>
           </div>
@@ -134,13 +116,13 @@ export default function HowItWorks() {
           <div className="mb-10">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-medium text-sm flex-shrink-0">1</div>
-              <h3 className="text-2xl font-medium text-foreground">Add the Information for Your Service</h3>
+              <h3 className="text-2xl font-medium text-foreground">Add Photos or X-rays</h3>
             </div>
             <p className="text-stone-700 leading-relaxed mb-3 ml-[52px]">
-              Free Quick Check accepts mouth photos, supported X-rays, or both, with no X-ray required. It is unlimited; free X-ray reports show limited eligible findings. Full Quick Check unlocks full eligible X-ray insights for one case. A broader assessment can use symptoms and history, while Treatment Plan Review uses a dentist-provided plan and supporting records.
+              Free Quick Check is unlimited and accepts mouth photos, supported X-rays, or both. No X-ray is required. Free X-ray reports show limited eligible findings; paid Full Quick Check unlocks full eligible X-ray findings for one case. Complete Oral Health Checkup adds guided questions and can use symptoms and history. For Treatment Plan Review, a dentist's plan or quote is optional and does not replace the required mouth photo or supported X-ray.
             </p>
             <p className="text-stone-700 leading-relaxed ml-[52px]">
-              When offered, optional guided self-examination helps you record observations that add context to your assessment. Follow the safe in-app instructions; these checks do not replace a clinical examination.
+              Complete Oral Health Checkup may offer optional guided self-examination to add context. Follow the safe in-app instructions; these checks do not replace a clinical examination.
             </p>
           </div>
 
@@ -148,13 +130,16 @@ export default function HowItWorks() {
           <div className="mb-10">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-medium text-sm flex-shrink-0">2</div>
-              <h3 className="text-2xl font-medium text-foreground">DentaSmart Reviews the Submitted Information</h3>
+              <h3 className="text-2xl font-medium text-foreground">Get Your Reviewed Report</h3>
             </div>
             <p className="text-stone-700 leading-relaxed mb-3 ml-[52px]">
-              Follow the in-app instructions for supported photos or documents. If you have dental X-rays from a recent visit, you can add them when the selected service supports them.
+              DentaSmart analyzes your submitted mouth photos or supported X-rays and links findings to the image or view. Color-coded overlays, where available, and plain-language notes help explain findings. Areas that cannot be assessed are not treated as healthy. Licensed dentists review and approve every AI-generated report before you receive it.
+            </p>
+            <p className="text-stone-700 leading-relaxed mb-3 ml-[52px]">
+              Your report explains findings, what they mean, why they matter, and what to watch for. Complete Oral Health Checkup and Treatment Plan Review may include treatment considerations, priorities, suggested timelines, cost context, and risk assessment based on available information.
             </p>
             <p className="text-stone-700 leading-relaxed ml-[52px]">
-              DentaSmart analyzes the available evidence and links findings to the submitted image or view. Color-coded overlays and plain-language notes help explain each finding. Areas that cannot be assessed are not treated as healthy.
+              When a downloadable PDF is included, you can save, print, or share it. Cost ranges are estimates, not provider quotes or insurance coverage decisions.
             </p>
           </div>
 
@@ -162,27 +147,13 @@ export default function HowItWorks() {
           <div className="mb-10">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-medium text-sm flex-shrink-0">3</div>
-              <h3 className="text-2xl font-medium text-foreground">Review Your Report</h3>
+              <h3 className="text-2xl font-medium text-foreground">Ask Dr. Din and Track Your History</h3>
             </div>
             <p className="text-stone-700 leading-relaxed mb-3 ml-[52px]">
-              Your report explains findings, what they mean, why they matter, and what to watch for. Broader assessments and treatment-plan reviews may include treatment considerations, priorities, possible timelines, cost context, and risk summaries based on available information.
+              Compare new assessments with past Oral Health Scores and reports in History, and add dentist-visit records to keep your history up to date. If you have pain, swelling, bleeding, trauma, or another urgent concern, contact a dental professional rather than relying on the app. Do not wait for a report if symptoms are urgent or worsening; seek emergency care for severe symptoms.
             </p>
             <p className="text-stone-700 leading-relaxed ml-[52px]">
-              When a downloadable PDF is included, you can save, print, or share it. Cost ranges are estimates, not provider quotes or insurance coverage decisions.
-            </p>
-          </div>
-
-          {/* Step 4 Detail */}
-          <div className="mb-10">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-medium text-sm flex-shrink-0">4</div>
-              <h3 className="text-2xl font-medium text-foreground">Prepare Questions and Monitor Your Records</h3>
-            </div>
-            <p className="text-stone-700 leading-relaxed mb-3 ml-[52px]">
-              Use the report to prepare questions, organize cost considerations, and keep your records in one place. If you have pain, swelling, bleeding, trauma, or another urgent concern, contact a dental professional rather than relying on the app.
-            </p>
-            <p className="text-stone-700 leading-relaxed ml-[52px]">
-              Talk with Dr. Din, DentaSmart's AI oral-health companion, about report findings, your Oral Health Score, treatment explanations, dental history, and general oral-health questions. Dr. Din is AI and cannot examine you or provide hands-on care.
+              Ask Dr. Din about report findings, your Oral Health Score, treatment explanations, and dental history, using your available records as context. Individual Dr. Din answers are AI responses and are not individually reviewed by a dentist. Dr. Din cannot examine you or provide hands-on care.
             </p>
           </div>
         </div>
@@ -278,7 +249,7 @@ export default function HowItWorks() {
               { 
                 icon: Calendar, 
                 title: "Timelines", 
-                desc: "Possible timing and follow-up considerations based on the assessment and available information."
+                desc: "Suggested timing and follow-up considerations based on the assessment and available information."
               },
               { 
                 icon: Bell, 
@@ -337,7 +308,7 @@ export default function HowItWorks() {
             {[
               {
                 title: "People Without Dental Insurance",
-                desc: "If you do not have dental insurance, DentaSmart can help you organize information and questions before a dental visit. It does not determine whether symptoms are urgent."
+                desc: "Start at home with mouth-photo or supported X-ray analysis and dentist-reviewed findings before a dental visit. DentaSmart does not replace urgent care or an in-person examination."
               },
               {
                 title: "Parents Monitoring Family Dental Health",
@@ -345,11 +316,11 @@ export default function HowItWorks() {
               },
               {
                 title: "People Reviewing a Treatment Plan",
-                desc: "Use Treatment Plan Review to understand a dentist-provided plan, possible alternatives, priorities, and questions to discuss before you decide."
+                desc: "Use Treatment Plan Review for treatment considerations, possible alternatives, and timing to discuss with your dentist. Add a plan or quote if available, alongside at least one valid mouth photo or supported X-ray."
               },
               {
                 title: "Anyone with Dental Anxiety",
-                desc: "If dental visits make you anxious, DentaSmart can help you organize questions and information before you speak with a dental professional."
+                desc: "If dental visits make you anxious, review your findings at home and ask Dr. Din to explain your report before you speak with a dental professional."
               }
             ].map((item, idx) => (
               <motion.div

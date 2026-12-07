@@ -69,7 +69,7 @@ export function getOrganizationSchema(): Record<string, unknown> {
     name: company.name,
     url: toSchemaUrl(SITE_URL),
     logo: `${SITE_URL}/images/logo.png`,
-    description: "DentaSmart is an AI-powered oral health app that analyzes submitted mouth photos, supported X-rays, symptoms and treatment documents to help users understand findings and next steps.",
+    description: "DentaSmart is your Personal AI Dentist. It analyzes submitted mouth photos and supported X-rays, with treatment considerations, suggested timelines, risk assessments, Oral Health Score tracking and conversations with Dr. Din, depending on your service and available information.",
     sameAs: [company.social.instagram, company.social.linkedin, app.iosUrl],
     contactPoint: {
       "@type": "ContactPoint",
@@ -99,7 +99,7 @@ function getSoftwareApplicationSchema(): Record<string, unknown> {
     name: company.name,
     operatingSystem: "iOS, Android",
     applicationCategory: "HealthApplication",
-    description: "DentaSmart is an AI-powered oral health app with unlimited Free Quick Checks using supported mouth photos, supported X-rays or both. Full Quick Check unlocks full eligible X-ray insights for one case. It provides reports, tracking tools and conversations with Dr. Din, the AI oral-health companion. Every generated report is reviewed and approved by licensed dentists before delivery. Findings reflect submitted information and do not replace an in-person dental examination or hands-on treatment.",
+    description: "Your Personal AI Dentist analyzes mouth photos and supported X-rays. Reports can include findings, treatment considerations, suggested timelines, risk assessments and an Oral Health Score, based on your service and submitted information. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Talk to Dr. Din about reports and saved history; individual chat answers are AI-generated and not individually dentist-reviewed. Free Quick Check is unlimited, with limited free X-ray findings. The app does not replace an in-person dental examination or hands-on treatment.",
     url: toSchemaUrl(SITE_URL),
     downloadUrl: toSchemaUrl("/download"),
     installUrl: [app.iosUrl, app.androidUrl],
@@ -114,7 +114,7 @@ function getProductSchema(): Record<string, unknown> {
     "@type": "Product",
     "@id": `${toSchemaUrl("/pricing")}#product`,
     name: "DentaSmart AI Oral Health App",
-    description: "AI-powered oral health app with Free Quick Check, Full Quick Check, Treatment Plan Review, Complete Care, plain-language reports, tracking tools and AI guidance.",
+    description: "Personal AI Dentist for mouth-photo and supported X-ray analysis, dentist-reviewed reports, treatment considerations, suggested timelines, risk assessments, Oral Health Score tracking and Dr. Din conversations. Report details depend on the service and submitted information.",
     brand: { "@type": "Brand", name: company.name },
     url: toSchemaUrl("/pricing"),
     isRelatedTo: { "@id": SOFTWARE_APPLICATION_ID },
@@ -143,13 +143,12 @@ function getHowToSchema(): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: "How to Use DentaSmart as an AI Oral Health Guide",
-    description: "Use DentaSmart in four steps to submit supported dental information, review findings and use your report to plan next steps.",
+    name: "How to Use Your Personal AI Dentist",
+    description: "Use DentaSmart in three steps: add mouth photos or supported X-rays, receive your dentist-reviewed report, then talk to Dr. Din and track your history.",
     step: [
-      { "@type": "HowToStep", position: 1, name: "Add Your Information", text: "Add the supported photos, X-rays, symptoms, or treatment documents needed for the DentaSmart service you choose." },
-      { "@type": "HowToStep", position: 2, name: "DentaSmart Reviews the Information", text: "DentaSmart analyzes the submitted information. Every generated report is reviewed and approved by licensed dentists before delivery." },
-      { "@type": "HowToStep", position: 3, name: "Review Your Report", text: "Review plain-language findings and the report contents included with your selected service." },
-      { "@type": "HowToStep", position: 4, name: "Prepare Questions and Monitor Records", text: "Use the report to prepare questions for a dentist and keep relevant records organized over time." },
+      { "@type": "HowToStep", position: 1, name: "Add Your Information", text: "Add at least one valid mouth photo or supported X-ray. Either or both are accepted. Add history, symptoms and an optional treatment plan or quote as relevant to your service." },
+      { "@type": "HowToStep", position: 2, name: "Receive Your Dentist-Reviewed Report", text: "DentaSmart analyzes your submission. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Review findings and, depending on your service and information, treatment considerations, suggested timelines, risk assessments and an Oral Health Score." },
+      { "@type": "HowToStep", position: 3, name: "Talk to Dr. Din and Track Your History", text: "Talk to Dr. Din about your report and saved history. Track reports and scores over time. Individual chat answers are AI-generated and are not individually reviewed by dentists." },
     ],
   };
 }

@@ -9,7 +9,7 @@ const routeHeadings = {
   "/free-ai-teeth-scanner/": "Start with a Free AI Mouth Photo Check No X-Ray Required",
   "/instant-scan/": "Understand your mouth photos and dental X-rays.",
   "/features/": "Everything you need to understand your oral health.",
-  "/how-it-works/": "Understand your oral health in 4 steps.",
+  "/how-it-works/": "Understand your oral health in 3 steps.",
   "/employers/": "Help employees navigate dental questions with clearer information.",
   "/compare/dentasmart-vs-chatgpt-dental/": "DentaSmart vs ChatGPT: How Purpose-Built and General AI Tools Differ",
   "/oral-health-hub/conditions/": "Something wrong with your teeth? Learn what to watch for.",

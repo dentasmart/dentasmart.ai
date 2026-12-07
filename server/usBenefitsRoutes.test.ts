@@ -263,7 +263,12 @@ describe("web-first U.S. plan choice and shared-login navigation", () => {
   it.each(EXPECTED_PATHS)("keeps the core website brand in U.S. initial content for %s", async (path) => {
     const html = (await resolveSSRContent(path))?.html;
     expect(html).toContain(brand.productName);
-    expect(html).toContain(brand.tagline);
+    if (path.replace(/\/+$/, "") === "/us") {
+      expect(html).toContain("<p>DentaSmart · Dental Benefits Plan</p>");
+      expect(html).not.toContain("DentaSmart · United States");
+    } else {
+      expect(html).toContain(brand.tagline);
+    }
   });
 });
 

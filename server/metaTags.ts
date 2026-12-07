@@ -79,14 +79,14 @@ const staticMeta: Record<string, MetaInfo> = {
     ogImage: "https://dentasmart.ai/manus-storage/dentasmart-free-quick-check-social-1200x630_b33c85da.png",
   },
   "/how-it-works": {
-    title: "How DentaSmart Works | Your Personal AI Dentist in 4 Steps",
+    title: "How DentaSmart Works | Your Personal AI Dentist in 3 Steps",
     description:
-      "See how DentaSmart analyzes mouth photos, X-rays, symptoms, and records, with licensed dentist review before reports are delivered.",
+      "Meet your Personal AI Dentist: mouth-photo or supported X-ray analysis, dentist-reviewed reports, Oral Health Score history, and answers from Dr. Din.",
   },
   "/features": {
     title: "DentaSmart Features | Oral Health Reports and Tracking",
     description:
-      "Explore dentist-reviewed reports from mouth photos and X-rays, treatment considerations, Oral Health Score tracking, records, and conversations with Dr. Din AI.",
+      "Explore your Personal AI Dentist: dentist-reviewed photo and supported X-ray analysis, treatment considerations, timelines, risk, scores, and Dr. Din AI.",
   },
   "/pricing": {
     title: "DentaSmart Pricing | Free Quick Check, Full Quick Check & Complete Care",
@@ -94,9 +94,9 @@ const staticMeta: Record<string, MetaInfo> = {
       "Compare unlimited Free Quick Check, Full Quick Check for $19.99 per case, Treatment Plan Review for $29.99 per case, and annual Complete Care plans.",
   },
   "/employers": {
-    title: "DentaSmart for Employers | Oral Health Analysis and Reports",
+    title: "DentaSmart for Employers | Personal AI Dentist",
     description:
-      "Explore dentist-reviewed oral health reports, record tracking, and Dr. Din AI for employees. Employer pricing, eligibility, and pilot measures are confirmed during discovery.",
+      "Explore DentaSmart's Personal AI Dentist for employees: mouth-photo and supported X-ray analysis, dentist-reviewed reports, oral health history, and Dr. Din. Employer terms are confirmed during discovery.",
   },
   "/team": {
     title: "Meet the DentaSmart Team and Advisors",
@@ -106,17 +106,17 @@ const staticMeta: Record<string, MetaInfo> = {
   "/faqs": {
     title: "DentaSmart FAQs | Common Questions Answered",
     description:
-      "Find answers to frequently asked questions about DentaSmart, including how AI analysis works, pricing, privacy, and app availability.",
+      "Answers about DentaSmart, your Personal AI Dentist: photo and supported X-ray analysis, dentist-reviewed reports, Dr. Din, pricing, privacy, and iOS and Android apps.",
   },
   "/download": {
     title: "Download DentaSmart | iOS & Android App",
     description:
-      "Download DentaSmart on iOS and Android for unlimited Free Quick Checks with mouth photos or supported X-rays. Read dentist-reviewed findings; free X-ray findings are limited.",
+      "Download DentaSmart, your Personal AI Dentist for iOS and Android. Unlimited Free Quick Checks; full eligible X-ray findings need a paid upgrade.",
   },
   "/instant-scan": {
-    title: "Mouth Photo and Dental X-Ray Analysis | DentaSmart",
+    title: "Mouth Photo & X-Ray Analysis | DentaSmart Quick Check",
     description:
-      "Analyze mouth photos and supported X-rays with DentaSmart Quick Check. Read dentist-reviewed findings and an Oral Health Score based on assessable areas.",
+      "Analyze mouth photos or supported X-rays with DentaSmart, your Personal AI Dentist. Get dentist-reviewed findings and an Oral Health Score based on assessed areas.",
   },
   "/photo-guide": {
     title: "Photo Guide | How to Take the Best Dental Photos",
@@ -126,22 +126,22 @@ const staticMeta: Record<string, MetaInfo> = {
   "/best-ai-dental-apps": {
     title: "Best AI Dental Apps (2026): How to Compare Safely",
     description:
-      "Compare AI dental apps by supported inputs, report findings, dentist review and approval, pricing, privacy, and current iOS and Android availability.",
+      "Compare AI dental apps by supported images, report detail, pricing, privacy, and professional-care boundaries. Verify third-party details before choosing.",
   },
   "/free-ai-teeth-scanner": {
     title: "Free AI Mouth Photo Analysis | DentaSmart Quick Check",
     description:
-      "Start an unlimited Free Quick Check with mouth photos, no X-ray required. Read dentist-reviewed findings and an Oral Health Score. Free X-ray findings are limited.",
+      "Meet your Personal AI Dentist. Start unlimited Free Quick Checks with a mouth photo or supported X-ray. Dentist-approved reports; free X-ray findings are limited.",
   },
   "/vs/dental-com": {
     title: "DentaSmart vs Dental.com SmartScan (2026) | Comparison Guide",
     description:
-      "Compare verified DentaSmart analysis and report facts with questions for checking Dental.com SmartScan's current inputs, reports, pricing, and availability.",
+      "Compare DentaSmart, your Personal AI Dentist, with Dental.com SmartScan. Check image inputs, dentist-reviewed reports, prices, privacy, and care limits.",
   },
   "/vs/dentistry-one": {
     title: "DentaSmart vs Dentistry.One SmileScan (2026) | Comparison Guide",
     description:
-      "Compare verified DentaSmart analysis and report facts with questions for checking Dentistry.One SmileScan's current inputs, reports, pricing, and availability.",
+      "Compare DentaSmart's Personal AI Dentist with Dentistry.One SmileScan. Check supported inputs, reports, prices, privacy, and care limits.",
   },
   "/oral-health-hub": {
     title: "Oral Health Hub: Conditions, Symptoms & Guides",
@@ -149,9 +149,9 @@ const staticMeta: Record<string, MetaInfo> = {
       "Explore dental conditions, symptoms, treatments, costs, emergencies, and prevention guides. Find clear oral health information in one place.",
   },
   "/answers": {
-    title: "Dental Answers | Dental Q&A | DentaSmart",
+    title: "50 Common Dental Questions Answered",
     description:
-      "Review general information about dental symptoms, treatments, costs, and oral health, and prepare questions for your dentist.",
+      "Get clear answers to 50 common dental health questions, from tooth pain and X-rays to cavities, treatment choices and costs.",
   },
   "/find-a-dentist": {
     title: "How to Find the Right Dentist - DentaSmart Guide",
@@ -164,9 +164,9 @@ const staticMeta: Record<string, MetaInfo> = {
       "Use DentaSmart's free symptom quiz to organize what you notice and review general oral-health guidance. It does not diagnose or determine urgency.",
   },
   "/stories": {
-    title: "Ways to Use DentaSmart | Quick Check, Treatment Plan Review and Monitoring",
+    title: "Ways to Use DentaSmart",
     description:
-      "Explore practical DentaSmart pathways for Free Quick Check, Full Quick Check, Treatment Plan Review, or ongoing Complete Care monitoring.",
+      "Find the right DentaSmart Personal AI Dentist service: Quick Check, Treatment Plan Review, or Complete Care.",
   },
   "/privacy-policy": {
     title: "Privacy Policy | DentaSmart",
@@ -196,7 +196,7 @@ const staticMeta: Record<string, MetaInfo> = {
   "/ai-use-disclosure": {
     title: "AI Use Disclosure | DentaSmart",
     description:
-      "Learn how DentaSmart uses AI in its product and editorial workflow, with clear educational and professional-care boundaries.",
+      "See how your Personal AI Dentist analyzes mouth photos and supported X-rays, how dentists approve reports, and how Dr. Din AI conversations differ.",
   },
   "/product-facts": {
     title: "Product Facts | DentaSmart",
@@ -213,17 +213,17 @@ const staticMeta: Record<string, MetaInfo> = {
   "/compare/dentasmart-vs-chatgpt-dental": {
     title: "DentaSmart vs ChatGPT for Dental Questions | Comparison Guide",
     description:
-      "Compare DentaSmart's dental analysis, dentist-reviewed and approved reports, records, pricing, and Dr. Din AI conversations with a general AI chatbot.",
+      "Compare DentaSmart, your Personal AI Dentist, with ChatGPT: submitted image analysis, dentist-reviewed and approved reports, records, pricing, and Dr. Din.",
   },
   "/compare/dentasmart-vs-teledentistry": {
-    title: "DentaSmart vs Teledentistry | Cost & Feature Comparison",
+    title: "DentaSmart vs Teledentistry | Comparison Guide",
     description:
-      "Compare DentaSmart's dental analysis and dentist-reviewed and approved reports with virtual dental visits by clinician access, records, services, and pricing.",
+      "Compare DentaSmart, your Personal AI Dentist, with virtual dental visits: image analysis, dentist-reviewed reports, oral health history, services, and pricing.",
   },
   "/compare/dentasmart-vs-dental-insurance": {
     title: "DentaSmart vs Dental Insurance | Different Purposes",
     description:
-      "Compare DentaSmart's dental analysis, reports, and records with dental insurance's coverage role. DentaSmart is not dental insurance.",
+      "Compare DentaSmart, your Personal AI Dentist for image analysis, reports, and history, with dental insurance's payment role. DentaSmart is not insurance.",
   },
 
   // ─── Conditions pages ──────────────────────────────────────────────
@@ -1035,12 +1035,12 @@ const staticMeta: Record<string, MetaInfo> = {
     canonical: "https://dentasmart.ai/us/join/",
   },
   "/us/partners/": {
-    title: "U.S. Dental Benefit and Clinic Partnerships | DentaSmart",
-    description: "Explore DentaSmart partnerships for businesses, organizations, brokers, consultants, dental clinics and DSOs. Compare scope, costs and rollout needs.",
+    title: "U.S. Broker, Consultant & Clinic Partnerships | DentaSmart",
+    description: "Explore DentaSmart partnerships for brokers, consultants, dental clinics and DSOs. Compare scope, costs and rollout needs.",
     canonical: "https://dentasmart.ai/us/partners/",
   },
   "/us/partners/businesses-organizations/": {
-    title: "U.S. Employer & Member Benefit Partnerships | DentaSmart",
+    title: "Dental Benefits for Businesses & Organizations | DentaSmart",
     description: "Discuss dental benefits for U.S. employers, self-funded groups, associations and unions. Review contribution options and a measured pilot before rollout.",
     canonical: "https://dentasmart.ai/us/partners/businesses-organizations/",
   },

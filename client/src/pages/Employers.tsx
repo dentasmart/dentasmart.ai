@@ -26,8 +26,8 @@ export default function Employers() {
   return (
     <div className="min-h-screen flex flex-col bg-stone-50 font-sans text-stone-900 selection:bg-stone-200">
       <SEO
-        title="DentaSmart for Employers | Oral Health Reports and Decision Support"
-        description="Explore dentist-reviewed oral health reports, record tracking, and Dr. Din AI for employees. Employer pricing, eligibility, and pilot measures are confirmed during discovery."
+        title="DentaSmart for Employers | Personal AI Dentist"
+        description="Explore DentaSmart's Personal AI Dentist for employees: mouth-photo and supported X-ray analysis, dentist-reviewed reports, oral health history, and Dr. Din. Employer terms are confirmed during discovery."
         canonical="https://dentasmart.ai/employers"
       />
       <DemoRequestModal isOpen={isDemoModalOpen} onClose={() => setIsDemoModalOpen(false)} />
@@ -63,11 +63,11 @@ export default function Employers() {
             transition={{ duration: 0.8 }}
           >
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-normal tracking-tight text-black mb-8 leading-[1.1]">
-              Help employees navigate dental questions <br />
-              <span className="font-normal italic text-primary">with clearer information</span>.
+              Give employees a <br />
+              <span className="font-normal italic text-primary">Personal AI Dentist</span>.
             </h1>
             <p className="text-xl md:text-2xl text-black font-normal max-w-3xl mr-auto mb-12 leading-relaxed">
-              Give employees tools to understand submitted mouth photos, X-rays, and treatment plans, track oral health records, and ask Dr. Din AI about their reports. DentaSmart is not dental insurance.
+              DentaSmart analyzes submitted mouth photos and supported dental X-rays, helps employees explore treatment questions, and keeps oral health records together. DentaSmart is not dental insurance.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-start">
               <Button 
@@ -166,14 +166,14 @@ export default function Employers() {
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-4xl font-light text-stone-900 md:text-5xl">What employees can use</h2>
             <p className="mx-auto max-w-3xl text-lg leading-relaxed text-stone-600">
-              Final service access depends on the employer agreement. These consumer tools are available in DentaSmart today.
+              Final service access depends on the employer agreement and selected service. The Personal AI Dentist app is live on iOS and Android.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {[
-              { title: "Plain-language reports", desc: "Findings from submitted mouth photos, supported X-rays, and assessment records. Every generated report is reviewed and approved by licensed dentists before delivery." },
-              { title: "Decision preparation", desc: "Treatment considerations, possible alternatives, priorities, and cost context where supported by the assessment and available records." },
-              { title: "Record organization", desc: "Oral Health Score history, dental-visit records, and separate profiles when included. Ask Dr. Din AI about reports and oral health." },
+              { title: "Plain-language reports", desc: "Analysis of submitted mouth photos and supported dental X-rays. Every AI-generated report is reviewed and approved by licensed dentists before delivery." },
+              { title: "Decision preparation", desc: "Treatment considerations, possible alternatives, suggested timelines, risk assessment, and cost context, depending on the service and available records." },
+              { title: "Record organization", desc: "Track Oral Health Scores based on assessed areas, reports, and dental-visit records over time, with separate profiles when included. Ask Dr. Din about reports and oral health; its AI answers are not individually dentist-reviewed." },
             ].map((item) => (
               <article key={item.title} className="rounded-3xl border border-stone-200 bg-white p-7">
                 <h3 className="mb-3 text-xl font-medium text-stone-900">{item.title}</h3>
@@ -181,6 +181,9 @@ export default function Employers() {
               </article>
             ))}
           </div>
+          <p className="mx-auto mt-8 max-w-3xl text-sm leading-relaxed text-stone-600">
+            Each assessment requires at least one valid mouth photo or supported X-ray; either or both can be submitted. For Treatment Plan Review, a dentist's plan or quote is optional and is not enough on its own.
+          </p>
         </div>
       </section>
 
@@ -192,7 +195,10 @@ export default function Employers() {
               Compare the role of each option
             </h2>
             <p className="text-xl text-stone-600 font-light max-w-3xl mx-auto">
-              DentaSmart analyzes submitted information and helps employees understand findings. It does not replace dental insurance, in-person examinations, or hands-on care.
+              DentaSmart analyzes submitted information and helps employees understand findings. It does not replace dental insurance, in-person examinations, or hands-on care. Employees and their treating dentists decide care.
+            </p>
+            <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-stone-600">
+              For urgent or worsening symptoms, seek prompt in-person care; for severe symptoms, seek emergency care. Do not wait for an app report.
             </p>
           </div>
 

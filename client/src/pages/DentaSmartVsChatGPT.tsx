@@ -19,27 +19,27 @@ const fadeUp = {
 
 const comparisonRows = [
   { feature: "Built for oral health", dentasmart: "Yes. Designed around teeth, gums, X-rays, symptoms, treatment plans, reports, and dental history.", chatgpt: "General AI assistant that can answer dental questions among many other topics.", dentasmartWins: true },
-  { feature: "Mouth photo analysis", dentasmart: "Yes. Part of the DentaSmart oral-health workflow with guided self-examination.", chatgpt: "Can accept images, but not built as a dental monitoring system.", dentasmartWins: true },
-  { feature: "Dental X-ray workflow", dentasmart: "Yes. Free Quick Check accepts supported X-rays and shows a reduced subset of eligible finding data. Full Quick Check unlocks the full eligible X-ray insights for one case.", chatgpt: "Verify current image features directly with the provider.", dentasmartWins: true },
+  { feature: "Mouth photo analysis", dentasmart: "Yes. Analyzes submitted valid mouth photos. Complete Oral Health Checkup also offers optional guided self-examination.", chatgpt: "Can accept images, but not built as a dental monitoring system.", dentasmartWins: true },
+  { feature: "Dental X-ray workflow", dentasmart: "Yes. Free Quick Check accepts supported X-rays and shows a reduced subset of eligible finding data. Paid Full Quick Check unlocks the full eligible X-ray findings for one case.", chatgpt: "Verify current image features directly with the provider.", dentasmartWins: true },
   { feature: "Oral Health Score", dentasmart: "Yes. A 0–100 summary based only on the areas DentaSmart could assess from available evidence, with your score history for comparison.", chatgpt: "No dedicated oral-health scoring system.", dentasmartWins: true },
-  { feature: "Monitoring over time", dentasmart: "Yes. Tracks reports, scores, symptoms, images, visits, and changes tooth by tooth.", chatgpt: "Memory can help personalization, but it is not a dental record or tooth-by-tooth timeline.", dentasmartWins: true },
-  { feature: "Treatment Plan Review", dentasmart: "Yes. The paid service reviews a dentist-provided plan and supporting records to explain treatment considerations, priorities, possible timelines, and questions. Licensed dentists review and approve the report before delivery.", chatgpt: "Can explain general dental terms, but does not provide a DentaSmart Treatment Plan Review.", dentasmartWins: true },
+  { feature: "Monitoring over time", dentasmart: "Yes. Compare submitted reports, scores, symptoms, images, and visits, including tooth-level findings where assessed.", chatgpt: "Memory can help personalization, but it is not a dental record or tooth-by-tooth timeline.", dentasmartWins: true },
+  { feature: "Treatment Plan Review", dentasmart: "Yes. The paid service uses submitted images and supporting information to explain treatment considerations, priorities, and suggested timelines where supported. A dentist's plan or quote is optional. Licensed dentists review and approve the report before delivery.", chatgpt: "Can explain general dental terms, but does not provide a DentaSmart Treatment Plan Review.", dentasmartWins: true },
   { feature: "Cost context", dentasmart: "Yes. Helps you understand submitted treatment costs and prepare questions; it is not a provider quote or savings guarantee.", chatgpt: "General cost explanations only.", dentasmartWins: true },
-  { feature: "Family oral-health tracking", dentasmart: "Yes. Separate family profiles and records for up to 4 members.", chatgpt: "Not designed for family dental profiles.", dentasmartWins: true },
+  { feature: "Family oral-health tracking", dentasmart: "Yes. Complete Care Family includes separate profiles and records for up to 4 total members, including the account holder.", chatgpt: "Not designed for family dental profiles.", dentasmartWins: true },
   { feature: "Dentist visit history", dentasmart: "Yes. Stores visits, prescriptions, bills, notes, reports, images, and X-rays.", chatgpt: "Not built as a dental record system.", dentasmartWins: true },
-  { feature: "Dr. Din", dentasmart: "Yes. Dr. Din is DentaSmart's AI oral health companion for help with reports, findings, dental terms, treatment explanations, and saved history.", chatgpt: "General chatbot without DentaSmart report context.", dentasmartWins: true },
+  { feature: "Dr. Din", dentasmart: "Yes. Dr. Din gives AI answers about your reports, findings, score, treatment explanations, and saved history. Individual replies are not reviewed by a dentist. Access depends on your plan or service.", chatgpt: "General chatbot without DentaSmart report context.", dentasmartWins: true },
   { feature: "Best use", dentasmart: "Free Quick Checks, Treatment Plan Review, oral health monitoring, cost context, and family dental records.", chatgpt: "General Q&A and broad explanations. Verify current features directly.", dentasmartWins: false },
 ];
 
 const faqs = [
   { question: "Can ChatGPT analyze dental images?", answer: "Third-party image features can change, so verify ChatGPT's current capabilities and professional-care boundaries directly. DentaSmart analyzes submitted mouth photos and supported dental X-rays, with reports reviewed and approved by licensed dentists before delivery." },
   { question: "Does ChatGPT have memory for dental conversations?", answer: "Third-party memory and privacy features can change, so review the provider's current terms. DentaSmart can organize supported reports, scores, visits, and treatment-plan information in an oral health record." },
-  { question: "Is DentaSmart a replacement for a dentist?", answer: "No. DentaSmart explains image findings and treatment considerations and keeps oral health records together. Licensed dentists review and approve reports before delivery, but the app does not provide an in-person dental examination or hands-on treatment. Discuss treatment decisions with your dentist." },
-  { question: "Can DentaSmart help me understand a treatment plan?", answer: "Yes. DentaSmart's paid Treatment Plan Review uses a dentist-provided plan and supporting records to explain treatment considerations, priorities, possible timelines, and questions to discuss. Licensed dentists review and approve the report before delivery." },
+  { question: "Is DentaSmart a replacement for a dentist?", answer: "No. DentaSmart explains image findings and treatment considerations and keeps oral health records together. Every AI-generated report is reviewed and approved by licensed dentists before delivery. The app does not replace an in-person dental examination or hands-on treatment. Your treating dentist examines you and determines your care." },
+  { question: "Can DentaSmart help me understand a treatment plan?", answer: "Yes. DentaSmart's paid Treatment Plan Review can explain treatment considerations, priorities, suggested timelines, and questions to discuss, based on available information. At least one valid mouth photo or supported X-ray is required. A dentist's plan or quote is optional and is not enough on its own. Licensed dentists review and approve the report before delivery." },
   { question: "How much does DentaSmart cost compared to ChatGPT?", answer: "Third-party pricing can change, so verify ChatGPT's current terms directly. DentaSmart offers unlimited Free Quick Checks, Full Quick Check for $19.99 per case, Treatment Plan Review for $29.99 per case, and Complete Care individual and family annual plans." },
-  { question: "Can I use both DentaSmart and ChatGPT?", answer: "Absolutely. Use ChatGPT when you want general explanations about dental topics. Use DentaSmart when the question is about your mouth, your teeth, your X-rays, your treatment plan, or your family's oral health. They serve different purposes." },
+  { question: "Can I use both DentaSmart and ChatGPT?", answer: "Yes. Use ChatGPT for general explanations about dental topics. DentaSmart is your Personal AI Dentist for submitted image analysis, reports, and oral health history, with features based on your service and available information." },
   { question: "Does DentaSmart organize tooth history?", answer: "DentaSmart can organize tooth records, treatments, images, and notes over time so you can compare findings and discuss changes with your dentist." },
-  { question: "What about reminders?", answer: "DentaSmart can support reminders connected to your saved oral health information. Follow your dentist's care schedule and seek professional care for urgent symptoms rather than waiting for an app reminder." },
+  { question: "What about reminders?", answer: "DentaSmart provides personalized weekly oral-health tips and reminders in the app. Follow your dentist's care schedule. Seek prompt dental or medical care for urgent or worsening symptoms, and emergency care for severe symptoms. Do not wait for an app report or reminder." },
 ];
 
 export default function DentaSmartVsChatGPT() {
@@ -47,7 +47,7 @@ export default function DentaSmartVsChatGPT() {
     <div className="min-h-screen flex flex-col bg-background font-sans text-black selection:bg-primary/20">
       <SEO
         title="DentaSmart vs ChatGPT for Dental Questions | Comparison Guide"
-        description="Compare DentaSmart's dental analysis, dentist-reviewed and approved reports, records, pricing, and Dr. Din AI conversations with a general AI chatbot."
+        description="Compare DentaSmart, your Personal AI Dentist, with ChatGPT: submitted image analysis, dentist-reviewed and approved reports, records, pricing, and Dr. Din."
         canonical="https://dentasmart.ai/compare/dentasmart-vs-chatgpt-dental"
         keywords="dentasmart vs chatgpt, chatgpt dental advice, ai dental app, chatgpt for teeth, dentasmart comparison, ai oral health"
         jsonLd={[
@@ -55,7 +55,7 @@ export default function DentaSmartVsChatGPT() {
             "@context": "https://schema.org",
             "@type": "MedicalWebPage",
             name: "DentaSmart vs ChatGPT for Dental Questions",
-            description: "A comparison of DentaSmart's supported oral-health analysis workflow with a general AI chatbot.",
+            description: "Compare DentaSmart, your Personal AI Dentist, with ChatGPT: submitted image analysis, dentist-reviewed and approved reports, records, pricing, and Dr. Din.",
             url: "https://dentasmart.ai/compare/dentasmart-vs-chatgpt-dental",
             inLanguage: "en-US",
             isPartOf: { "@type": "WebSite", name: "DentaSmart", url: "https://dentasmart.ai" },
@@ -89,10 +89,10 @@ export default function DentaSmartVsChatGPT() {
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-normal tracking-tight text-black mb-4 leading-[1.1] max-w-5xl">
               DentaSmart vs ChatGPT:{" "}
-              <span className="italic text-teal-700">How Purpose-Built and General AI Tools Differ</span>
+              <span className="italic text-teal-700">Personal AI Dentist vs general chatbot</span>
             </h1>
             <p className="text-lg md:text-xl text-stone-600 font-light leading-relaxed max-w-3xl mb-4">
-              ChatGPT can answer general questions. DentaSmart analyzes submitted mouth photos and supported X-rays, explains findings and treatment considerations, and tracks oral health records. Licensed dentists review and approve reports before delivery. Neither tool replaces an in-person dental examination.
+              ChatGPT can answer general questions. DentaSmart is your Personal AI Dentist. It analyzes submitted mouth photos and supported X-rays, explains findings and treatment considerations, and keeps oral health records together. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Neither service replaces an in-person dental examination.
             </p>
             <p className="text-sm text-stone-500 mb-8 font-medium">
               {brand.tagline}
@@ -151,10 +151,10 @@ export default function DentaSmartVsChatGPT() {
               </p>
             </div>
             <p className="text-base md:text-lg text-stone-600 font-light leading-relaxed mb-4">
-              ChatGPT can explain dental terms, procedures, and general oral-health concepts. It is a powerful general-purpose AI that works well for broad questions.
+              ChatGPT can explain dental terms, procedures, and general oral-health concepts.
             </p>
             <p className="text-base md:text-lg text-stone-600 font-light leading-relaxed">
-              DentaSmart lets you add supported mouth photos, dental X-rays, treatment plans, and visit records, then organizes the information through Free Quick Check, Full Quick Check, Treatment Plan Review, Oral Health Score history, and monitoring tools when included.
+              Each DentaSmart assessment requires at least one valid mouth photo or supported X-ray; you can submit both. A treatment plan or quote is optional for Treatment Plan Review and is not enough on its own. Depending on your service and available information, reports can include risk assessment, treatment considerations, and suggested timelines. Compare your Oral Health Score history and ask Dr. Din about your reports.
             </p>
           </motion.div>
         </div>
@@ -244,7 +244,7 @@ export default function DentaSmartVsChatGPT() {
         <div className="container px-4 mx-auto max-w-4xl">
           <motion.div {...fadeUp}>
             <h2 className="text-3xl md:text-4xl font-normal text-black mb-6 leading-tight">
-              Dental problems become expensive when people wait too long.
+              Dental questions can be hard to act on
             </h2>
             <div className="space-y-3 mb-8">
               {[
@@ -258,14 +258,14 @@ export default function DentaSmartVsChatGPT() {
               ))}
             </div>
             <p className="text-base md:text-lg text-stone-600 font-light leading-relaxed mb-6">
-              Most people do not know what to do next, so they either delay care or say yes without fully understanding the problem.
+              It can be hard to decide what to do when symptoms, treatment options, and costs are unclear.
             </p>
             <div className="bg-primary/5 rounded-2xl p-6 md:p-8 border border-primary/10 mb-6">
               <p className="text-lg md:text-xl text-black font-medium mb-4">
-                That is where DentaSmart is different.
+                See findings based on what you submit.
               </p>
               <p className="text-base text-stone-700 leading-relaxed">
-                DentaSmart helps organize supported information, explain report language, and prepare questions for a dentist when you need more context.
+                Depending on your service and available information, DentaSmart can explain image findings, assess risk, and outline treatment considerations with suggested timelines to discuss with your dentist.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 items-start">
@@ -324,11 +324,11 @@ export default function DentaSmartVsChatGPT() {
               <div className="space-y-3">
                 {[
                   "Checking your own teeth and gums",
-                  "Reviewing mouth photos or dental X-rays",
-                  "Getting your Oral Health Score",
-                  "Monitoring changes over time",
-                  "Understanding a treatment plan",
-                  "Understanding an already-provided treatment plan",
+                  "Reviewing submitted mouth photos or supported dental X-rays",
+                  "Getting your Oral Health Score and comparing its history",
+                  "Comparing assessed findings over time",
+                  "Understanding treatment considerations and suggested timelines where supported",
+                  "Reviewing a treatment plan, if you have one",
                   "Saving dental visit history",
                   "Tracking family oral health",
                   "Asking Dr. Din about your reports, findings, score, and next questions",
@@ -351,7 +351,7 @@ export default function DentaSmartVsChatGPT() {
         <div className="container px-4 mx-auto max-w-4xl">
           <motion.div {...fadeUp}>
             <h2 className="text-3xl md:text-4xl font-normal text-white mb-6 leading-tight">
-              DentaSmart does what a chatbot cannot: it remembers your mouth.
+              Keep your oral health history together
             </h2>
             <p className="text-base md:text-lg text-stone-300 font-light leading-relaxed mb-6">
               Supported DentaSmart services can help organize mouth images, X-rays, treatment plans, scores, visits, reports, and notes in one place.
@@ -361,10 +361,10 @@ export default function DentaSmartVsChatGPT() {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { icon: <TrendingUp className="w-5 h-5" />, text: "See what is improving" },
-                { icon: <Shield className="w-5 h-5" />, text: "Spot what may be getting worse" },
-                { icon: <Heart className="w-5 h-5" />, text: "Understand what needs attention" },
-                { icon: <Clock className="w-5 h-5" />, text: "Protect your teeth before small issues become expensive treatments" },
+                { icon: <TrendingUp className="w-5 h-5" />, text: "Compare past and current scores" },
+                { icon: <Shield className="w-5 h-5" />, text: "Review changes in assessed findings" },
+                { icon: <Heart className="w-5 h-5" />, text: "Understand findings marked for attention" },
+                { icon: <Clock className="w-5 h-5" />, text: "Discuss follow-up timing with your dentist" },
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-3 bg-white/5 rounded-xl p-4 border border-white/10">
                   <div className="text-primary flex-shrink-0 mt-0.5">{item.icon}</div>
@@ -383,7 +383,7 @@ export default function DentaSmartVsChatGPT() {
         <div className="container px-4 mx-auto max-w-6xl">
           <motion.div {...fadeUp} className="mb-8">
             <h2 className="text-3xl md:text-4xl font-normal text-black mb-3 leading-tight">
-              A lifetime companion for your oral health
+              Your oral health over time
             </h2>
             <p className="text-base md:text-lg text-stone-600 font-light leading-relaxed max-w-3xl">
               Keep reports, scores, and dentist-visit records together so you can review changes in the areas assessed over time.
@@ -393,13 +393,13 @@ export default function DentaSmartVsChatGPT() {
             {[
               {
                 icon: <TrendingUp className="w-6 h-6 text-primary" />,
-                title: "Tooth Longevity Tracking",
+                title: "Tooth history",
                 desc: "Review findings tied to assessed teeth and compare supported records over time. Discuss changes and follow-up with your dentist.",
               },
               {
                 icon: <Clock className="w-6 h-6 text-primary" />,
-                title: "Proactive Tips and Reminders",
-                desc: "Get personalized reminders based on your oral-health history, upcoming needs, and recommended check intervals.",
+                title: "Weekly tips and reminders",
+                desc: "Get personalized weekly oral-health tips and reminders in the app to support follow-up. They do not guarantee prevention or detection of every issue.",
               },
               {
                 icon: <Shield className="w-6 h-6 text-primary" />,
@@ -435,7 +435,7 @@ export default function DentaSmartVsChatGPT() {
             <div className="flex items-center gap-3 mb-4">
               <DollarSign className="w-6 h-6 text-primary" />
               <h2 className="text-3xl md:text-4xl font-normal text-black leading-tight">
-                The most expensive dental decision is the one you make without clarity.
+                Understand the plan and its costs
               </h2>
             </div>
             <p className="text-base md:text-lg text-stone-600 font-light leading-relaxed mb-6">
@@ -457,7 +457,7 @@ export default function DentaSmartVsChatGPT() {
               ))}
             </div>
             <p className="text-base text-stone-700 leading-relaxed mb-4">
-              DentaSmart helps you understand the recommendation before you commit, especially when the treatment plan feels serious, expensive, or overwhelming.
+              DentaSmart can explain submitted recommendations, possible options, timing, and cost context where the information supports them. It does not decide whether treatment is necessary or guarantee savings. Discuss treatment decisions and fees with your dentist.
             </p>
             <div className="bg-primary/5 rounded-xl p-5 border border-primary/10">
               <p className="text-sm text-stone-500 mb-1">ChatGPT can explain what a root canal is.</p>
@@ -474,18 +474,18 @@ export default function DentaSmartVsChatGPT() {
         <div className="container px-4 mx-auto max-w-6xl">
           <motion.div {...fadeUp} className="mb-8">
             <h2 className="text-3xl md:text-4xl font-normal text-black mb-3 leading-tight">
-              Treatment considerations that ChatGPT cannot provide
+              Treatment considerations based on your information
             </h2>
             <p className="text-base md:text-lg text-stone-600 font-light leading-relaxed max-w-3xl">
-              When you upload your dental data to DentaSmart, you get context that goes beyond a general explanation.
+              Depending on the service and available information, your DentaSmart report can explain findings, risks, treatment considerations, and suggested timelines.
             </p>
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              { icon: <Smartphone className="w-5 h-5 text-primary" />, title: "Based on your actual images", desc: "DentaSmart analyzes your specific photos and X-rays, not generic examples." },
-              { icon: <Users className="w-5 h-5 text-primary" />, title: "Connected to your history", desc: "Previous scans, scores, and visits inform every new analysis." },
-              { icon: <TrendingUp className="w-5 h-5 text-primary" />, title: "Progress-aware record context", desc: "Review earlier supported records alongside newer information and discuss changes with a dentist." },
-              { icon: <DollarSign className="w-5 h-5 text-primary" />, title: "Cost-informed decisions", desc: "Understand the financial implications before committing to a treatment plan." },
+              { icon: <Smartphone className="w-5 h-5 text-primary" />, title: "Based on your submitted images", desc: "DentaSmart analyzes valid mouth photos and supported X-rays you submit. Findings cover only the areas it could assess." },
+              { icon: <Users className="w-5 h-5 text-primary" />, title: "Connected to your history", desc: "Saved reports, scores, and visits can add context to later assessments where supported." },
+              { icon: <TrendingUp className="w-5 h-5 text-primary" />, title: "Compare records over time", desc: "Review earlier supported records alongside newer information and discuss changes with a dentist." },
+              { icon: <DollarSign className="w-5 h-5 text-primary" />, title: "Cost context", desc: "Review submitted cost information and prepare questions about fees. This is not a provider quote or a savings guarantee." },
             ].map((item, idx) => (
               <motion.div
                 key={idx}
@@ -548,12 +548,12 @@ export default function DentaSmartVsChatGPT() {
         <div className="container px-4 mx-auto max-w-4xl text-center">
           <motion.div {...fadeUp}>
             <h2 className="text-3xl md:text-4xl font-normal text-white mb-4 leading-tight">
-              Move from general answers to questions you can take to a dentist.
+              Review your oral health with DentaSmart
             </h2>
             <p className="text-base md:text-lg text-white/80 font-light leading-relaxed max-w-2xl mx-auto mb-4">
-              DentaSmart analyzes submitted mouth photos and supported X-rays and explains findings, priorities, and treatment considerations. Licensed dentists review and approve reports before delivery. Use the report to prepare for care, not to replace an in-person examination.
+              Your Personal AI Dentist analyzes submitted mouth photos and supported X-rays. Reports explain findings, priorities, and treatment considerations based on the service and available information. Licensed dentists review and approve every AI-generated report before delivery. Use the report to prepare for care, not to replace an in-person examination.
             </p>
-            <p className="text-white/90 font-medium mb-8">Start with an unlimited Free Quick Check or compare Full Quick Check, Treatment Plan Review, and Complete Care.</p>
+            <p className="text-white/90 font-medium mb-8">Start with unlimited Free Quick Checks or compare Full Quick Check, Treatment Plan Review, and Complete Care.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild size="lg" className="bg-white text-teal-700 hover:bg-stone-100 rounded-full px-8 py-6 text-base font-medium cursor-pointer transition-all hover:scale-105 shadow-lg w-full sm:w-auto">
                 <Link href="/download/" onClick={() => trackConversionEvent("download_hub_open", {

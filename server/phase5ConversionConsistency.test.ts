@@ -77,19 +77,19 @@ describe("Phase 5 verified product truth", () => {
     const home = projectFile("client/src/pages/Home.tsx");
 
     expect(home).toContain("It does not replace an in-person dental examination, routine dental care, or hands-on treatment.");
-    expect(home).toContain("Every generated report is reviewed and approved by licensed dentists before delivery.");
-    expect(home).toContain("depending on the assessment and available information, treatment considerations, priorities, possible timelines, and risk summaries.");
-    expect(home).toContain("Oral Health Score based on assessable areas");
-    expect(home).toContain("Dr. Din is AI, not the licensed dentist who reviews your report, and cannot examine you or provide hands-on care.");
+    expect(home).toContain("Every AI-generated report is reviewed and approved by licensed dentists before delivery.");
+    expect(home).toContain("Depending on the service and available information, reports explain detailed findings, treatment considerations, priorities, suggested timelines, and risk assessment.");
+    expect(home).toContain("Oral Health Score based on the areas assessed");
+    expect(home).toContain("Dr. Din's answers are AI-generated and are not individually reviewed by a dentist. Dr. Din cannot examine you or provide hands-on care.");
     expect(home).not.toContain("Yes. DentaSmart can analyze your symptoms");
     expect(home).not.toContain("you do not need to visit a dentist");
   });
 
-  it("does not promise universal licensed review or fixed human-review turnaround", () => {
+  it("requires licensed approval of every assessment report without fixed human-review turnaround", () => {
     const pricingPage = projectFile("client/src/pages/Pricing.tsx");
     const faqPage = projectFile("client/src/pages/FAQs.tsx");
 
-    expect(`${pricingPage}\n${faqPage}`).not.toMatch(/reviewed and approved by a licensed dentist/i);
+    for (const page of [pricingPage, faqPage]) expect(page).toContain("Every AI-generated report is reviewed and approved by licensed dentists before delivery.");
     expect(`${pricingPage}\n${faqPage}`).not.toMatch(/licensed dentist review[^\n]*(24|48) hours/i);
   });
 });
@@ -266,48 +266,64 @@ describe("Phase 5 visible, metadata, and schema parity", () => {
     expect(pricingPage).toContain('id="second-opinion"');
   });
 
-  it("keeps the visible How It Works page, server HowTo schema, metadata, and crawler content at four steps", async () => {
+  it("keeps the visible How It Works page, server HowTo schema, metadata, and crawler content at exactly three steps", async () => {
     const page = projectFile("client/src/pages/HowItWorks.tsx");
+    const hero = projectFile("client/src/components/HowItWorksHero.tsx");
     const schema = projectFile("shared/schemaOwnership.ts");
-    const metadata = projectFile("server/metaTags.ts");
-    const crawler = projectFile("server/ssrContent.ts");
     const pricingPage = projectFile("client/src/pages/Pricing.tsx");
+    const { resolveSSRContent } = await import("./ssrContent");
+    const crawler = (await resolveSSRContent("/how-it-works/"))?.html ?? "";
+    const visualSteps = page.split("{/* 3-Step Visual Process")[1]?.split("{/* Detailed Step Breakdown")[0] ?? "";
+    const detailedSteps = page.split("{/* Detailed Step Breakdown")[1]?.split("{/* Benefits Carousel")[0] ?? "";
+    const headingText = (text: string, tag: string) => Array.from(text.matchAll(new RegExp(`<${tag}\\b[^>]*>([^<]+)</${tag}>`, "g")), (match) => match[1].trim());
 
-    expect(page).toContain("Step 1: Capture");
-    expect(page).toContain("Step 2: Analyze");
-    expect(page).toContain("Step 3: Understand");
-    expect(page).toContain("Step 4: Act");
-    expect(schema.match(/"@type": "HowToStep"/g)).toHaveLength(4);
-    expect(metadata).toContain('title: "How DentaSmart Works | Your Personal AI Dentist in 4 Steps"');
-    expect(metadata).toContain("See how DentaSmart analyzes mouth photos, X-rays, symptoms, and records, with licensed dentist review before reports are delivered.");
-    expect(crawler).toContain("Step 1: Add Your Information");
-    expect(crawler).toContain("Step 2: Analysis and Dentist Review");
-    expect(crawler).toContain("Step 3: Review Your Report");
-    expect(crawler).toContain("Step 4: Talk with Dr. Din AI and Track Your History");
-    expect(page).toContain("Add the supported photos, X-rays, symptoms, or treatment documents needed for your chosen service.");
-    expect(page).toContain("AI analyzes the submitted information, then licensed dentists review and approve the generated report before delivery.");
-    expect(page).toContain("Read findings, score context, and any treatment considerations, priorities, and risk summaries included in your assessment.");
-    expect(page).toContain("Discuss your report with your dentist, ask Dr. Din AI follow-up questions, and keep track of changes.");
+    expect(headingText(visualSteps, "h3")).toEqual(["Capture", "Analyze", "Review and Act"]);
+    expect(headingText(detailedSteps, "h3")).toEqual(["Add Photos or X-rays", "Get Your Reviewed Report", "Ask Dr. Din and Track Your History"]);
+    expect(headingText(crawler, "h2")).toEqual([
+      "Step 1: Add Your Information",
+      "Step 2: Receive Your Dentist-Reviewed Report",
+      "Step 3: Talk to Dr. Din and Track Your History",
+    ]);
+    expect(schema.match(/"@type": "HowToStep"/g)).toHaveLength(3);
+    for (const text of [page, hero, crawler]) expect(text).not.toMatch(/Step\s*4\b|\b(?:4|four)[ -]steps?\b/i);
+    expect(page).toContain("Add at least one valid mouth photo or supported X-ray. Include symptoms or records for context where supported.");
+    expect(page).toContain("AI analyzes your submitted photos or supported X-rays. Licensed dentists review and approve every AI-generated report before delivery.");
+    expect(page).toContain("Review your findings, score, and next steps. Ask Dr. Din AI follow-up questions, discuss your report with your dentist, and compare new checks over time.");
+    expect(page).toContain("Depending on your service and available information, reports may also include treatment considerations, priorities, suggested timelines, and risk assessment.");
+    expect(page).toContain("The app does not replace an in-person dental examination or hands-on treatment.");
     expect(page).toContain("Cost ranges are estimates, not provider quotes or insurance coverage decisions.");
-    expect(page).toContain("Dr. Din is AI and cannot examine you or provide hands-on care.");
-    expect(pricingPage).toContain("Upload your information, review findings, and discuss care with your dentist");
+    expect(page).toContain("Individual Dr. Din answers are AI responses and are not individually reviewed by a dentist. Dr. Din cannot examine you or provide hands-on care.");
+    expect(page).toContain("Do not wait for a report if symptoms are urgent or worsening; seek emergency care for severe symptoms.");
+    expect(crawler).toContain("Every AI-generated report is reviewed and approved by licensed dentists before delivery.");
+    expect(crawler).toContain("Individual chat answers are AI-generated and are not individually reviewed by dentists.");
+    expect(crawler).toContain("depending on your service and submitted information.");
+    expect(pricingPage).toContain("How a DentaSmart service works");
     expect(pricingPage).toContain('title: "Add your information"');
     expect(pricingPage).toContain('title: "AI analysis and dentist review"');
-    expect(pricingPage).toContain('title: "Review your report"');
-    expect(pricingPage).toContain('title: "Prepare questions and monitor"');
+    expect(pricingPage).toContain('title: "Review your report and track changes"');
+    const pricingProcess = pricingPage.split("{/* How It Works */}")[1]?.split("].map")[0] ?? "";
+    expect(pricingProcess.match(/step: "[123]"/g)).toEqual(['step: "1"', 'step: "2"', 'step: "3"']);
+    expect(pricingProcess).not.toContain('step: "4"');
     expect(pricingPage).not.toContain("Three simple steps to better oral health");
 
     const meta = await resolveMetaTags("/how-it-works/");
+    const expectedMetadata = [
+      "How DentaSmart Works | Your Personal AI Dentist in 3 Steps",
+      "Meet your Personal AI Dentist: mouth-photo or supported X-ray analysis, dentist-reviewed reports, Oral Health Score history, and answers from Dr. Din.",
+    ];
+    expect([meta?.title, meta?.description]).toEqual(expectedMetadata);
+    expect([page.match(/title="([^"]+)"/)?.[1], page.match(/description="([^"]+)"/)?.[1]]).toEqual(expectedMetadata);
+    expect(expectedMetadata.join(" ")).not.toMatch(/Step\s*4\b|\b(?:4|four)[ -]steps?\b/i);
     const serverHowTo = (await resolveSchemaMarkup("/how-it-works/", undefined, meta)).find((item) => item["@type"] === "HowTo");
     const clientHowTo = resolveStaticSchemaMarkup("/how-it-works/", meta).find((item) => item["@type"] === "HowTo");
     expect(projectFile("client/src/components/SEO.tsx")).toContain("? resolveStaticSchemaMarkup(location, {");
     expect(serverHowTo).toEqual(clientHowTo);
     expect(serverHowTo?.step).toEqual([
-      { "@type": "HowToStep", position: 1, name: "Add Your Information", text: "Add the supported photos, X-rays, symptoms, or treatment documents needed for the DentaSmart service you choose." },
-      { "@type": "HowToStep", position: 2, name: "DentaSmart Reviews the Information", text: "DentaSmart analyzes the submitted information. Every generated report is reviewed and approved by licensed dentists before delivery." },
-      { "@type": "HowToStep", position: 3, name: "Review Your Report", text: "Review plain-language findings and the report contents included with your selected service." },
-      { "@type": "HowToStep", position: 4, name: "Prepare Questions and Monitor Records", text: "Use the report to prepare questions for a dentist and keep relevant records organized over time." },
+      { "@type": "HowToStep", position: 1, name: "Add Your Information", text: "Add at least one valid mouth photo or supported X-ray. Either or both are accepted. Add history, symptoms and an optional treatment plan or quote as relevant to your service." },
+      { "@type": "HowToStep", position: 2, name: "Receive Your Dentist-Reviewed Report", text: "DentaSmart analyzes your submission. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Review findings and, depending on your service and information, treatment considerations, suggested timelines, risk assessments and an Oral Health Score." },
+      { "@type": "HowToStep", position: 3, name: "Talk to Dr. Din and Track Your History", text: "Talk to Dr. Din about your report and saved history. Track reports and scores over time. Individual chat answers are AI-generated and are not individually reviewed by dentists." },
     ]);
+    expect(JSON.stringify(serverHowTo)).not.toMatch(/"position":4|Step\s*4\b/i);
   });
 
   it("keeps FAQ rendering and FAQ JSON-LD sourced from the same filtered item collection", () => {
@@ -322,10 +338,12 @@ describe("Phase 5 visible, metadata, and schema parity", () => {
     const schemas = `${projectFile("client/src/components/SEO.tsx")}\n${projectFile("client/src/components/StructuredData.tsx")}\n${projectFile("server/schemaMarkup.ts")}\n${projectFile("shared/schemaOwnership.ts")}`;
 
     expect(schemas).toContain("The app does not replace an in-person dental examination.");
-    expect(schemas).toContain("Findings reflect submitted information and do not replace an in-person dental examination or hands-on treatment.");
-    expect(schemas).toContain("Every generated report is reviewed and approved by licensed dentists before delivery.");
+    expect(schemas).toContain("The app does not replace an in-person dental examination or hands-on treatment.");
+    expect(schemas).toContain("Every AI-generated report is reviewed and approved by licensed dentists before delivery.");
     expect(schemas).toContain("Oral Health Score tracking for assessed areas");
-    expect(schemas).toContain("Dr. Din, the AI oral-health companion");
+    expect(schemas).toContain("Dr. Din, the AI oral health companion");
+    expect(schemas).toContain("Reports can include findings, treatment considerations, suggested timelines, risk assessments and an Oral Health Score, based on your service and submitted information.");
+    expect(schemas).toContain("individual chat answers are AI-generated and not individually dentist-reviewed.");
     expect(schemas).not.toMatch(/24\/7 AI dentist/i);
     expect(schemas).toContain(pricing.fullQuickCheck.price.toString());
     expect(schemas).toContain(pricing.treatmentPlanReview.price.toString());

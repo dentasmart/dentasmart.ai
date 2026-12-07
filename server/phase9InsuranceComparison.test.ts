@@ -39,11 +39,11 @@ describe("Phase 9 insurance comparison factual safety", () => {
       "DentaSmart is not insurance, does not pay dental claims, and does not provide an in-person examination, prescriptions, or hands-on treatment.",
     );
     expect(comparisonSource).toContain("does not pay dental claims");
-    expect(comparisonSource).toContain("Licensed dentists review and approve reports before delivery.");
+    expect(comparisonSource).toContain("Every AI-generated report is reviewed and approved by licensed dentists before delivery.");
     expect(comparisonSource).toContain(
       "DentaSmart is not dental insurance and does not replace professional care.",
     );
-    expect(comparisonSource).toContain("DentaSmart does not substitute for coverage or professional care.");
+    expect(comparisonSource).toContain("Dental insurance may help with eligible costs, but insurance itself does not replace examination or treatment from a dental professional. DentaSmart also does not replace professional dental care.");
   });
 
   it("uses the current registry price only as a DentaSmart service fact", () => {
@@ -58,7 +58,7 @@ describe("Phase 9 insurance comparison factual safety", () => {
       'title: "DentaSmart vs Dental Insurance | Different Purposes"',
     );
     expect(metaSource).toContain(
-      "Compare DentaSmart's dental analysis, reports, and records with dental insurance's coverage role. DentaSmart is not dental insurance.",
+      "Compare DentaSmart, your Personal AI Dentist for image analysis, reports, and history, with dental insurance's payment role. DentaSmart is not insurance.",
     );
     expect(comparisonSource).toContain("https://dentasmart.ai/compare/${slug}");
   });

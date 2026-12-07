@@ -1,4 +1,4 @@
-import { US_PARTNER_PAGE_CONTENT } from "./usPartnerPages";
+import { US_CUSTOMER_PAGE_CONTENT, US_PARTNER_PAGE_CONTENT } from "./usPartnerPages";
 /** Shared public U.S. page copy. Internal PEACE/source notes stay outside the repository. */
 export type UsPageContent = {
   heading: string; intro: string; answerTitle: string; answer: string;
@@ -490,14 +490,14 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "seoIntent": ""
   },
   "/us/partners": {
-    "heading": "Dental support for the people you serve",
-    "intro": "Explore dental support for employees, members or patients. We focus on businesses with 1–19 or 20–200 employees. Choose your audience to review app tools, costs and proposed partnership roles.",
+    "heading": "Dental partnerships for advisers and clinics",
+    "intro": "Brokers, consultants, dental clinics and DSOs can explore a DentaSmart partnership. Choose your role to review app support, costs and responsibilities before proposing a rollout.",
     "answerTitle": "Start with your audience and its next decision",
-    "answer": "DentaSmart helps people understand submitted mouth photos, supported X-rays and treatment recommendations through dentist-reviewed assessment reports and separate Dr. Din AI chat. The Benefits Plan adds access to participating dentists’ discounted fees for U.S. members. Members pay dentists directly. Businesses and advisers can discuss a member offering; clinics can explore a scoped software partnership. Clinic-led review, routing and commercial arrangements are proposals to agree, not ready-to-use integrations.",
+    "answer": "DentaSmart helps people understand submitted mouth photos, supported X-rays and treatment recommendations through dentist-reviewed assessment reports and separate Dr. Din AI chat. The Benefits Plan adds access to participating dentists’ discounted fees for U.S. members. Members pay dentists directly. Brokers and consultants can discuss a client offering; clinics and DSOs can explore a scoped software partnership. Clinic-led review, routing and commercial arrangements are proposals to agree, not ready-to-use integrations.",
     "steps": [
       {
         "title": "Choose the audience you serve",
-        "text": "Select your business, adviser or clinic audience below. Identify the member need or patient workflow, then check the scope and responsibilities before discussing a partnership."
+        "text": "Select your adviser or clinic audience below. Identify the member need or patient workflow, then check the scope and responsibilities before discussing a partnership."
       },
       {
         "title": "Check the fit and the costs",
@@ -515,7 +515,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "faqs": [
       {
         "question": "Who can discuss a partnership?",
-        "answer": "Businesses, self-funded groups, associations, unions, brokers, consultants, independent dental clinics and dental support organizations can start a discussion. Each arrangement needs an agreed scope, operational checks and clear responsibilities."
+        "answer": "Brokers, consultants, independent dental clinics and dental support organizations can start a discussion. Each arrangement needs an agreed scope, operational checks and clear responsibilities."
       },
       {
         "question": "Is the Benefits Plan dental insurance?",
@@ -567,13 +567,13 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "title": "Confirm the proposal before enrollment",
-        "text": "Agree on the membership mix, contribution, responsibilities and terms. Confirm the actual enrollment and payment flow, activation rules and support arrangements before launch. For a self-funded pilot, also agree on the baseline and measures. A partnership discussion does not enroll anyone or take a payment."
+        "text": "Agree on the membership mix, contribution, responsibilities and terms. Confirm the actual enrollment and payment flow, activation rules and support arrangements before launch. For a self-funded pilot, also agree on the baseline and measures. A benefits discussion does not enroll anyone or take a payment."
       }
     ],
-    "payoffTitle": "Discuss a partnership",
+    "payoffTitle": "Discuss your group’s needs",
     "payoff": "Email support@dentasmart.ai to discuss your current benefit, group locations and a possible contribution or pilot. The email link opens your email app only; this page has no submission form. Keep health and patient information out of the email.",
-    "primaryCta": "Discuss a partnership",
-    "primaryHref": "#partner-discussion",
+    "primaryCta": "Discuss your group’s needs",
+    "primaryHref": "#business-discussion",
     "faqs": [
       {
         "question": "How much can an employer contribute?",
@@ -771,15 +771,19 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "visualRole": "report",
     "seoIntent": ""
   },
+  ...US_CUSTOMER_PAGE_CONTENT,
   ...US_PARTNER_PAGE_CONTENT,
 };
 
-export const US_PARTNER_AUDIENCES = [
+export const US_CUSTOMER_AUDIENCES = [
   {
     "href": "/us/partners/businesses-organizations/",
     "title": "Businesses & organizations",
     "text": "Explore dental support for businesses with 1–19 or 20–200 employees, a member offering or a self-funded pilot."
-  },
+  }
+] as const;
+
+export const US_PARTNER_AUDIENCES = [
   {
     "href": "/us/partners/brokers-consultants/",
     "title": "Brokers & consultants",

@@ -38,9 +38,11 @@ export default function Footer() {
 
             <div className="space-y-4 max-w-sm">
               <p className="text-black font-light leading-relaxed text-sm">
-                DentaSmart analyzes submitted mouth photos and supported dental X-rays,
-                explains findings and treatment considerations, and helps you track oral health over time.
-                Licensed dentists review and approve reports before delivery.
+                Your Personal AI Dentist analyzes mouth photos and supported dental X-rays.
+                See findings, treatment considerations, suggested timelines, risk assessments and
+                your Oral Health Score, based on your service and submitted information.
+                Every AI-generated report is reviewed and approved by licensed dentists before delivery.
+                Talk to Dr. Din about your reports and oral health.
               </p>
 
               <div className="flex flex-col gap-2">

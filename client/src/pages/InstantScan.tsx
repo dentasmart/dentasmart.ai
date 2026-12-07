@@ -43,17 +43,17 @@ const howItWorksSteps = [
   {
     step: "01",
     title: "Upload a photo or X-ray",
-    desc: "Take clear mouth photos or upload supported dental X-rays you already have. Follow the in-app photo guidance; you can use photos, X-rays, or both.",
+    desc: "Submit at least one valid mouth photo or supported dental X-ray you already have. Either type alone is enough to start; you can also use both. Follow the in-app photo guidance.",
   },
   {
     step: "02",
     title: "DentaSmart reviews the information",
-    desc: "AI analyzes your submitted information. Every generated report is reviewed and approved by licensed dentists before delivery. Processing time varies by image quality and service.",
+    desc: "AI analyzes your submitted information. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Processing time varies by image quality and service.",
   },
   {
     step: "03",
     title: "Review your report",
-    desc: "Read findings and an Oral Health Score based on assessable areas. Broader assessments may include treatment considerations, priorities, possible timelines, and risk summaries, depending on available information.",
+    desc: "Read findings and an Oral Health Score based on the areas that could be assessed. Depending on your service and available information, reports may include risk assessment, treatment considerations, and suggested timelines.",
   },
 ];
 
@@ -85,24 +85,24 @@ const aiLooksFor = [
 ];
 
 const whatYouGet = [
-  "Oral Health Score when included",
-  "Photo-based findings and explanations",
-  "Plain-language report",
-  "Dentist-ready report when included",
+  "Oral Health Score based on assessed areas",
+  "Mouth-photo or supported X-ray findings",
+  "Risk assessment",
+  "Treatment considerations and suggested timelines",
   "Cost context where supported by the assessment",
-  "Organized records for a dental visit",
-  "Report and oral-health conversations with Dr. Din AI, according to the selected service",
+  "Score and report history as you add new checks",
+  "AI answers from Dr. Din about your reports and history, as your plan allows",
   "Questions to discuss with a dentist",
 ];
 
 const faqs = [
   {
     q: "Is the dental scan really free?",
-    a: "Yes. Free Quick Check is unlimited and accepts mouth photos, supported X-rays, or both. No X-ray is required. Free X-ray reports show limited eligible findings; Full Quick Check unlocks full eligible X-ray insights for one case. Full Quick Check and Treatment Plan Review are paid per case, while Complete Care is an annual paid plan.",
+    a: "Yes. Free Quick Check is unlimited and requires at least one valid mouth photo or supported X-ray; you can submit both. No X-ray is required. Free X-ray reports show limited eligible findings; paid Full Quick Check unlocks full eligible X-ray insights for one case. Full Quick Check and Treatment Plan Review are paid per case, while Complete Care is an annual paid plan. Treatment Plan Review also requires a valid mouth photo or supported X-ray. A treatment plan or quote is optional and is not enough on its own.",
   },
   {
     q: "How long does an instant scan take?",
-    a: "Processing time can vary by image quality and the selected service. Do not wait for a report when symptoms are severe, worsening, or urgent; contact a dental or medical professional.",
+    a: "Processing time can vary by image quality and the selected service. Do not wait for a report when symptoms are urgent or worsening; seek prompt dental or medical care. For severe symptoms, seek emergency care.",
   },
   {
     q: "What photos do I need to take?",
@@ -114,11 +114,11 @@ const faqs = [
   },
   {
     q: "Does this replace going to the dentist?",
-    a: "No. DentaSmart helps you understand findings and track oral health between visits. It does not replace an in-person dental examination, hands-on care, or treatment decisions made with your treating dentist.",
+    a: "No. DentaSmart helps you understand findings and track oral health as you add checks and records. It does not replace an in-person dental examination, hands-on care, or treatment decisions made with your treating dentist. Dr. Din answers questions using your reports and history, as your plan allows. These are AI replies, not individually reviewed by a dentist.",
   },
   {
     q: "Is my data private?",
-    a: "Your scan is private. Your images and results are yours, and DentaSmart is built so you stay in control of your dental history. You decide what to share with your dentist and when.",
+    a: "DentaSmart stores reports and dental records in History. Only upload information you are comfortable sharing under the app's Privacy Policy, and review those terms before submitting sensitive records.",
   },
 ];
 
@@ -158,7 +158,7 @@ export default function InstantScan() {
     <div className="min-h-screen flex flex-col bg-background font-sans text-black">
       <SEO
         title="Mouth Photo & X-Ray Analysis | DentaSmart Quick Check"
-        description="Analyze mouth photos and supported X-rays with DentaSmart Quick Check. Read dentist-reviewed findings and an Oral Health Score based on assessable areas."
+        description="Analyze mouth photos or supported X-rays with DentaSmart, your Personal AI Dentist. Get dentist-reviewed findings and an Oral Health Score based on assessed areas."
         canonical="https://dentasmart.ai/instant-scan"
         keywords="instant dental scan, AI dental analysis, teeth photo scan, dental X-ray analysis, oral health check online"
       />
@@ -205,14 +205,14 @@ export default function InstantScan() {
                 <span className="italic text-primary">before your visit</span>.
               </h1>
               <p className="text-lg text-stone-600 mb-6 font-light leading-relaxed">
-                Upload mouth photos, supported dental X-rays, or both. DentaSmart analyzes the available images and explains findings in a plain-language report, with an Oral Health Score based on assessable areas.
+                DentaSmart is your Personal AI Dentist. Upload at least one valid mouth photo or supported dental X-ray for analysis and a plain-language report, with an Oral Health Score based on the areas that can be assessed.
               </p>
 
               <div className="space-y-3 mb-6">
                 {[
                   "Unlimited Free Quick Check with mouth photos, X-rays, or both",
                   "Free X-ray findings are limited; Full Quick Check unlocks full eligible insights",
-                  "Plain-language explanations",
+                  "Every AI-generated report is reviewed and approved by licensed dentists before delivery",
                   "Reports reflect the available images, not a complete exam",
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-center gap-3">
@@ -410,7 +410,7 @@ export default function InstantScan() {
             Start with clear service options
           </h2>
           <p className="text-xl text-white/80 font-light mb-8">
-            Free Quick Check is unlimited. Full Quick Check, Treatment Plan Review, and Complete Care are paid services with prices shown before purchase.
+            Available on iOS and Android. Free Quick Check is unlimited. Full Quick Check, Treatment Plan Review, and Complete Care are paid services with prices shown before purchase.
           </p>
           <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 rounded-full px-10 py-7 text-lg font-medium cursor-pointer">
             <Link href="/pricing/" onClick={() => trackConversionEvent("cta_click", {

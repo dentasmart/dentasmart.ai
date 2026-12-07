@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { US_PAGE_CONTENT } from "../shared/usPageContent";
+import { isUsCustomerPath } from "../shared/usPartnerPages";
 import { US_BENEFITS_LOGIN_URL, US_PAGES, US_CORE_FAQS } from "../shared/usBenefits";
 vi.mock("./blogDb", () => ({ listBlogPosts: vi.fn().mockResolvedValue({ posts: [], total: 0 }) }));
 import { resolveSSRContent } from "./ssrContent";
@@ -27,7 +28,8 @@ describe("brand-aligned web-first U.S. copy", () => {
     expect(content.answer).toMatch(/DentaSmart/);
     expect(content.payoff).toBeTruthy();
     expect(content.primaryHref).not.toMatch(/apps\.apple|play\.google|create-saas/);
-    if (page.path.startsWith("/us/partners")) expect(content.primaryHref).toBe("#partner-discussion");
+    if (isUsCustomerPath(page.path)) expect(content.primaryHref).toBe("#business-discussion");
+    else if (page.path.startsWith("/us/partners")) expect(content.primaryHref).toBe("#partner-discussion");
     else if (page.path === "/us/compare-dental-costs") expect(content.primaryHref).toBe("#cost-calculator");
     else if (page.path === "/us/download") expect(content.primaryHref).toBe("#app-stores");
     else expect([US_BENEFITS_LOGIN_URL, "/us/join/", "/us/join/#plan-selection", "#plan-selection"]).toContain(content.primaryHref);

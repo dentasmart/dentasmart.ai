@@ -76,9 +76,10 @@ describe("free Quick Check positioning", () => {
     expect(serialized).toContain('"price":"29.99"');
     expect(serialized).toContain("Free X-ray submissions show a reduced subset of eligible finding data.");
     const applicationSchemas = JSON.stringify(await resolveSchemaMarkup("/", undefined, homepageMeta));
-    expect(applicationSchemas).toContain("unlimited Free Quick Checks using supported mouth photos, supported X-rays or both");
-    expect(applicationSchemas).toContain("Every generated report is reviewed and approved by licensed dentists before delivery.");
-    expect(applicationSchemas).toContain("Findings reflect submitted information and do not replace an in-person dental examination or hands-on treatment.");
+    expect(applicationSchemas).toContain("Free Quick Check is unlimited, with limited free X-ray findings.");
+    expect(applicationSchemas).toContain("Every AI-generated report is reviewed and approved by licensed dentists before delivery.");
+    expect(applicationSchemas).toContain("based on your service and submitted information");
+    expect(applicationSchemas).toContain("does not replace an in-person dental examination or hands-on treatment.");
   });
 
   it("removes stale paid-mouth-photo and limited-preview claims from active acquisition sources", () => {
@@ -108,8 +109,8 @@ describe("free Quick Check positioning", () => {
     const download = read("client/src/pages/Download.tsx");
     expect(home).toContain("dentasmart-app-free-quick-check_303190e3.webp");
     expect(home).toContain("dentasmart-app-oral-health-score_ef84a3c3.webp");
-    expect(features).toContain("dentasmart-app-ai-report-sections_5245a13a.webp");
-    expect(features).toContain("dentasmart-app-dr-din_f1bac3a2.webp");
+    expect(features).toContain("dentasmart-app-xray-analysis_f7d36a9f.webp");
+    expect(features).toContain("dentasmart-app-dr-din-report_3021ed15.webp");
     expect(download).toContain("dentasmart-app-free-quick-check_303190e3.webp");
   });
 });

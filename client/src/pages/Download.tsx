@@ -10,9 +10,9 @@ import { Link } from "wouter";
 
 const steps = [
   { num: "1", title: "Download the App", desc: "Get DentaSmart on iOS or Android. The app is free to download." },
-  { num: "2", title: "Start a Free Quick Check", desc: "Use supported mouth photos, supported X-rays, or both. Mouth photos do not require an X-ray." },
-  { num: "3", title: "Upgrade When Needed", desc: "Choose Full Quick Check, Treatment Plan Review, or Complete Care when you need those services." },
-  { num: "4", title: "Review Your Report", desc: "Every generated report is reviewed and approved by licensed dentists before delivery. Read the findings and score context, then discuss care with your dentist." },
+  { num: "2", title: "Start a Free Quick Check", desc: "Each assessment needs at least one valid mouth photo or supported X-ray. Use either or both." },
+  { num: "3", title: "Upgrade When Needed", desc: "Choose Full Quick Check, Treatment Plan Review, or Complete Care as needed. A plan or quote is optional for Treatment Plan Review and cannot replace the required photo or X-ray." },
+  { num: "4", title: "Review Your Report", desc: "Every AI-generated report is reviewed and approved by licensed dentists before delivery. Read your findings and Oral Health Score, and revisit past reports in History." },
 ];
 
 export default function Download() {
@@ -20,7 +20,7 @@ export default function Download() {
     <div className="min-h-screen flex flex-col bg-background font-sans text-black">
       <SEO
         title="Download DentaSmart | iOS & Android App"
-        description="Download DentaSmart on iOS and Android for unlimited Free Quick Checks with mouth photos or supported X-rays. Read dentist-reviewed findings; free X-ray findings are limited."
+        description="Download DentaSmart, your Personal AI Dentist for iOS and Android. Unlimited Free Quick Checks; full eligible X-ray findings need a paid upgrade."
         canonical="https://dentasmart.ai/download"
         keywords="download dentasmart, dental app, AI dental analysis, oral health score, dental X-ray analysis app"
       />
@@ -47,7 +47,7 @@ export default function Download() {
                 <span className="italic text-primary">on your phone</span>.
               </h1>
               <p className="text-xl text-stone-600 mb-8 font-light leading-relaxed">
-                Your Personal AI Dentist in Your Pocket. Start with unlimited Free Quick Checks using mouth photos, supported X-rays, or both. No X-ray is required; free X-ray reports show limited eligible findings.
+                Your Personal AI Dentist. Start with unlimited Free Quick Checks using mouth photos, supported X-rays, or both. No X-ray is required. Free X-ray reports show limited eligible findings; full eligible findings require a paid upgrade.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
@@ -137,9 +137,9 @@ export default function Download() {
         <div className="container px-4 mx-auto max-w-5xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { icon: Zap, title: "Plain-Language Findings", desc: "Analyze submitted mouth photos and supported X-rays, with an Oral Health Score based on assessable areas. The app does not replace an in-person examination." },
-              { icon: Shield, title: "Privacy & Security", desc: "We take the privacy and security of your dental data seriously. See our Privacy Policy for details on how information is handled." },
-              { icon: Heart, title: "Organized Next Steps", desc: "Ask Dr. Din AI about reports and oral health. Broader assessments may include treatment considerations, priorities, and risk summaries based on available information." },
+              { icon: Zap, title: "Plain-Language Findings", desc: "AI analyzes submitted mouth photos and supported X-rays. Your Oral Health Score covers only assessable areas; compare scores from completed assessments over time." },
+              { icon: Shield, title: "Privacy & Security", desc: "See our Privacy Policy for details on how DentaSmart handles your dental data." },
+              { icon: Heart, title: "Organized Next Steps", desc: "Broader assessments may include treatment considerations, suggested timelines, and risk assessment, depending on the service and available information. Ask Dr. Din about your reports and history; its answers are AI-generated and are not individually reviewed by a dentist." },
             ].map((item, idx) => (
               <motion.div
                 key={idx}
@@ -157,6 +157,9 @@ export default function Download() {
               </motion.div>
             ))}
           </div>
+          <p className="mt-8 text-sm text-stone-600 font-light">
+            Reports explain your submitted information and do not replace an in-person dental examination. Discuss care with your dentist. For urgent or worsening symptoms, seek prompt dental or medical care; for severe symptoms, seek emergency care. Do not wait for an app report.
+          </p>
         </div>
       </section>
 
@@ -167,7 +170,7 @@ export default function Download() {
             Start with a Free Quick Check
           </h2>
           <p className="text-xl text-action-foreground font-light mb-8">
-            Use mouth photos, supported X-rays, or both. Free X-ray reports show limited eligible findings; upgrade one case for full eligible X-ray insights.
+            Use at least one valid mouth photo or supported X-ray, or both. Free X-ray reports show limited eligible findings; a paid Full Quick Check unlocks full eligible X-ray findings for one case.
           </p>
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
             <Button

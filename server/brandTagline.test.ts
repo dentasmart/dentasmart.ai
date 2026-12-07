@@ -78,11 +78,15 @@ describe("approved website brand tagline", () => {
   it("retains the homepage FAQ and structured-data product definitions with report and examination boundaries", () => {
     const home = source("client/src/pages/Home.tsx");
     const schemas = source("client/src/components/StructuredData.tsx");
-    expect(home).toContain(`DentaSmart is ${LEGACY_DEFINITION}. It analyzes submitted mouth photos, supported dental X-rays`);
+    expect(home).toContain(`DentaSmart is ${LEGACY_DEFINITION}. It analyzes submitted mouth photos and supported dental X-rays.`);
     expect(home).toContain("Free Quick Check");
     expect(home).toContain("It does not replace an in-person dental examination, routine dental care, or hands-on treatment.");
-    expect(schemas).toContain(`${LEGACY_DEFINITION}. DentaSmart provides mouth-photo and supported X-ray analysis, plain-language reports, and oral health tracking.`);
+    expect(home).toContain("Depending on the service and available information, reports include detailed findings, treatment considerations, suggested timelines, and risk assessment.");
+    expect(home).toContain("Every AI-generated report is reviewed and approved by licensed dentists before delivery.");
+    expect(home).toContain("Dr. Din's answers are AI-generated and are not individually reviewed by a dentist. Dr. Din cannot examine you or provide hands-on care.");
+    expect(schemas).toContain(`${LEGACY_DEFINITION}. DentaSmart provides mouth-photo and supported X-ray analysis, treatment considerations, suggested timelines, risk assessments and Oral Health Score tracking based on your service and information.`);
     expect(schemas).toContain("Licensed dentists review and approve reports before delivery.");
+    expect(schemas).toContain("individual chat answers are AI-generated and not individually dentist-reviewed.");
     expect(schemas).toContain("The app does not replace an in-person dental examination.");
   });
 

@@ -295,7 +295,7 @@ describe("global shell links", () => {
     }
     const experience = source("client/src/pages/us/UsExperience.tsx");
     expect(experience.match(/href=\{US_GLOBAL_APP_HREF\}/g)).toHaveLength(2);
-    expect(source("client/src/components/us/UsFooter.tsx")).toContain('<Link href={US_GLOBAL_APP_HREF}>Explore Personal AI Dentist</Link>');
+    expect(source("client/src/components/us/UsFooter.tsx")).toContain('<Link href={US_GLOBAL_APP_HREF}>Personal AI Dentist</Link>');
   });
 });
 

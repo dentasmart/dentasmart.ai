@@ -48,7 +48,7 @@ describe("active public security claims", () => {
 
     expect(source).not.toMatch(/never shared/i);
     expect(source).not.toMatch(/not shared with third parties/i);
-    expect(source).toContain("See our Privacy Policy for details on how information is handled.");
+    expect(source).toContain("See our Privacy Policy for details on how DentaSmart handles your dental data.");
   });
 
   it("keeps FAQ access and retention wording focused on user choice and the Privacy Policy", () => {
@@ -78,5 +78,14 @@ describe("active public security claims", () => {
     expect(scanner).not.toMatch(/photos are processed securely and are not shared with third parties/i);
     expect(scanner).not.toMatch(/complies with standard data protection practices/i);
     expect(scanner).toContain("We take the privacy and security of your information seriously.");
+  });
+
+  it("keeps the Download privacy reference connected to the visible Privacy Policy link", () => {
+    const download = readSource("client/src/pages/Download.tsx");
+    const footer = readSource("client/src/components/Footer.tsx");
+
+    expect(download).toContain('import Footer from "@/components/Footer"');
+    expect(download).toContain("<Footer />");
+    expect(footer).toMatch(/<Link\s+href="\/privacy-policy\/"[^>]*>\s*Privacy Policy\s*<\/Link>/);
   });
 });

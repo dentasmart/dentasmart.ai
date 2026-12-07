@@ -55,7 +55,7 @@ describe("injectMetaTags", () => {
       ["/team", "Meet the DentaSmart Team and Advisors | DentaSmart"],
       ["/pricing", "DentaSmart Pricing | Free Quick Check, Full Quick Check & Complete Care | DentaSmart"],
       ["/features", "DentaSmart Features | Oral Health Reports and Tracking | DentaSmart"],
-      ["/how-it-works", "How DentaSmart Works | Your Personal AI Dentist in 4 Steps | DentaSmart"],
+      ["/how-it-works", "How DentaSmart Works | Your Personal AI Dentist in 3 Steps | DentaSmart"],
       ["/oral-health-hub", "Oral Health Hub: Conditions, Symptoms & Guides | DentaSmart"],
     ] as const;
 
@@ -206,7 +206,7 @@ describe("resolveMetaTags", () => {
     const meta = await resolveMetaTags("/features");
     expect(meta).not.toBeNull();
     expect(meta!.title).toContain("Features");
-    expect(meta!.description).toBe("Explore dentist-reviewed reports from mouth photos and X-rays, treatment considerations, Oral Health Score tracking, records, and conversations with Dr. Din AI.");
+    expect(meta!.description).toBe("Explore your Personal AI Dentist: dentist-reviewed photo and supported X-ray analysis, treatment considerations, timelines, risk, scores, and Dr. Din AI.");
   });
 
   it("returns meta for /pricing", async () => {
@@ -229,15 +229,15 @@ describe("resolveMetaTags", () => {
     const expected = [
       ["/", "Analyze mouth photos and supported X-rays, read dentist-reviewed reports, and track your Oral Health Score. Free Quick Check is unlimited. Better Teeth. Lower Costs"],
       ["/pricing", "Compare unlimited Free Quick Check, Full Quick Check for $19.99 per case, Treatment Plan Review for $29.99 per case, and annual Complete Care plans."],
-      ["/download", "Download DentaSmart on iOS and Android for unlimited Free Quick Checks with mouth photos or supported X-rays. Read dentist-reviewed findings; free X-ray findings are limited."],
-      ["/free-ai-teeth-scanner", "Start an unlimited Free Quick Check with mouth photos, no X-ray required. Read dentist-reviewed findings and an Oral Health Score. Free X-ray findings are limited."],
-      ["/instant-scan", "Analyze mouth photos and supported X-rays with DentaSmart Quick Check. Read dentist-reviewed findings and an Oral Health Score based on assessable areas."],
-      ["/features", "Explore dentist-reviewed reports from mouth photos and X-rays, treatment considerations, Oral Health Score tracking, records, and conversations with Dr. Din AI."],
-      ["/how-it-works", "See how DentaSmart analyzes mouth photos, X-rays, symptoms, and records, with licensed dentist review before reports are delivered."],
-      ["/employers", "Explore dentist-reviewed oral health reports, record tracking, and Dr. Din AI for employees. Employer pricing, eligibility, and pilot measures are confirmed during discovery."],
-      ["/faqs", "Find answers to frequently asked questions about DentaSmart, including how AI analysis works, pricing, privacy, and app availability."],
-      ["/compare/dentasmart-vs-chatgpt-dental", "Compare DentaSmart's dental analysis, dentist-reviewed and approved reports, records, pricing, and Dr. Din AI conversations with a general AI chatbot."],
-      ["/vs/dental-com", "Compare verified DentaSmart analysis and report facts with questions for checking Dental.com SmartScan's current inputs, reports, pricing, and availability."],
+      ["/download", "Download DentaSmart, your Personal AI Dentist for iOS and Android. Unlimited Free Quick Checks; full eligible X-ray findings need a paid upgrade."],
+      ["/free-ai-teeth-scanner", "Meet your Personal AI Dentist. Start unlimited Free Quick Checks with a mouth photo or supported X-ray. Dentist-approved reports; free X-ray findings are limited."],
+      ["/instant-scan", "Analyze mouth photos or supported X-rays with DentaSmart, your Personal AI Dentist. Get dentist-reviewed findings and an Oral Health Score based on assessed areas."],
+      ["/features", "Explore your Personal AI Dentist: dentist-reviewed photo and supported X-ray analysis, treatment considerations, timelines, risk, scores, and Dr. Din AI."],
+      ["/how-it-works", "Meet your Personal AI Dentist: mouth-photo or supported X-ray analysis, dentist-reviewed reports, Oral Health Score history, and answers from Dr. Din."],
+      ["/employers", "Explore DentaSmart's Personal AI Dentist for employees: mouth-photo and supported X-ray analysis, dentist-reviewed reports, oral health history, and Dr. Din. Employer terms are confirmed during discovery."],
+      ["/faqs", "Answers about DentaSmart, your Personal AI Dentist: photo and supported X-ray analysis, dentist-reviewed reports, Dr. Din, pricing, privacy, and iOS and Android apps."],
+      ["/compare/dentasmart-vs-chatgpt-dental", "Compare DentaSmart, your Personal AI Dentist, with ChatGPT: submitted image analysis, dentist-reviewed and approved reports, records, pricing, and Dr. Din."],
+      ["/vs/dental-com", "Compare DentaSmart, your Personal AI Dentist, with Dental.com SmartScan. Check image inputs, dentist-reviewed reports, prices, privacy, and care limits."],
     ] as const;
 
     const corePages: Record<string, string> = { "/": "Home", "/pricing": "Pricing", "/download": "Download", "/free-ai-teeth-scanner": "FreeAiTeethScanner", "/instant-scan": "InstantScan", "/features": "Features", "/how-it-works": "HowItWorks", "/employers": "Employers", "/faqs": "FAQs" };
@@ -255,7 +255,7 @@ describe("resolveMetaTags", () => {
     const meta = await resolveMetaTags("/compare/dentasmart-vs-dental-insurance/");
     expect(meta).toMatchObject({
       title: "DentaSmart vs Dental Insurance | Different Purposes",
-      description: "Compare DentaSmart's dental analysis, reports, and records with dental insurance's coverage role. DentaSmart is not dental insurance.",
+      description: "Compare DentaSmart, your Personal AI Dentist for image analysis, reports, and history, with dental insurance's payment role. DentaSmart is not insurance.",
       canonical: "https://dentasmart.ai/compare/dentasmart-vs-dental-insurance/",
     });
   });

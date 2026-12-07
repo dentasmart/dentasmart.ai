@@ -8,21 +8,21 @@ const pathways = [
   {
     icon: Camera,
     title: "Start with a Quick Check",
-    description: "Analyze submitted mouth photos or supported dental X-rays and review findings and an Oral Health Score based on the areas assessed.",
+    description: "Submit at least one valid mouth photo or supported dental X-ray for analysis and an Oral Health Score based on the areas assessed. Free Quick Check is unlimited, with limited X-ray findings. Full eligible X-ray findings require a paid plan.",
     link: "/pricing/#quick-check",
     label: "Explore Quick Check",
   },
   {
     icon: FileSearch,
-    title: "Organize a Treatment-Plan Review",
-    description: "Use Treatment Plan Review to understand a dentist-provided plan, treatment considerations, priorities, possible timelines, and questions to discuss.",
+    title: "Choose Treatment Plan Review",
+    description: "Explore treatment considerations, suggested timelines, and risk assessment based on the information you submit. At least one valid mouth photo or supported X-ray is required. A dentist's plan or quote is optional and is not enough on its own. Discuss the report with your treating dentist.",
     link: "/pricing/#treatment-plan-review",
     label: "Explore Treatment Plan Review",
   },
   {
     icon: History,
     title: "Keep Records Together",
-    description: "Use Complete Care for ongoing reports, monitoring tools, reminders, and separate family profiles when needed.",
+    description: "With an active Complete Care membership, track Oral Health Scores and reports from your submitted assessments, keep your dental history, and get reminders. Ask Dr. Din about your records; its AI answers are not individually dentist-reviewed. Complete Care Family keeps each person's records separate.",
     link: "/pricing/#complete-care",
     label: "Explore Complete Care",
   },
@@ -33,7 +33,7 @@ export default function Stories() {
     <div className="min-h-screen flex flex-col bg-background font-sans text-black selection:bg-primary/20">
       <SEO
         title="Ways to Use DentaSmart"
-        description="Explore practical DentaSmart pathways for a one-time Quick Check, a Treatment Plan Review, or Complete Care."
+        description="Find the right DentaSmart Personal AI Dentist service: Quick Check, Treatment Plan Review, or Complete Care."
         canonical="https://dentasmart.ai/stories"
       />
       <Navigation />
@@ -43,10 +43,10 @@ export default function Stories() {
           <div className="container mx-auto max-w-4xl px-4 text-center">
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-action">Choose by situation</p>
             <h1 className="mb-6 text-4xl font-normal tracking-tight text-black md:text-6xl">
-              Find the DentaSmart path that fits your question
+              Find the DentaSmart service for you
             </h1>
             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-stone-700 md:text-xl">
-              These are product-use examples, not customer testimonials. DentaSmart reports are reviewed and approved by licensed dentists before delivery. The app does not replace an in-person dental examination.
+              DentaSmart is your Personal AI Dentist for mouth concerns, treatment questions, and ongoing care. These are product-use examples, not customer testimonials. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Reports do not replace an in-person dental examination; your treating dentist determines your care. For urgent or worsening symptoms, seek prompt in-person care, or emergency care for severe symptoms. Do not wait for an app report.
             </p>
           </div>
         </section>

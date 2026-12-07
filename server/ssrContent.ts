@@ -19,7 +19,7 @@ import { staticRoutes } from "../shared/routes";
 import { oralHealthHubResourceGroups } from "../shared/oralHealthHub";
 import { brand } from "../shared/facts";
 import { US_PAGE_CONTENT } from "../shared/usPageContent";
-import { US_PARTNER_GROUPS } from "../shared/usPartnerPages";
+import { isUsCustomerPath, US_CUSTOMER_GROUPS, US_PARTNER_GROUPS } from "../shared/usPartnerPages";
 import {
   getUsPage,
   isUsBenefitsPath,
@@ -63,7 +63,9 @@ function generateUsPageContent(path: string): string | null {
   if (!content) return null;
 
   const isJoin = page.path === "/us/join";
-  const isPartner = page.path === "/us/partners" || page.path.startsWith("/us/partners/");
+  const isCustomer = isUsCustomerPath(page.path);
+  const isPartner = !isCustomer && (page.path === "/us/partners" || page.path.startsWith("/us/partners/"));
+  const isAudience = isCustomer || isPartner;
   const isCalculator = page.path === "/us/compare-dental-costs";
   const showBenefits = ["/us", "/us/benefit-plan", "/us/how-it-works", "/us/join"].includes(page.path);
   const showPrices = page.path === "/us/pricing" || page.path === "/us/benefit-plan" || isJoin;
@@ -100,19 +102,19 @@ function generateUsPageContent(path: string): string | null {
     <a href="${escapeHtmlText(US_BENEFITS_LOGIN_URL)}">Continue to login</a>
   </section>` : "";
 
-  const partnerGroups = US_PARTNER_GROUPS.filter(group => page.path === "/us/partners" || page.path === group.href.replace(/\/$/, ""));
-  const partnerContent = isPartner ? `
+  const partnerGroups = (isCustomer ? US_CUSTOMER_GROUPS : US_PARTNER_GROUPS).filter(group => page.path === "/us/partners" || page.path === group.href.replace(/\/$/, ""));
+  const partnerContent = isAudience ? `
     ${partnerGroups.map(group => `<section><h2><a href="${escapeHtmlText(group.href)}">${escapeHtmlText(group.title)}</a></h2><p>${escapeHtmlText(group.description)}</p><nav>${group.items.map(item => `<section><h3><a href="${escapeHtmlText(item.href)}">${escapeHtmlText(item.title)}</a></h3><p>${escapeHtmlText(item.description)}</p></section>`).join("")}</nav></section>`).join("")}
     ${(content.sections || []).map(section => `<section><h2>${escapeHtmlText(section.title)}</h2><p>${escapeHtmlText(section.text)}</p></section>`).join("")}
-    <section id="partner-discussion"><h2>Discuss a partnership</h2><p>Tell us your organization type, locations, current benefit or care model, and the use case you want to explore. Scope costs, responsibilities, consent and operational checks before rollout.</p><a href="mailto:support@dentasmart.ai?subject=DentaSmart%20partnership%20discussion">Email the DentaSmart team</a><p>Opens your email app only. No submission form. Do not email patient names, records, images or health information.</p><p>A discussion does not activate a partnership, enroll members or join a clinic to the discount network.</p></section>` : "";
-  const calculatorContent = isCalculator ? `<section id="cost-calculator"><h2>Dental insurance and membership cost comparison</h2><p>Enable JavaScript to use the local calculator. Compare individual or family costs, or employer, employee and combined costs. Preloaded insurance designs and fee schedules are dated historical examples, not live quotes.</p><p>Insurance cost includes full annual premiums plus the patient treatment estimate after modeled policy terms. Benefits Plan cost includes annual membership plus dentist bills at the selected fee assumptions for the same people and care. Check deductibles, waiting periods, insurer payment limits, fee assumptions and current policy overrides.</p><p>Individual: $150 paid annually or $15/month for 12 payments ($180 total). Family: $300 paid annually or $30/month for 12 payments ($360 total), up to four total people. More than four needs a verified full-family quote. Monthly billing is a 12-month commitment. Treatment is separate.</p><p>Employer planning supports no benefit, purchased insurance and self-funded paid claims plus administration. Five-year estimates use editable cost-growth assumptions. The base case assumes 0% AI care reduction; optional sensitivity is an unproven planning assumption, not a promised outcome.</p><p>Local save, autosave, JSON import and export, CSV, PDF and optional fragment share links are available in the interactive tool. Answers are not submitted to an API. A share link contains readable scenario assumptions; do not enter personal or patient information. No coverage decision, enrollment, payment or verified provider lookup occurs.</p><p>State selection does not verify enrollment eligibility. The Benefits Plan is unavailable in Vermont, Utah and Washington or outside the U.S. Confirm participation and written fees before deciding.</p><a href="/us/join/">Compare Benefits Plan choices</a><a href="/us/partners/">Discuss an organization proposal</a></section>` : "";
-  const calculatorLink = ["/us/pricing", "/us/dental-discount-plan-vs-insurance"].includes(page.path) || isPartner ? `<section><h2>Compare dental insurance and membership costs</h2><p>Compare premiums, membership and dentist bills for the same people and care. Review dated examples or your policy, one-year and five-year estimates, and separate employer and member costs. Confirm actual terms and office fees; no guaranteed savings or coverage decision.</p><a href="/us/compare-dental-costs/">Use the dental cost calculator</a></section>` : "";
+    <section id="${isCustomer ? "business-discussion" : "partner-discussion"}"><h2>${isCustomer ? "Discuss your group’s needs" : "Discuss a partnership"}</h2><p>Tell us your organization type, locations, current benefit or care model, and the use case you want to explore. Scope costs, responsibilities, consent and operational checks before rollout.</p><a href="${isCustomer ? "mailto:support@dentasmart.ai?subject=DentaSmart%20business%20benefits%20discussion" : "mailto:support@dentasmart.ai?subject=DentaSmart%20partnership%20discussion"}">Email the DentaSmart team</a><p>Opens your email app only. No submission form. Do not email patient names, records, images or health information.</p><p>${isCustomer ? "A discussion does not enroll members or start an employee or member offering. Payment, enrollment and support arrangements need confirmation before rollout." : "A discussion does not activate a partnership, enroll members or join a clinic to the discount network."}</p><a href="${isCustomer ? US_CUSTOMER_GROUPS[0].href : "/us/partners/"}">${isCustomer ? "See business and organization options" : "See all partner routes"}</a></section>` : "";
+  const calculatorContent = isCalculator ? `<section id="cost-calculator"><h2>Dental insurance and membership cost comparison</h2><p>Enable JavaScript to use the local calculator. Compare individual or family costs, or employer, employee and combined costs. Preloaded insurance designs and fee schedules are dated historical examples, not live quotes.</p><p>Insurance cost includes full annual premiums plus the patient treatment estimate after modeled policy terms. Benefits Plan cost includes annual membership plus dentist bills at the selected fee assumptions for the same people and care. Check deductibles, waiting periods, insurer payment limits, fee assumptions and current policy overrides.</p><p>Individual: $150 paid annually or $15/month for 12 payments ($180 total). Family: $300 paid annually or $30/month for 12 payments ($360 total), up to four total people. More than four needs a verified full-family quote. Monthly billing is a 12-month commitment. Treatment is separate.</p><p>Employer planning supports no benefit, purchased insurance and self-funded paid claims plus administration. Five-year estimates use editable cost-growth assumptions. The base case assumes 0% AI care reduction; optional sensitivity is an unproven planning assumption, not a promised outcome.</p><p>Local save, autosave, JSON import and export, CSV, PDF and optional fragment share links are available in the interactive tool. Answers are not submitted to an API. A share link contains readable scenario assumptions; do not enter personal or patient information. No coverage decision, enrollment, payment or verified provider lookup occurs.</p><p>State selection does not verify enrollment eligibility. The Benefits Plan is unavailable in Vermont, Utah and Washington or outside the U.S. Confirm participation and written fees before deciding.</p><a href="/us/join/">Compare Benefits Plan choices</a><a href="/us/partners/businesses-organizations/">Discuss an organization proposal</a></section>` : "";
+  const calculatorLink = ["/us/pricing", "/us/dental-discount-plan-vs-insurance"].includes(page.path) || isAudience ? `<section><h2>Compare dental insurance and membership costs</h2><p>Compare premiums, membership and dentist bills for the same people and care. Review dated examples or your policy, one-year and five-year estimates, and separate employer and member costs. Confirm actual terms and office fees; no guaranteed savings or coverage decision.</p><a href="/us/compare-dental-costs/">Use the dental cost calculator</a></section>` : "";
   const insuranceComparison = page.path === "/us/dental-discount-plan-vs-insurance" || isCalculator ? `
   <section><h2>What insurance and membership pay for</h2><p>Dental insurance may pay for eligible covered care under the policy. Premiums, deductibles, covered services, annual limits and your share of treatment costs depend on that policy.</p><p>${escapeHtmlText(US_BENEFIT_NAME)} provides app reports and access to discounted fees at participating dentists. Members pay treatment costs directly; membership does not pay claims or reimburse treatment. Compare quotes for the same care. Discounts may not combine with insurance, and membership price alone is not a reason to cancel a policy.</p></section>` : "";
 
   return `
 <article>
-  <p>${escapeHtmlText(brand.productName)} · ${escapeHtmlText(brand.tagline)}</p>
+  <p>${page.path === "/us" ? "DentaSmart · Dental Benefits Plan" : `${escapeHtmlText(brand.productName)} · ${escapeHtmlText(brand.tagline)}`}</p>
   <h1>${escapeHtmlText(page.heading)}</h1>
   <p>${escapeHtmlText(page.intro)}</p>
   <section><h2>${escapeHtmlText(content.answerTitle)}</h2><p>${escapeHtmlText(content.answer)}</p></section>
@@ -128,7 +130,7 @@ function generateUsPageContent(path: string): string | null {
   ${insuranceComparison}
   ${faqContent}
   <section><h2>${escapeHtmlText(content.payoffTitle)}</h2><p>${escapeHtmlText(content.payoff)}</p></section>
-  ${!isJoin && !isPartner && !isCalculator ? `<section aria-label="Buy Benefits Plan">
+  ${!isJoin && !isAudience && !isCalculator ? `<section aria-label="Buy Benefits Plan">
     <a href="${escapeHtmlText(US_BENEFITS_LOGIN_URL)}">Buy Benefits Plan</a>
   </section>` : ""}
   <p>The U.S. ${escapeHtmlText(US_BENEFIT_NAME)} bundles Complete Care app benefits with access to participating dentists’ discounted fees. The standalone Personal AI Dentist app is available internationally without the dental discount network.</p>
@@ -136,8 +138,9 @@ function generateUsPageContent(path: string): string | null {
     <a href="/us/benefit-plan/">${escapeHtmlText(US_BENEFIT_NAME)}</a> |
     <a href="/us/pricing/">U.S. pricing</a> |
     <a href="/us/faqs/">U.S. FAQs</a> |
-    <a href="/">Personal AI Dentist</a> |
+    <a href="/?view=app">Personal AI Dentist</a> |
     <a href="/us/download/">App download</a> |
+    <a href="/us/partners/businesses-organizations/">For businesses</a> |
     <a href="/us/partners/">Partners</a> |
     <a href="/us/compare-dental-costs/">Dental cost calculator</a>
   </nav>
@@ -174,7 +177,7 @@ function generateHomepageContent(): string {
   <h1>Better Teeth. Lower Costs</h1>
   <p>DentaSmart, your Personal AI Dentist, analyzes supported mouth photos, dental X-rays, symptoms, and records to help you understand your oral health.</p>
   <h2>How DentaSmart Works</h2>
-  <p>Submit your information to review report findings. Reports may include treatment considerations, priorities, and possible timelines based on the assessment and available information. Every generated report is reviewed and approved by licensed dentists before delivery.</p>
+  <p>Submit mouth photos or supported X-rays for detailed analysis. Reports can include image-linked findings, treatment considerations, suggested timelines, risk assessments and an Oral Health Score, based on your service and submitted information. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Talk to Dr. Din about the details and your saved oral health history.</p>
   <h2>Why People Choose DentaSmart</h2>
   <ul>
     <li>Analysis of supported mouth photos and dental X-rays</li>
@@ -390,30 +393,28 @@ function generateStaticPageContent(path: string): string | null {
   const pages: Record<string, string> = {
     "/how-it-works": `
 <article>
-  <h1>Understand your oral health in 4 steps.</h1>
-  <p>DentaSmart analyzes supported mouth photos, dental X-rays, symptoms, and records to explain oral health findings and treatment considerations.</p>
+  <h1>Understand your oral health in 3 steps.</h1>
+  <p>Your Personal AI Dentist analyzes mouth photos and supported X-rays. See findings, treatment considerations, suggested timelines, risk assessments and an Oral Health Score, depending on your service and submitted information.</p>
   <h2>Step 1: Add Your Information</h2>
-  <p>Add the supported photos, X-rays, symptoms, or treatment documents needed for the service you choose.</p>
-  <h2>Step 2: Analysis and Dentist Review</h2>
-  <p>DentaSmart analyzes the submitted information. Every generated report is reviewed and approved by licensed dentists before delivery.</p>
-  <h2>Step 3: Review Your Report</h2>
-  <p>Review findings and, where supported by the assessment and available information, treatment considerations, priorities, and possible timelines. Scores and risk summaries, when included, reflect what could be assessed.</p>
-  <h2>Step 4: Talk with Dr. Din AI and Track Your History</h2>
-  <p>Ask Dr. Din AI about your report, findings, and dental history. Keep reports and dentist-visit records organized to track changes over time.</p>
+  <p>Add at least one valid mouth photo or supported X-ray. Either or both are accepted. Add history, symptoms and an optional treatment plan or quote as relevant to your service.</p>
+  <h2>Step 2: Receive Your Dentist-Reviewed Report</h2>
+  <p>DentaSmart analyzes your submission. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Review your findings, score and the treatment insights included with your service.</p>
+  <h2>Step 3: Talk to Dr. Din and Track Your History</h2>
+  <p>Talk to Dr. Din about your report, findings and saved history. Keep reports and scores together to track changes over time. Individual chat answers are AI-generated and are not individually reviewed by dentists.</p>
   <p><a href="/download">Download DentaSmart</a> | <a href="/features">See All Features</a> | <a href="/pricing">View Pricing</a></p>
 </article>`,
     "/features": `
 <article>
   <h1>Everything you need to understand your oral health.</h1>
-  <p>DentaSmart analyzes supported mouth photos, dental X-rays, symptoms, and records. Every generated report is reviewed and approved by licensed dentists before delivery.</p>
+  <p>Your Personal AI Dentist analyzes mouth photos, supported dental X-rays and records. Reports can include detailed findings, treatment considerations, suggested timelines, risk assessments and an Oral Health Score, depending on your service and submitted information. Every AI-generated report is reviewed and approved by licensed dentists before delivery.</p>
   <h2>Photo and X-Ray Analysis</h2>
   <p>Upload supported mouth photos or dental X-rays to review findings and treatment considerations based on the available information. Free X-ray results show a reduced subset of eligible findings; Full Quick Check unlocks full eligible X-ray insights for one case.</p>
   <h2>Oral Health Score</h2>
-  <p>Review a 0-100 summary based only on areas assessed from the available information and track changes over time. Quick Check and Complete Oral Health Checkup have separate score histories.</p>
+  <p>Review a 0-100 summary based only on assessed areas. Quick Check, Complete Oral Health Checkup and Treatment Plan Review contribute to one shared chronological score history. Home shows the latest completed assessment's score.</p>
   <h2>Dr. Din AI Conversations</h2>
-  <p>Ask Dr. Din AI about your reports, scores, findings, treatment explanations, dental history, and records.</p>
+  <p>Talk to Dr. Din about reports, scores, findings, treatment considerations and saved dental history. Individual chat answers are AI-generated and are not individually reviewed by dentists.</p>
   <h2>Treatment Plan Review</h2>
-  <p>Submit a dentist-provided plan, quote, and supporting records to understand treatment considerations, priorities, possible alternatives and timelines, and risk if delayed, where supported by the assessment and available information.</p>
+  <p>Add at least one valid mouth photo or supported X-ray. A treatment plan or quote is optional and is not enough on its own. Review treatment considerations, possible alternatives, priorities, suggested timelines and risks if delayed, where supported by the assessment and available information.</p>
   <h2>Family Profiles</h2>
   <p>Complete Care Family covers up to 4 total members, including the primary user. Review current included features before purchase.</p>
   <p><a href="/download">Download DentaSmart</a> | <a href="/pricing">View Pricing</a> | <a href="/how-it-works">How It Works</a></p>
@@ -425,9 +426,9 @@ function generateStaticPageContent(path: string): string | null {
   <h2>Free Quick Check</h2>
   <p>Free Quick Check accepts supported mouth photos, supported X-rays, or both. Mouth photos do not require an X-ray. Free X-ray results show a reduced subset of eligible finding data.</p>
   <h2>Full Quick Check - $19.99 per case</h2>
-  <p>A one-time service with full eligible X-ray insights for one supported case. A licensed dentist must interpret X-rays for diagnosis and treatment decisions.</p>
+  <p>A one-time service with full eligible X-ray insights for one supported case. Discuss findings and treatment decisions with your treating dentist; the report does not replace an in-person examination.</p>
   <h2>Treatment Plan Review - $29.99 per case</h2>
-  <p>A $29.99 review for one dentist-provided treatment-plan case, with findings, treatment considerations, priorities, and possible alternatives based on submitted records and available information.</p>
+  <p>A $29.99 review for one case, with findings, treatment considerations, suggested timelines, risk assessments and possible alternatives based on submitted information. At least one valid mouth photo or supported X-ray is required; a treatment plan or quote is optional and is not enough on its own.</p>
   <h2>Complete Care  -  $74.99/year (Individual) or $149.99/year (Family)</h2>
   <p>Complete Care is $74.99/year for one person or $149.99/year for up to 4 total members, including the primary user. Additional members are $19.99/year after the included four. Review current plan details before purchase.</p>
   <p><a href="/download">Download DentaSmart</a> | <a href="/features">See All Features</a> | <a href="/how-it-works">How It Works</a></p>
@@ -455,9 +456,11 @@ function generateStaticPageContent(path: string): string | null {
   <h1>DentaSmart FAQs: Common Questions Answered</h1>
   <p>Find answers to frequently asked questions about DentaSmart, including analysis, dentist-reviewed and approved reports, pricing, privacy, and iOS and Android availability.</p>
   <h2>How does DentaSmart work?</h2>
-  <p>Add supported mouth photos, dental X-rays, symptoms, or records for your selected service. Review findings, treatment considerations, and priorities based on the available information. An Oral Health Score, when included, summarizes only assessed areas. Every generated report is reviewed and approved by licensed dentists before delivery.</p>
-  <h2>Is DentaSmart a replacement for a dentist?</h2>
-  <p>No. DentaSmart helps you understand submitted dental information and discuss your reports and history with Dr. Din AI. Always consult a licensed dentist for diagnosis and treatment.</p>
+  <p>Add at least one valid mouth photo or supported X-ray for your selected assessment. Reports can include findings, treatment considerations, suggested timelines, risk assessments and an Oral Health Score, depending on your service and information. Every AI-generated report is reviewed and approved by licensed dentists before delivery.</p>
+  <h2>What can I discuss with Dr. Din?</h2>
+  <p>Talk to Dr. Din about reports, findings, treatment considerations and your saved oral health history. Individual chat answers are AI-generated and are not individually reviewed by dentists. An in-person dentist examines you and determines treatment.</p>
+  <h2>What should I do in an emergency?</h2>
+  <p>For a dental emergency, get urgent in-person care. If you have trouble breathing or swallowing, go to a hospital emergency department immediately.</p>
   <h2>How much does DentaSmart cost?</h2>
   <p>Free Quick Check is unlimited, with a reduced subset of eligible X-ray findings shown. Full Quick Check is $19.99 per case and unlocks full eligible X-ray insights. Treatment Plan Review is $29.99 per case. Complete Care is $74.99/year for individuals or $149.99/year for families of up to 4 total members, including the primary user. Additional family members are $19.99/year after the included four.</p>
   <p><a href="/download">Download DentaSmart</a> | <a href="/pricing">View Pricing</a> | <a href="/features">See All Features</a></p>
@@ -497,9 +500,11 @@ function generateStaticPageContent(path: string): string | null {
     "/ai-use-disclosure": `
 <article>
   <h1>AI Use Disclosure</h1>
-  <p>DentaSmart uses AI in parts of its product and may use AI tools to assist with editorial drafting. AI assistance does not itself constitute clinical review.</p>
-  <h2>Educational boundary</h2>
-  <p>DentaSmart website content is educational and does not replace diagnosis or treatment by a licensed professional. AI-generated blog content is saved as a draft and is not automatically published.</p>
+  <p>Your Personal AI Dentist uses AI for mouth-photo and supported X-ray analysis. Reports can include findings, treatment considerations, suggested timelines, risk assessments and an Oral Health Score, depending on the service and available information. Licensed dentists review and approve every AI-generated assessment report before delivery.</p>
+  <h2>Talk to Dr. Din</h2>
+  <p>Talk to Dr. Din about your reports and saved oral health history. Individual chat answers are AI-generated and are not individually reviewed by dentists. The app does not replace an in-person dental examination or hands-on treatment.</p>
+  <h2>Editorial use</h2>
+  <p>Website articles provide general oral health information and do not replace diagnosis or treatment by a licensed professional. AI-generated blog content is saved as a draft and is not automatically published. Editorial AI assistance does not itself constitute clinical review.</p>
   <p><a href="/editorial-policy">Editorial Policy</a> | <a href="/product-facts">Product Facts</a></p>
 </article>`,
     "/product-facts": `
@@ -508,7 +513,7 @@ function generateStaticPageContent(path: string): string | null {
   <p>DentaSmart is available on iOS and Android. Free Quick Check is unlimited and accepts supported mouth photos, supported X-rays, or both. Mouth photos do not require an X-ray. Free X-ray results show a reduced subset of eligible finding data; Full Quick Check unlocks full eligible X-ray insights for one case. Full Quick Check, Treatment Plan Review, and Complete Care are paid services.</p>
   <h2>Verified pricing</h2>
   <ul><li>Free Quick Check: $0, unlimited checks</li><li>Full Quick Check: $19.99 per case</li><li>Treatment Plan Review: $29.99 per case</li><li>Complete Care: $74.99/year individual or $149.99/year family, up to four total members including the primary user</li><li>Additional family members: $19.99/year after the included four total members</li></ul>
-  <p>DentaSmart analyzes submitted mouth photos, supported dental X-rays, symptoms, and records to explain findings. Reports may include an Oral Health Score, risk summaries, treatment considerations, priorities, and possible timelines based on the assessment and available information. Every generated report is reviewed and approved by licensed dentists before delivery. Ask Dr. Din AI about your reports, findings, and dental history. DentaSmart does not replace an in-person dental examination or hands-on treatment.</p>
+  <p>Your Personal AI Dentist analyzes submitted mouth photos, supported dental X-rays, symptoms and records. Reports can include an Oral Health Score, risk assessments, treatment considerations, priorities and suggested timelines, based on your service and submitted information. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Talk to Dr. Din about reports, findings and saved history. Individual chat answers are AI-generated and are not individually reviewed by dentists. DentaSmart does not replace an in-person dental examination or hands-on treatment.</p>
   <p><a href="/pricing">View Pricing</a> | <a href="/download">Download DentaSmart</a> | <a href="/features">See Features</a></p>
 </article>`,
     "/instant-scan": `

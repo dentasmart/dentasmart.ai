@@ -32,61 +32,61 @@ const compareData: Record<string, CompareData> = {
   "dentasmart-vs-chatgpt-dental": {
     title: "DentaSmart vs ChatGPT for Dental Questions",
     metaTitle: "DentaSmart vs ChatGPT for Dental Questions | Comparison Guide",
-    metaDescription: "Compare DentaSmart's dental analysis, dentist-reviewed and approved reports, records, pricing, and Dr. Din AI conversations with a general AI chatbot.",
+    metaDescription: "Compare DentaSmart, your Personal AI Dentist, with ChatGPT: mouth-photo and supported X-ray analysis, dentist-reviewed reports, history, and Dr. Din.",
     heroHeading: "DentaSmart vs ChatGPT",
-    heroSubheading: "Compare a general AI chatbot with DentaSmart's mouth-photo and supported X-ray analysis, reports, and oral health tracking.",
+    heroSubheading: "If dental questions leave you unsure, compare a general AI chatbot with DentaSmart, your Personal AI Dentist for mouth-photo or supported X-ray analysis.",
     competitor: "ChatGPT",
     competitorDesc: "General-purpose AI chatbot. Verify its current image, memory, privacy, and pricing features directly with the provider.",
-    dentasmartDesc: "Analysis of submitted mouth photos and supported X-rays, with plain-language findings and priorities. Licensed dentists review and approve reports before delivery.",
+    dentasmartDesc: "Your Personal AI Dentist for submitted mouth photos or supported X-rays. Every AI-generated report is reviewed and approved by licensed dentists before delivery.",
     rows: [
-      { feature: "Analyzes your dental photos", dentasmart: "Yes, AI image analysis", competitor: "No image analysis", dentasmartWins: true },
-      { feature: "Reads dental X-rays", dentasmart: "Yes, trained on dental X-rays", competitor: "Cannot process X-rays", dentasmartWins: true },
-      { feature: "Personalized oral health score", dentasmart: "Yes, 0-100 score", competitor: "No scoring system", dentasmartWins: true },
-      { feature: "Cost context", dentasmart: "Available for supported information; not a provider quote", competitor: "Verify current feature", dentasmartWins: true },
-      { feature: "Tracks progress over time", dentasmart: "Yes, historical tracking", competitor: "No memory between chats", dentasmartWins: true },
-      { feature: "General dental Q&A", dentasmart: "Yes, via Dr. Din, the AI oral health companion", competitor: "Yes, broad knowledge", dentasmartWins: false },
-      { feature: "Professional-care boundary", dentasmart: "Does not replace an in-person dental examination", competitor: "Verify current provider guidance", dentasmartWins: true },
+      { feature: "Mouth-photo analysis", dentasmart: "AI analysis of valid mouth photos; unlimited Free Quick Check", competitor: "Verify current image features", dentasmartWins: true },
+      { feature: "Supported X-ray analysis", dentasmart: "Reduced findings free; full eligible X-ray findings require paid access", competitor: "Verify current image features and limitations", dentasmartWins: true },
+      { feature: "Oral Health Score", dentasmart: "0–100 score based on areas the submitted images allow us to assess", competitor: "Verify current features", dentasmartWins: true },
+      { feature: "Risk and treatment guidance", dentasmart: "Risk assessment, treatment considerations and suggested timelines, depending on the service and available information", competitor: "Verify current features and limitations", dentasmartWins: true },
+      { feature: "Oral health history", dentasmart: "Scores, reports and records from completed checks and saved visits", competitor: "Verify current memory and record features", dentasmartWins: true },
+      { feature: "Dental questions", dentasmart: "Dr. Din gives AI answers using available reports and history; replies are not individually dentist-reviewed", competitor: "General AI answers; verify current features", dentasmartWins: false },
+      { feature: "Report review", dentasmart: "Every AI-generated report is reviewed and approved by licensed dentists before delivery", competitor: "Verify current provider guidance", dentasmartWins: true },
     ],
-    verdict: "Use a general chatbot for broad explanations. Use DentaSmart to analyze submitted oral health images, review findings and treatment considerations, and track records. Neither replaces an in-person dental examination or hands-on treatment.",
+    verdict: "Use a general chatbot for broad explanations. DentaSmart is available on iOS and Android for image-based assessments, reports and history, with access based on the service or plan. Each assessment needs at least one valid mouth photo or supported X-ray. For Treatment Plan Review, a plan or quote is optional and is not enough on its own. Discuss findings and suggested timing with your dentist; the app does not replace an in-person examination or treatment. For urgent or worsening symptoms, seek prompt dental or medical care instead of waiting for an app report.",
   },
   "dentasmart-vs-teledentistry": {
     title: "DentaSmart vs Teledentistry",
     metaTitle: "DentaSmart vs Teledentistry | Comparison Guide",
-    metaDescription: "Compare DentaSmart's dental analysis and dentist-reviewed and approved reports with virtual dental visits by clinician access, records, services, and pricing.",
+    metaDescription: "Compare DentaSmart, your Personal AI Dentist, with virtual dental visits: image analysis, dentist-reviewed reports, oral health history, services, and pricing.",
     heroHeading: "DentaSmart vs Teledentistry",
-    heroSubheading: "Compare app-based image analysis and reports with a remote appointment from a licensed dental professional.",
+    heroSubheading: "If getting to a dentist is difficult, compare DentaSmart, your Personal AI Dentist for iOS and Android, with a remote visit from a licensed dental professional.",
     competitor: "Teledentistry",
-    competitorDesc: "Video call with a licensed dentist who can visually assess your concerns and provide recommendations, but requires scheduling and fees per visit.",
-    dentasmartDesc: "Analysis of submitted mouth photos and supported X-rays, followed by a report reviewed and approved by licensed dentists before delivery. The app does not provide prescriptions or an in-person examination.",
+    competitorDesc: "Remote access to a licensed dental professional. Appointment types, image review, scheduling and fees vary by provider.",
+    dentasmartDesc: "Your Personal AI Dentist for submitted mouth photos or supported X-rays. Every AI-generated report is reviewed and approved by licensed dentists before delivery. The app does not provide prescriptions or an in-person examination.",
     rows: [
-      { feature: "Access model", dentasmart: "Use the app according to the selected service", competitor: "Appointment or provider access varies", dentasmartWins: true },
-      { feature: "No appointment needed", dentasmart: "Yes, upload anytime", competitor: "Requires scheduling", dentasmartWins: true },
+      { feature: "Access model", dentasmart: "Unlimited Free Quick Check; full eligible X-ray findings require paid access", competitor: "Appointment or provider access varies", dentasmartWins: true },
+      { feature: "Report review", dentasmart: "Every AI-generated report is reviewed and approved by licensed dentists before delivery", competitor: "Ask the provider what the visit includes", dentasmartWins: true },
       { feature: "Complete Care Individual", dentasmart: `${pricing.completeCareIndividual.priceFormatted}/year`, competitor: "Verify current provider price", dentasmartWins: true },
-      { feature: "Processing or appointment timing", dentasmart: "Varies by image quality and selected service", competitor: "Varies by provider", dentasmartWins: true },
-      { feature: "Image analysis", dentasmart: "AI-powered X-ray & photo analysis", competitor: "Visual assessment only", dentasmartWins: true },
-      { feature: "Diagnosis and prescriptions", dentasmart: "Image-based analysis and reports; no in-person examination or prescriptions", competitor: "Ask the licensed provider what is available", dentasmartWins: false },
-      { feature: "Progress tracking", dentasmart: "Yes, historical scores", competitor: "Varies by provider", dentasmartWins: true },
+      { feature: "Risk and treatment guidance", dentasmart: "Risk assessment, treatment considerations and suggested timelines, depending on the service and available information", competitor: "Ask the provider what is available", dentasmartWins: true },
+      { feature: "Image analysis", dentasmart: "AI analysis requiring at least one valid mouth photo or supported X-ray", competitor: "Image review varies by provider", dentasmartWins: true },
+      { feature: "Clinical care and prescriptions", dentasmart: "Image-based analysis and reports; no in-person examination or prescriptions", competitor: "Ask the licensed provider what is available", dentasmartWins: false },
+      { feature: "Oral health history", dentasmart: "Oral Health Score for assessable areas, past reports and saved visit records", competitor: "Varies by provider", dentasmartWins: true },
     ],
-    verdict: "DentaSmart helps you review image findings, treatment considerations, and oral health history between visits. An in-person dental examination and any needed tests remain part of determining care; prescriptions and hands-on treatment require a dental professional.",
+    verdict: "Use DentaSmart to review findings and prepare questions for your dentist. Dr. Din can explain available reports and history, with access based on your service or plan. Its answers are AI-generated and are not individually dentist-reviewed. For Treatment Plan Review, a plan or quote is optional; at least one valid mouth photo or supported X-ray is still required. An in-person dental examination and any needed tests remain part of determining care; prescriptions and hands-on treatment require a dental professional. For urgent or worsening symptoms, seek prompt dental or medical care instead of waiting for an app report.",
   },
   "dentasmart-vs-dental-insurance": {
     title: "DentaSmart vs Dental Insurance",
     metaTitle: "DentaSmart vs Dental Insurance | Different Purposes",
-    metaDescription: "Compare DentaSmart's dental analysis, reports, and records with dental insurance's coverage role. DentaSmart is not dental insurance.",
+    metaDescription: "Compare DentaSmart, your Personal AI Dentist for image analysis, reports, and history, with dental insurance's payment role. DentaSmart is not insurance.",
     heroHeading: "DentaSmart vs Dental Insurance",
-    heroSubheading: "DentaSmart and dental insurance serve different purposes. A dental plan may help pay for eligible services under its own terms. DentaSmart provides image analysis, reports, and oral health tracking, not insurance benefits. Neither replaces professional dental care, and neither is a universal replacement for the other.",
+    heroSubheading: "Dental costs can make the next step unclear. DentaSmart, your Personal AI Dentist, helps you review oral health information. Dental insurance may help pay for eligible services under its terms. They serve different needs; neither replaces professional care.",
     competitor: "Dental Insurance",
     competitorDesc: "Dental insurance may help pay for eligible dental services according to plan terms. Coverage features and cost-sharing can vary.",
-    dentasmartDesc: "Mouth-photo and supported X-ray analysis, treatment-plan review, and oral health tracking. Licensed dentists review and approve reports before delivery. DentaSmart is not insurance.",
+    dentasmartDesc: "Your Personal AI Dentist for submitted mouth photos or supported X-rays, Treatment Plan Review and oral health history. Every AI-generated report is reviewed and approved by licensed dentists before delivery. DentaSmart is not insurance.",
     rows: [
       { feature: "Purpose", dentasmart: "Image analysis, reports, treatment considerations, and oral health tracking", competitor: "May help pay for eligible dental services under plan terms" },
       { feature: "Insurance coverage", dentasmart: "No. DentaSmart is not insurance.", competitor: "Benefits and covered services depend on the plan" },
       { feature: "Dental claims", dentasmart: "Does not pay dental claims", competitor: "Plan payment depends on eligible services and plan terms" },
-                { feature: "Professional care", dentasmart: "Does not provide an in-person examination, prescriptions, or hands-on treatment", competitor: "Plan coverage does not replace professional diagnosis or treatment" },
-      { feature: "Availability", dentasmart: "Services are available directly to consumers", competitor: "May be available through employers, individual plans, or Marketplace options." },
+                { feature: "Professional care", dentasmart: "Does not provide an in-person examination, prescriptions, or hands-on treatment", competitor: "Plan coverage does not replace professional examination or treatment" },
+      { feature: "Availability", dentasmart: "Personal AI Dentist app available internationally on iOS and Android", competitor: "May be available through employers, individual plans, or Marketplace options." },
       { feature: "What to review", dentasmart: "Service scope, supported information, and what the service does not provide", competitor: "Premium, deductible, covered services, network rules, waiting periods, and out-of-pocket terms, if applicable" },
     ],
-    verdict: "DentaSmart is not dental insurance and does not replace professional care. Review insurance terms separately. Use DentaSmart to understand submitted images and treatment plans, review priorities, and keep oral health records together.",
+    verdict: "DentaSmart is not dental insurance and does not replace professional care. Review insurance terms separately. Use DentaSmart to review submitted images, treatment considerations and suggested timelines based on the service and available information, and keep oral health records together.",
   },
 };
 
@@ -155,7 +155,7 @@ export default function ComparePage() {
                 <div>
                   <h2 className="text-3xl font-medium text-black mb-4">What DentaSmart does</h2>
                   <p className="text-lg text-stone-600 font-light leading-relaxed">
-                    DentaSmart offers Free Quick Check, Full Quick Check, Treatment Plan Review, and Complete Care. Treatment Plan Review explains a dentist&apos;s recommendation, treatment considerations, and priorities. Licensed dentists review and approve reports before delivery. Complete Care Individual is {pricing.completeCareIndividual.priceFormatted}/year. DentaSmart is not insurance, does not pay dental claims, and does not provide an in-person examination, prescriptions, or hands-on treatment.
+                    DentaSmart offers Free Quick Check, Full Quick Check, Treatment Plan Review, and Complete Care. It analyzes submitted mouth photos or supported X-rays. Depending on the service and available information, reports cover findings, risk assessment, treatment considerations and suggested timelines. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Free Quick Check is unlimited; full eligible X-ray findings require paid access. Complete Care Individual is {pricing.completeCareIndividual.priceFormatted}/year. DentaSmart is not insurance, does not pay dental claims, and does not provide an in-person examination, prescriptions, or hands-on treatment.
                   </p>
                   <Link href="/product-facts/" className="inline-flex mt-4 text-primary font-medium hover:underline">
                     See DentaSmart product facts
@@ -197,13 +197,13 @@ export default function ComparePage() {
                 <div>
                   <h2 className="text-3xl font-medium text-black mb-4">What neither replaces</h2>
                   <p className="text-lg text-stone-600 font-light leading-relaxed">
-                    Dental insurance may help with eligible costs, but insurance itself does not replace diagnosis or treatment from a dental professional. DentaSmart also does not replace professional dental care.
+                    Dental insurance may help with eligible costs, but insurance itself does not replace examination or treatment from a dental professional. DentaSmart also does not replace professional dental care. For urgent or worsening symptoms, seek prompt dental or medical care instead of waiting for an app report.
                   </p>
                 </div>
                 <div>
                   <h2 className="text-3xl font-medium text-black mb-4">Can someone use both?</h2>
                   <p className="text-lg text-stone-600 font-light leading-relaxed">
-                    Some people may use DentaSmart and dental coverage for different needs. Whether coverage is useful depends on your plan, expected needs, budget, and circumstances. DentaSmart does not substitute for coverage or professional care.
+                    You can use DentaSmart to track your Oral Health Score and history and ask Dr. Din about available reports and records, with access based on your service or plan. Dr. Din gives AI answers that are not individually dentist-reviewed. Insurance serves a separate payment role. Whether coverage is useful depends on your plan, expected needs, budget, and circumstances.
                   </p>
                 </div>
               </div>
@@ -226,7 +226,7 @@ export default function ComparePage() {
                   <h3 className="text-xl font-medium text-black mb-4">Questions about DentaSmart</h3>
                   <ul className="space-y-3 text-stone-700 leading-relaxed list-disc pl-5">
                     <li>Which DentaSmart service fits the information you want to understand?</li>
-                    <li>What information, images, or records does that service use?</li>
+                    <li>Do you have at least one valid mouth photo or supported X-ray? Each assessment needs one or both. For Treatment Plan Review, a plan or quote is optional and is not enough on its own.</li>
                     <li>What does the service not provide?</li>
                   </ul>
                 </div>

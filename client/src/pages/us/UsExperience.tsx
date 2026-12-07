@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Smartphone } from "lucide-react";
 import { app } from "@shared/facts";
 import { US_PAGE_CONTENT } from "@shared/usPageContent";
-import { US_PARTNER_GROUPS } from "@shared/usPartnerPages";
+import { isUsCustomerPath, US_CUSTOMER_GROUPS, US_PARTNER_GROUPS } from "@shared/usPartnerPages";
 import UsCostComparison from "./UsCostComparison";
 import {
   getUsPage,
@@ -189,7 +189,7 @@ function HomeBody() {
   return <><section className="us-section us-wrap"><SectionHeading eyebrow="What you get" title="Understand your teeth and compare the dentist’s fee."><p>One U.S. membership brings app support and network access together. You can also choose Personal AI Dentist on its own.</p></SectionHeading><div className="us-topic-cards">
     <Link href="/us/benefit-plan/" className="us-card"><h3>DentaSmart Benefits Plan</h3><p>Personal AI Dentist plus the Nationwide Discounted Dental Network. See the included app benefits and how participating dentists’ discounted fees work.</p><span className="us-text-link">Explore Benefits Plan <ArrowRight size={16} aria-hidden="true" /></span></Link>
     <Link href="/us/affordable-dental-care/" className="us-card"><h3>Understand a treatment estimate</h3><p>Use Treatment Plan Review to understand submitted findings and treatment considerations before a conversation with your treating dentist.</p><span className="us-text-link">Make sense of proposed care <ArrowRight size={16} aria-hidden="true" /></span></Link>
-    <Link href={US_GLOBAL_APP_HREF} className="us-card"><Smartphone size={28} aria-hidden="true" /><h3>Explore Personal AI Dentist</h3><p>See the globally available app, or start Free Quick Check on iOS or Android. The standalone app has no dental discount network.</p><span className="us-text-link">Explore the app website <ArrowRight size={16} aria-hidden="true" /></span></Link></div></section>
+    <Link href={US_GLOBAL_APP_HREF} className="us-card"><Smartphone size={28} aria-hidden="true" /><h3>Personal AI Dentist</h3><p>See the globally available app, or start Free Quick Check on iOS or Android. The standalone app has no dental discount network.</p><span className="us-text-link">See Personal AI Dentist <ArrowRight size={16} aria-hidden="true" /></span></Link></div></section>
     <section className="us-band"><div className="us-wrap us-split"><SectionHeading title="See how the membership fits the care you need."><p>DentaSmart Benefits Plan includes active Complete Care digital benefits and access to the Nationwide Discounted Dental Network.</p><PlanCta supporting /></SectionHeading><div className="us-card"><SavingsNote /><p className="us-small us-spaced">Confirm the office’s participation, treatment availability and exact fee before booking.</p><Link className="us-text-link" href="/us/compare-dental-costs/">Compare dental costs <ArrowRight size={16} aria-hidden="true" /></Link><Link className="us-text-link" href="/us/dental-discount-plan-vs-insurance/">Benefits Plan vs. dental insurance <ArrowRight size={16} aria-hidden="true" /></Link></div></div></section></>;
 }
 
@@ -248,12 +248,13 @@ function CostComparisonLink() {
 }
 
 function PartnerBody({ content, path }: { content: PageContent; path: string }) {
-  const groups = US_PARTNER_GROUPS.filter(group => path === "/us/partners" || path === group.href.replace(/\/$/, ""));
+  const isCustomer = isUsCustomerPath(path);
+  const groups = (isCustomer ? US_CUSTOMER_GROUPS : US_PARTNER_GROUPS).filter(group => path === "/us/partners" || path === group.href.replace(/\/$/, ""));
   return <>
-    {groups.map(group => <section className="us-section us-wrap" key={group.href}><SectionHeading title={group.title}><p>{group.description}</p><Link className="us-text-link" href={group.href}>Explore this partnership group <ArrowRight size={16} aria-hidden="true" /></Link></SectionHeading><div className="us-partner-audiences">{group.items.map(item => <Link href={item.href} className="us-card" key={item.href}><h3>{item.title}</h3><p>{item.description}</p><span className="us-text-link">See when a partnership fits <ArrowRight size={16} aria-hidden="true" /></span></Link>)}</div></section>)}
+    {groups.map(group => <section className="us-section us-wrap" key={group.href}><SectionHeading title={group.title}><p>{group.description}</p><Link className="us-text-link" href={group.href}>{isCustomer ? "Explore your group’s options" : "Explore this partnership group"} <ArrowRight size={16} aria-hidden="true" /></Link></SectionHeading><div className="us-partner-audiences">{group.items.map(item => <Link href={item.href} className="us-card" key={item.href}><h3>{item.title}</h3><p>{item.description}</p><span className="us-text-link">{isCustomer ? "Explore dental support" : "See when a partnership fits"} <ArrowRight size={16} aria-hidden="true" /></span></Link>)}</div></section>)}
     {content.sections?.map((section) => <section key={section.title} className="us-section us-wrap us-split us-partner-module"><SectionHeading title={section.title} /><div className="us-prose"><p>{section.text}</p></div></section>)}
     <CostComparisonLink />
-    <section className="us-section us-wrap" id="partner-discussion"><div className="us-card us-partner-contact"><SectionHeading eyebrow="Start with a general outline" title="Discuss a partnership"><p>Tell us your organization type, locations, current benefit or care model, and the use case you want to explore. We can discuss a proposed scope, costs and responsibilities.</p></SectionHeading><a className="us-button" href="mailto:support@dentasmart.ai?subject=DentaSmart%20partnership%20discussion">Email the DentaSmart team <ArrowUpRight size={18} aria-hidden="true" /></a><p className="us-small us-spaced">support@dentasmart.ai · Opens your email app only. This page has no submission form. Do not email patient names, records, images or health information.</p><p className="us-small us-spaced">A discussion does not activate a partnership, enroll members or join a clinic to the discount network. Operational and commercial terms need an agreed proposal.</p><Link href="/us/partners/" className="us-text-link us-spaced">See all partner routes <ArrowRight size={16} aria-hidden="true" /></Link></div></section>
+    <section className="us-section us-wrap" id={isCustomer ? "business-discussion" : "partner-discussion"}><div className="us-card us-partner-contact"><SectionHeading eyebrow="Start with a general outline" title={isCustomer ? "Discuss your group’s needs" : "Discuss a partnership"}><p>Tell us your organization type, locations, current benefit or care model, and the use case you want to explore. We can discuss a proposed scope, costs and responsibilities.</p></SectionHeading><a className="us-button" href={isCustomer ? "mailto:support@dentasmart.ai?subject=DentaSmart%20business%20benefits%20discussion" : "mailto:support@dentasmart.ai?subject=DentaSmart%20partnership%20discussion"}>Email the DentaSmart team <ArrowUpRight size={18} aria-hidden="true" /></a><p className="us-small us-spaced">support@dentasmart.ai · Opens your email app only. This page has no submission form. Do not email patient names, records, images or health information.</p><p className="us-small us-spaced">{isCustomer ? "A discussion does not enroll members or start an employee or member offering. Payment, enrollment and support arrangements need confirmation before rollout." : "A discussion does not activate a partnership, enroll members or join a clinic to the discount network. Operational and commercial terms need an agreed proposal."}</p><Link href={isCustomer ? US_CUSTOMER_GROUPS[0].href : "/us/partners/"} className="us-text-link us-spaced">{isCustomer ? "See business and organization options" : "See all partner routes"} <ArrowRight size={16} aria-hidden="true" /></Link></div></section>
   </>;
 }
 
@@ -262,7 +263,7 @@ function JoinBody() {
 }
 
 const eyebrowByPath: Record<string, string> = {
-  "/us": "DentaSmart · United States",
+  "/us": "DentaSmart · Dental Benefits Plan",
   "/us/benefit-plan": "With or without dental insurance",
   "/us/pricing": "Compare your options",
   "/us/find-a-dentist": "Before you choose a plan",
@@ -302,19 +303,23 @@ export default function UsExperience() {
   const isPricing = page.path === "/us/pricing";
   const isJoin = page.path === "/us/join";
   const isDownload = page.path === "/us/download";
-  const isPartner = page.path === "/us/partners" || page.path.startsWith("/us/partners/");
+  const isCustomer = isUsCustomerPath(page.path);
+  const isPartner = !isCustomer && (page.path === "/us/partners" || page.path.startsWith("/us/partners/"));
+  const isAudience = isCustomer || isPartner;
   const isCalculator = page.path === "/us/compare-dental-costs";
   const faqs = page.path === "/us/faqs" ? US_CORE_FAQS : content.faqs;
-  const partnerGroup = US_PARTNER_GROUPS.find(group => page.path.startsWith(group.href));
+  const audienceGroup = [...US_CUSTOMER_GROUPS, ...US_PARTNER_GROUPS].find(group => page.path.startsWith(group.href));
+  const audienceTitle = audienceGroup?.items.find(item => item.href === `${page.path}/`)?.title
+    ?? (isCustomer ? US_CUSTOMER_GROUPS[0].title : page.path.split("/").pop()?.replace(/-/g, " "));
   return <div className="us-experience">
     <SEO title={page.title} description={page.description} canonical={`https://dentasmart.ai${page.path}/`} textMetadataOwner="us" />
     <UsNavigation />
     <main id="us-main" tabIndex={-1}>
       {isPricing ? <section className="us-hero us-pricing-hero"><div className="us-wrap"><h1>{content.heading}</h1><p className="us-hero-intro">{content.intro}</p><PricingChoices /></div></section> : <section className="us-hero"><div className="us-wrap us-hero-grid"><div className="us-hero-copy">
-        {!isHome && <nav className="us-breadcrumb" aria-label="Breadcrumb"><Link href="/us/">United States</Link><span aria-hidden="true">/</span>{isPartner && page.path !== "/us/partners" && <><Link href="/us/partners/">Partners</Link><span aria-hidden="true">/</span></>}{partnerGroup && <><Link href={partnerGroup.href}>{partnerGroup.title}</Link><span aria-hidden="true">/</span></>}<span>{page.path.split("/").pop()?.replace(/-/g, " ")}</span></nav>}
-        <p className="us-eyebrow">{eyebrowByPath[page.path] || (isPartner ? "DentaSmart partnerships" : "Compare dental insurance and membership")}</p><h1>{content.heading}</h1><p className="us-hero-intro">{content.intro}</p>
-        <div className="us-actions"><Action href={content.primaryHref}>{content.primaryCta}</Action>{!isPartner && !isCalculator && !isJoin && !isDownload && <Action href="/us/download/" secondary>Start with the app</Action>}</div>
-        <p className="us-small us-spaced">U.S. bundle: Personal AI Dentist + Nationwide Discounted Dental Network. <Link className="us-inline-link" href={US_GLOBAL_APP_HREF}>Explore the globally available standalone app.</Link></p>
+        {!isHome && <nav className="us-breadcrumb" aria-label="Breadcrumb"><Link href="/us/">United States</Link><span aria-hidden="true">/</span>{isPartner && page.path !== "/us/partners" && <><Link href="/us/partners/">Partners</Link><span aria-hidden="true">/</span></>}{audienceGroup && <><Link href={audienceGroup.href}>{isCustomer ? "For businesses" : audienceGroup.title}</Link><span aria-hidden="true">/</span></>}<span>{audienceTitle}</span></nav>}
+        <p className="us-eyebrow">{eyebrowByPath[page.path] || (isCustomer ? "For businesses and organizations" : isPartner ? "DentaSmart partnerships" : "Compare dental insurance and membership")}</p><h1>{content.heading}</h1><p className="us-hero-intro">{content.intro}</p>
+        <div className="us-actions"><Action href={content.primaryHref}>{content.primaryCta}</Action>{!isAudience && !isCalculator && !isJoin && !isDownload && <Action href="/us/download/" secondary>Start with the app</Action>}</div>
+        <p className="us-small us-spaced">U.S. bundle: Personal AI Dentist + Nationwide Discounted Dental Network. <Link className="us-inline-link" href={US_GLOBAL_APP_HREF}>Personal AI Dentist, available globally.</Link></p>
       </div><AppVisual path={page.path} visualRole={content.visualRole} /></div></section>}
       <section className="us-answer-section us-wrap" aria-labelledby="us-answer-title"><div className="us-answer-card"><p className="us-eyebrow">A clear answer</p><h2 id="us-answer-title">{content.answerTitle}</h2><p>{content.answer}</p></div></section>
       {!isCalculator && <ThreeSteps content={content} path={page.path} />}
@@ -328,7 +333,7 @@ export default function UsExperience() {
       {page.path === "/us/dental-discount-plan-vs-insurance" && <ComparisonBody />}
       {page.path === "/us/affordable-dental-care" && <AffordableBody />}
       {isJoin && <JoinBody />}
-      {isPartner && <PartnerBody content={content} path={page.path} />}
+      {isAudience && <PartnerBody content={content} path={page.path} />}
       {isCalculator && <><UsCostComparison /><ThreeSteps content={content} path={page.path} /></>}
       <ContextScreens path={page.path} />
       <section className="us-section us-wrap us-faq-section" aria-labelledby="us-faq-title"><div><p className="us-eyebrow">Before you decide</p><h2 id="us-faq-title">{page.path === "/us/faqs" ? "Benefits Plan FAQs" : "Questions about this next step"}</h2>{page.path !== "/us/faqs" && <Link href="/us/faqs/" className="us-text-link">Read all Benefits Plan FAQs <ArrowRight size={16} aria-hidden="true" /></Link>}</div><FaqList items={faqs} /></section>

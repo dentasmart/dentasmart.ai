@@ -86,14 +86,15 @@ const pageDetails: Record<Exclude<GovernancePageKind, "product-facts">, {
   },
   "ai-use": {
     title: "AI Use Disclosure | DentaSmart",
-    description: "Learn how DentaSmart uses AI in its product and writing workflow, with clear education and professional-care boundaries.",
+    description: "See how DentaSmart uses AI for mouth-photo and X-ray analysis, dentist-reviewed reports, Dr. Din conversations and editorial drafting.",
     heading: "AI Use Disclosure",
-    introduction: "DentaSmart uses AI in parts of its product and writing workflow. AI help does not equal clinical review.",
+    introduction: "DentaSmart uses AI to analyze submitted dental information and power Dr. Din conversations. Licensed dentists review and approve assessment reports before delivery. Editorial AI assistance is separate from that report-review process.",
     sections: [
       {
         title: "Product and editorial use",
         paragraphs: [
-          "The DentaSmart product uses AI to organize supported information and give educational outputs. It does not replace diagnosis or treatment from a licensed professional.",
+          "Your Personal AI Dentist analyzes submitted mouth photos and supported X-rays. Reports can include findings, treatment considerations, suggested timelines, risk assessments and an Oral Health Score, depending on the service and available information. The app does not replace an in-person dental examination or hands-on treatment.",
+          "Talk to Dr. Din about reports, findings and your saved oral health history. Individual Dr. Din answers are AI-generated and are not individually reviewed by dentists.",
           "AI tools may help draft content. New blog content is saved as a draft. It is not published automatically.",
         ],
       },
@@ -167,13 +168,13 @@ function ProductFactsPage() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-5 text-stone-700 leading-relaxed">Free Quick Check supports unlimited checks with mouth photos, supported X-rays, or both. Mouth photos do not require an X-ray. Free X-ray submissions show a reduced subset of eligible finding data. Full Quick Check, Treatment Plan Review, and Complete Care are paid services.</p>
+            <p className="mt-5 text-stone-700 leading-relaxed">Free Quick Check supports unlimited checks with mouth photos, supported X-rays, or both. Each assessment needs at least one valid mouth photo or supported X-ray. A treatment plan or quote is optional for Treatment Plan Review and is not enough on its own. Mouth photos do not require an X-ray. Free X-ray submissions show a reduced subset of eligible finding data. Full Quick Check, Treatment Plan Review, and Complete Care are paid services.</p>
             <Link className="inline-block mt-4 text-action hover:underline" href="/pricing/">View plan details</Link>
           </section>
 
           <section className="mt-8 rounded-2xl border border-stone-200 bg-white p-6 md:p-8">
             <h2 className="text-2xl font-medium text-black mb-3">Product scope and limits</h2>
-            <p className="text-stone-700 leading-relaxed">DentaSmart analyzes submitted mouth photos, supported dental X-rays and records. Report details may include an Oral Health Score, risk summaries, treatment considerations and possible timelines, depending on the assessment and available information. Every generated report is reviewed and approved by licensed dentists before delivery. Ask Dr. Din, the AI oral-health companion, about your reports and oral health. The app does not replace an in-person dental examination or hands-on treatment.</p>
+            <p className="text-stone-700 leading-relaxed">Your Personal AI Dentist analyzes submitted mouth photos, supported dental X-rays and records. Report details can include an Oral Health Score, risk assessments, treatment considerations and suggested timelines, depending on the service and available information. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Talk to Dr. Din about your reports and oral health. Individual chat answers are AI-generated and are not individually reviewed by dentists. The app does not replace an in-person dental examination or hands-on treatment.</p>
           </section>
           <ExternalSources sources={productEvidence} heading="How these facts are checked" />
           <PolicyNavigation />

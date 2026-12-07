@@ -28,7 +28,8 @@ export default function UsFooter() {
             <Link href="/us/dental-discount-plan-vs-insurance/">Benefits Plan vs. insurance</Link>
             <Link href="/us/affordable-dental-care/">Affordable dental care</Link>
             <Link href="/us/compare-dental-costs/">Dental cost calculator</Link>
-            <Link href="/us/partners/">Partners &amp; organizations</Link>
+            <Link href="/us/partners/businesses-organizations/">For businesses &amp; organizations</Link>
+            <Link href="/us/partners/">Partners</Link>
             <Link href="/dental-costs/">Dental cost guides</Link>
             <Link href="/oral-health-hub/affordability/">Affordability guide</Link>
             <a href="mailto:support@dentasmart.ai">Contact DentaSmart</a>
@@ -39,7 +40,7 @@ export default function UsFooter() {
             <a href={app.iosUrl} target="_blank" rel="noopener noreferrer">App Store <ArrowUpRight size={14} aria-hidden="true" /></a>
             <a href={app.androidUrl} target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={14} aria-hidden="true" /></a>
             <Link href="/pricing/">Global app-only pricing</Link>
-            <Link href={US_GLOBAL_APP_HREF}>Explore Personal AI Dentist</Link>
+            <Link href={US_GLOBAL_APP_HREF}>Personal AI Dentist</Link>
           </nav>
         </div>
         <div className="us-footer-bottom">

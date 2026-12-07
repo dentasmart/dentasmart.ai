@@ -17,7 +17,7 @@ interface QA {
 
 const qaData: QA[] = [
   // Symptoms & Pain
-  { q: "Why does my tooth hurt when I bite down?", a: "Pain when biting can have several causes, including a crack, a loose or damaged filling, or inflammation around the tooth. A dentist can examine the tooth and any needed X-rays. DentaSmart can help you organize supported images and questions, but it does not diagnose the cause.", category: "Symptoms" },
+  { q: "Why does my tooth hurt when I bite down?", a: "Pain when biting can have several causes, including a crack, a loose or damaged filling, or inflammation around the tooth. A dentist can examine the tooth and any needed X-rays. DentaSmart can analyze submitted mouth photos or supported X-rays and explain findings for the areas assessed, but it does not diagnose the cause.", category: "Symptoms" },
   { q: "What causes sensitivity to cold water?", a: "Cold sensitivity can be related to enamel wear, exposed roots, whitening products, decay, or other causes. If it lingers, worsens, or affects one tooth repeatedly, arrange a dental examination.", category: "Symptoms" },
   { q: "Why are my gums bleeding when I brush?", a: "Bleeding gums can be related to plaque, gum inflammation, brushing technique, medication, or other factors. Gentle daily care may help, but persistent or worsening bleeding should be checked by a dentist.", category: "Symptoms" },
   { q: "What does a dental abscess look like?", a: "A dental abscess may appear as a tender or pimple-like swelling near a tooth, but appearance alone cannot confirm the cause. Seek urgent dental care for swelling, severe pain, fever, or a bad taste. Trouble breathing or swallowing needs emergency medical care.", category: "Symptoms" },
@@ -43,7 +43,7 @@ const qaData: QA[] = [
   { q: "Does gum disease affect overall health?", a: "Gum health is part of overall health, and some health conditions can also affect the gums. Keep your dentist and medical professional informed about changes and follow their care advice.", category: "Gums" },
 
   // X-rays
-  { q: "Can I understand my dental X-ray myself?", a: "Dental X-rays require professional interpretation alongside an examination and history. DentaSmart analyzes supported X-rays and explains findings in reports reviewed and approved by licensed dentists before delivery. A dentist must still examine you, diagnose conditions, and recommend treatment for your case.", category: "X-rays" },
+  { q: "Can I understand my dental X-ray myself?", a: "Dental X-rays require professional interpretation alongside an examination and history. DentaSmart analyzes supported X-rays and explains findings in reports reviewed and approved by licensed dentists before delivery. Free Quick Check is unlimited. Free X-ray results show only a limited set of eligible findings. Full eligible X-ray findings require paid access. A dentist must still examine you, diagnose conditions, and recommend treatment for your case.", category: "X-rays" },
   { q: "How often should I get dental X-rays?", a: "X-ray timing depends on age, symptoms, dental history, risk, and the type of image needed. Your dentist should recommend X-rays based on your individual situation rather than a fixed schedule.", category: "X-rays" },
   { q: "Are dental X-rays safe?", a: "Dental teams use X-rays when the expected information is useful and take steps to limit exposure. Tell your dentist about pregnancy or other concerns so they can decide which images are appropriate.", category: "X-rays" },
   { q: "What does bone loss look like on a dental X-ray?", a: "Changes in bone level can appear around tooth roots on an X-ray, but image quality, angle, and the full clinical picture matter. A dentist should interpret the image and compare it with an examination and prior records.", category: "X-rays" },
@@ -59,7 +59,7 @@ const qaData: QA[] = [
   // Costs & Insurance
   { q: "Why is dental care so expensive?", a: "Dental fees can reflect the provider's training, equipment, materials, staff, location, and treatment complexity. Ask for an itemized plan so you can understand what is included and discuss alternatives with the dentist.", category: "Costs" },
   { q: "How can I save money on dental care?", a: "Ask for a written treatment plan, compare qualified providers, review insurance benefits, and ask about payment options or accredited dental-school clinics in your area. Do not delay urgent care solely because of cost without discussing options with a professional.", category: "Costs" },
-  { q: "Is dental insurance worth it?", a: `It depends on the premiums, network, deductibles, waiting periods, exclusions, annual limits, and care you expect to use. Compare plan documents with your likely needs. DentaSmart Complete Care is a separate oral health assessment and tracking service that starts at ${pricing.completeCareIndividual.priceFormatted}/year and is not dental insurance.`, category: "Costs" },
+  { q: "Is dental insurance worth it?", a: `It depends on the premiums, network, deductibles, waiting periods, exclusions, annual limits, and care you expect to use. Compare plan documents with your likely needs. Complete Care is a paid plan for DentaSmart, your Personal AI Dentist, starting at ${pricing.completeCareIndividual.priceFormatted}/year. It is not dental insurance.`, category: "Costs" },
   { q: "What dental work is most urgent?", a: "Severe pain, uncontrolled bleeding, facial swelling, fever, trauma, or trouble breathing or swallowing may need urgent dental or medical care. DentaSmart does not determine urgency, diagnose conditions, or replace professional triage.", category: "Costs" },
   { q: "Can I negotiate dental prices?", a: "You can ask whether a dental office offers payment plans, membership options, or different treatment choices. Request an itemized estimate and confirm any insurance benefits before agreeing to care.", category: "Costs" },
 
@@ -73,9 +73,9 @@ const qaData: QA[] = [
   // DentaSmart Specific
   { q: "How accurate is DentaSmart's AI analysis?", a: "DentaSmart does not publish a universal accuracy rate. Results can vary with image quality, the area shown, and the selected service. Reports explain findings for assessable areas and are reviewed and approved by licensed dentists before delivery. Missing or incomplete evidence is not a normal finding, and the app does not replace an in-person examination.", category: "DentaSmart" },
   { q: "Is my dental data private with DentaSmart?", a: "We take the privacy and security of your information seriously. You can request account deletion at any time. See our Privacy Policy for details on how information is handled.", category: "DentaSmart" },
-  { q: "Can DentaSmart replace my dentist?", a: "No. DentaSmart analyzes submitted images, explains findings and treatment considerations, and tracks oral health records. Its reports are reviewed and approved by licensed dentists before delivery, but the app does not provide an in-person examination or hands-on care. Discuss treatment decisions with your dentist.", category: "DentaSmart" },
-  { q: "What types of photos can I upload?", a: "You can upload photos of your teeth (front, sides), close-ups of specific concerns, and dental X-rays (bitewings, periapical, panoramic). Check our photo guide for tips on getting the clearest images.", category: "DentaSmart" },
-  { q: "How is DentaSmart different from Googling symptoms?", a: "A general web search is not organized around your records. DentaSmart analyzes mouth photos and supported X-rays you submit and uses your assessment information for reports, an Oral Health Score and risk summaries when supported, and treatment considerations to discuss with a dentist. Licensed dentists review and approve reports before delivery.", category: "DentaSmart" },
+  { q: "Can DentaSmart replace my dentist?", a: "No. DentaSmart is your Personal AI Dentist for analyzing submitted mouth photos or supported X-rays and keeping your oral health history. Depending on the service and available information, reports can include treatment considerations and suggested timelines. Every AI-generated report is reviewed and approved by licensed dentists before delivery. DentaSmart does not diagnose conditions, replace an in-person examination or provide hands-on care. You and your treating dentist decide your care.", category: "DentaSmart" },
+  { q: "What types of photos can I upload?", a: "You can upload valid photos of teeth, gums, tongue, palate or other relevant mouth areas. Supported X-rays include bitewing, periapical and panoramic images. Each assessment needs at least one valid mouth photo or supported X-ray; you can submit both. For Treatment Plan Review, a treatment plan or quote is optional and is not enough on its own.", category: "DentaSmart" },
+  { q: "How is DentaSmart different from Googling symptoms?", a: "DentaSmart uses submitted mouth photos or supported X-rays and the records you share to assess the areas it can review. Depending on the service and available information, reports can include findings, an Oral Health Score and risk assessment. Scores and reports stay linked in History so you can compare submitted checks over time. Dr. Din gives AI answers about your reports and saved records. These chat replies are not individually reviewed by a dentist.", category: "DentaSmart" },
 
   // Children & Family
   { q: "When should my child first see a dentist?", a: "Pediatric dental guidance commonly recommends an early first visit, often around the first birthday or soon after the first tooth appears. Ask a pediatric dentist for guidance that fits your child's health and development.", category: "Family" },
@@ -121,7 +121,7 @@ export default function Answers() {
     <div className="min-h-screen flex flex-col bg-background font-sans text-black">
       <SEO
         title="50 Common Dental Questions Answered"
-        description="Get clear, simple answers to the most common dental health questions. From tooth pain to X-rays, cavities to costs. No jargon, just facts."
+        description="Get clear answers to 50 common dental health questions, from tooth pain and X-rays to cavities, treatment choices and costs."
         canonical="https://dentasmart.ai/answers"
       />
       {/* Inject FAQPage schema */}
@@ -147,7 +147,7 @@ export default function Answers() {
               <span className="italic text-primary">answered simply</span>.
             </h1>
             <p className="text-xl text-stone-600 font-light leading-relaxed max-w-2xl mx-auto mb-8">
-              50 common dental health questions explained in plain language. No jargon, no confusion. Just the facts you need.
+              50 common dental health questions explained in plain language, from tooth pain and X-rays to treatment choices and costs.
             </p>
 
             {/* Search */}
@@ -232,7 +232,7 @@ export default function Answers() {
 
           {/* CTA */}
           <div className="text-center mt-12">
-            <p className="text-lg text-stone-600 mb-4">Still have questions about your own mouth?</p>
+            <p className="text-lg text-stone-600 mb-4">Questions about your own mouth? Try a free Quick Check with DentaSmart, your Personal AI Dentist on iOS and Android.</p>
             <Button
               size="lg"
               className="bg-primary text-white hover:bg-primary/90 rounded-full px-10 py-7 text-lg font-medium cursor-pointer"

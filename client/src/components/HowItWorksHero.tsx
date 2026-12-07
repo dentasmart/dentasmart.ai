@@ -23,10 +23,10 @@ export default function HowItWorksHero() {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-normal tracking-tight text-black mb-6 leading-[1.1]">
               From "I'm not sure" to <br />
               <span className="font-normal italic text-primary">"I've got a plan"</span> <br />
-              in 4 steps.
+              in 3 steps.
             </h1>
             <p className="text-lg md:text-xl text-stone-700 font-normal leading-relaxed mb-8">
-              Start with a Free Quick Check, review the report, and choose a paid service only when you need more.
+              Share mouth photos or supported X-rays. Get a dentist-reviewed report, then talk to Dr. Din and track your oral health.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-start">
               <Button 
@@ -47,10 +47,8 @@ export default function HowItWorksHero() {
             className="lg:col-span-7 flex justify-center items-end gap-4 md:gap-6 lg:gap-8 pb-8 lg:pb-0"
           >
             {/* iPhone Mockup - Free Quick Check */}
-            <div className="relative flex-shrink-0 w-[180px] sm:w-[220px] md:w-[260px] lg:w-[280px]">
+            <div className="relative flex-shrink-0 w-[140px] sm:w-[180px] md:w-[220px] lg:w-[240px]">
               <div className="relative rounded-[2.5rem] sm:rounded-[3rem] border-[6px] sm:border-[8px] border-stone-900 bg-stone-900 shadow-2xl overflow-hidden">
-                {/* iPhone Notch */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80px] sm:w-[100px] h-[22px] sm:h-[28px] bg-stone-900 rounded-b-2xl z-20" />
                 {/* Screen Content */}
                 <div className="relative aspect-[9/19.5] overflow-hidden bg-white">
                   <picture>
@@ -58,7 +56,7 @@ export default function HowItWorksHero() {
                     <img
                       src="/manus-storage/dentasmart-app-free-quick-check_303190e3.webp"
                       alt="DentaSmart Free Quick Check screen for guided mouth photos"
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-contain"
                       loading="lazy"
                     
                       width="828" height="1792"/>
@@ -72,18 +70,16 @@ export default function HowItWorksHero() {
             </div>
 
             {/* iPhone Mockup - Treatment Plan Review */}
-            <div className="relative flex-shrink-0 w-[180px] sm:w-[220px] md:w-[260px] lg:w-[280px] mt-12 sm:mt-16">
+            <div className="relative flex-shrink-0 w-[140px] sm:w-[180px] md:w-[220px] lg:w-[240px] mt-12 sm:mt-16">
               <div className="relative rounded-[2.5rem] sm:rounded-[3rem] border-[6px] sm:border-[8px] border-stone-900 bg-stone-900 shadow-2xl overflow-hidden">
-                {/* iPhone Notch */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80px] sm:w-[100px] h-[22px] sm:h-[28px] bg-stone-900 rounded-b-2xl z-20" />
                 {/* Screen Content */}
                 <div className="relative aspect-[9/19.5] overflow-hidden bg-white">
                   <picture>
-                    <source type="image/webp" srcSet="/manus-storage/dentasmart-app-treatment-plan-review_e384bde5.webp" />
+                    <source type="image/webp" srcSet="/manus-storage/public/dentasmart-app-treatment-review-images_1c2cfc71.webp" />
                     <img
-                      src="/manus-storage/dentasmart-app-treatment-plan-review_e384bde5.webp"
+                      src="/manus-storage/public/dentasmart-app-treatment-review-images_1c2cfc71.webp"
                       alt="DentaSmart Treatment Plan Review upload screen"
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-contain"
                       loading="lazy"
                     
                       width="828" height="1792"/>

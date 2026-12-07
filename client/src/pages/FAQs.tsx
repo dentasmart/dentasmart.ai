@@ -40,7 +40,7 @@ export default function FAQs() {
     {
       title: "Getting Started",
       faqs: [
-        { q: "How do I get started with DentaSmart?", a: "Download DentaSmart for iOS from the App Store or for Android from Google Play. Create an account and start a Free Quick Check with mouth photos, supported X-rays, or both. Other assessments can use symptoms, history, and treatment records. Report timing depends on the service and information submitted." },
+        { q: "How do I get started with DentaSmart?", a: "Download DentaSmart, your Personal AI Dentist, for iOS from the App Store or for Android from Google Play. Create an account and start a Free Quick Check. Each assessment requires at least one valid mouth photo or supported X-ray; either or both work. Symptoms, history, and treatment records can add context." },
         { q: "Can I use DentaSmart for free?", a: "Yes. Free Quick Check is unlimited and accepts mouth photos, supported X-rays, or both. No X-ray is required. Free X-ray reports show limited eligible findings; Full Quick Check unlocks full eligible X-ray insights for one case. Full Quick Check and Treatment Plan Review are paid per case, while Complete Care is an annual paid plan." },
         { q: "Where can I download DentaSmart?", a: "DentaSmart is live on iOS and Android. Visit the Download page for App Store and Google Play links." },
       ],
@@ -49,15 +49,15 @@ export default function FAQs() {
       title: "Photos and X-rays",
       faqs: [
         { q: "What if I don't have any X-rays?", a: "No X-ray is required. Start a Free Quick Check with mouth photos from your phone camera or gallery. Free Quick Check is unlimited, so you can submit new photos when you have a change to record." },
-        { q: "How long does analysis take?", a: "Processing time can vary by image quality and the selected service. If your symptoms are severe, worsening, or urgent, do not wait for a report; contact a dentist or emergency service." },
-        { q: "What can DentaSmart show me?", a: "DentaSmart reports explain findings from your submitted mouth photos, supported X-rays, and other assessment information. You may see an Oral Health Score, findings marked for attention or monitoring, and, in broader assessments, treatment considerations, priorities, possible timelines, and risk summaries. Contents depend on the assessment and available evidence." },
+        { q: "How long does analysis take?", a: "Report timing depends on the selected service, image quality, and licensed-dentist review. For severe or worsening symptoms, seek prompt dental care rather than waiting for a report. For a dental emergency, get urgent in-person care. If you have trouble breathing or swallowing, go to a hospital emergency department immediately." },
+        { q: "What can DentaSmart show me?", a: "DentaSmart analyzes your submitted mouth photos, supported X-rays, and other assessment information. Reports may include an Oral Health Score, image findings, treatment considerations, suggested timelines, and a risk assessment. Your score and reports are saved in History so you can compare checks over time. Contents depend on the service and available information." },
       ],
     },
     {
       title: "Accuracy and Safety",
       faqs: [
-        { q: "How should I use DentaSmart's AI results?", a: "Every generated report is reviewed and approved by licensed dentists before delivery. Use the findings to track changes and discuss care with your treating dentist. Results depend on the evidence provided; DentaSmart does not publish a universal accuracy rate or replace an in-person dental examination." },
-        { q: "Is Dr. Din a real dentist?", a: "No. Dr. Din is an AI oral-health companion. You can ask about your reports, findings, Oral Health Score, treatment explanations, dental history, and general oral-health questions. Licensed dentists review and approve generated reports; Dr. Din is not a human reviewer." },
+        { q: "How should I use DentaSmart's AI results?", a: "Every AI-generated report is reviewed and approved by licensed dentists before delivery. Discuss the findings and next steps with your treating dentist. Results reflect the information you submit and do not replace an in-person dental examination." },
+        { q: "Is Dr. Din a real dentist?", a: "No. Dr. Din is an AI oral-health companion. Talk to Dr. Din about your reports, findings, Oral Health Score, treatment explanations, dental history, and dental questions. Individual chat answers are AI responses and are not individually reviewed by a dentist." },
         { q: "Can Dr. Din diagnose me?", a: "No. Dr. Din is AI. It can explain report findings and oral-health information, but a licensed dentist must examine you to confirm your care needs." },
       ],
     },
@@ -91,6 +91,7 @@ export default function FAQs() {
       title: "New Features",
       faqs: [
         { q: "What is Quick Check?", a: "Quick Check analyzes mouth photos, supported dental X-rays, or both and returns an Oral Health Score and report findings based on assessable areas. Free Quick Check is unlimited, with no X-ray required. Free X-ray reports show limited eligible findings; Full Quick Check unlocks full eligible X-ray insights for one case." },
+        { q: "What is Treatment Plan Review?", a: "Treatment Plan Review helps you discuss treatment considerations, possible alternatives, and suggested timelines with your dentist, based on the information you submit. It requires at least one valid mouth photo or supported X-ray. A dentist's plan or quote is optional and is not enough on its own. Your treating dentist examines you and determines your care." },
         { q: "What are the Self-Examination tests?", a: "When offered in your assessment, optional self-examination prompts help you record observations such as pain patterns, sensitivity, and what you can see. Follow the safe in-app instructions. These observations add context but do not replace a clinical examination." },
         { q: "What's the difference between the two report formats?", a: "When both formats are included with a selected service, the 'For You' report explains information in plain language and the 'For Dentist' report organizes details for a professional conversation. Available formats depend on the selected service." },
         { q: "Can I share the dentist report directly?", a: "When download or sharing is included with your selected service, use it to support a conversation with your dental professional." },
@@ -123,7 +124,7 @@ export default function FAQs() {
     <div className="min-h-screen flex flex-col bg-stone-50 font-sans text-stone-900 selection:bg-stone-200">
       <SEO
         title="DentaSmart FAQs | Common Questions Answered"
-        description="Find answers to frequently asked questions about DentaSmart, including how AI analysis works, pricing, privacy, and app availability."
+        description="Answers about DentaSmart, your Personal AI Dentist: photo and supported X-ray analysis, dentist-reviewed reports, Dr. Din, pricing, privacy, and iOS and Android apps."
         canonical="https://dentasmart.ai/faqs"
       />
       <Navigation />
@@ -150,11 +151,11 @@ export default function FAQs() {
               className="lg:col-span-7 xl:col-span-6"
             >
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-normal tracking-tight text-black mb-6 leading-[1.1]">
-                Get answers, <br />
-                <span className="font-normal italic text-primary">not confusion</span>.
+                Your questions, <br />
+                <span className="font-normal italic text-primary">answered</span>.
               </h1>
               <p className="text-lg md:text-xl text-stone-700 font-normal max-w-2xl mr-auto leading-relaxed mb-8">
-                Find answers about mouth photos and X-rays, dentist-reviewed reports, Dr. Din AI, pricing, privacy, and the iOS and Android apps.
+                Get to know DentaSmart, your Personal AI Dentist: mouth-photo and supported X-ray analysis, dentist-reviewed reports, Dr. Din, pricing, privacy, and the iOS and Android apps.
               </p>
 
               {/* Search Bar */}

@@ -2,7 +2,7 @@ import * as React from "react";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { US_BENEFITS_LOGIN_URL } from "../shared/usBenefits";
-import { US_PARTNER_GROUPS } from "../shared/usPartnerPages";
+import { US_CUSTOMER_GROUPS, US_PARTNER_GROUPS } from "../shared/usPartnerPages";
 
 // Exercise real component callbacks using the repository's node-only hook-runner
 // pattern. Browser layout / actual Tab traversal remain integration QA concerns.
@@ -99,25 +99,12 @@ function find(runner: HookRunner, match: (element: Element) => boolean): Element
   if (!element) throw new Error("Expected navigation element was not found");
   return element;
 }
-function group(runner: HookRunner, surface: Surface) {
-  return find(runner, e => e.props.className === `us-partner-navigation us-partner-navigation-${surface}`);
-}
-function disclosure(runner: HookRunner, surface: Surface) {
-  return find(runner, e => e.type === "button" && e.props["aria-controls"] === `us-partner-pages-${surface}`);
-}
-function panel(runner: HookRunner, surface: Surface) {
-  return find(runner, e => e.props.id === `us-partner-pages-${surface}`);
-}
 function hamburger(runner: HookRunner) {
   return find(runner, e => e.type === "button" && e.props["aria-controls"] === "us-mobile-navigation");
 }
 function click(runner: HookRunner, element: Element) {
   element.props.onClick();
   return runner.render();
-}
-function openPartners(runner: HookRunner, surface: Surface) {
-  if (surface === "mobile" && !hamburger(runner).props["aria-expanded"]) click(runner, hamburger(runner));
-  return click(runner, disclosure(runner, surface));
 }
 let windowListeners: Map<string, Set<Listener>>;
 let documentListeners: Map<string, Set<Listener>>;
@@ -151,149 +138,135 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+const mainLinks = [
+  { href: "/us/benefit-plan/", label: "Benefits Plan" },
+  { href: "/us/pricing/", label: "Pricing" },
+  { href: "/us/compare-dental-costs/", label: "Calculator" },
+  { href: "/?view=app", label: "Personal AI Dentist" },
+  { href: "/us/partners/businesses-organizations/", label: "For businesses" },
+  { href: "/us/partners/", label: "Partners" },
+];
 const expectedGroups = [
   { href: "/us/partners/businesses-organizations/", children: ["employers", "self-funded-employers", "associations", "unions"] },
   { href: "/us/partners/brokers-consultants/", children: ["brokers", "consultants"] },
   { href: "/us/partners/dentists-dsos/", children: ["dental-clinics", "dsos"] },
 ];
-const partnerHrefs = ["/us/partners/", ...expectedGroups.flatMap(item => [item.href, ...item.children.map(slug => `${item.href}${slug}/`)])];
-
-const mainLinks = [
-  { href: "/us/benefit-plan/", label: "Benefits Plan" },
-  { href: "/us/pricing/", label: "Pricing" },
-  { href: "/us/compare-dental-costs/", label: "Calculator" },
-  { href: "/us/download/", label: "Download app" },
-  { href: "/us/how-it-works/", label: "How it works" },
-  { href: "/us/faqs/", label: "FAQs" },
-  { href: "/?view=app", label: "Explore App" },
-  { href: "/us/partners/", label: "Partners" },
-];
+const contracts = [
+  { kind: "benefits", hub: "/us/benefit-plan/", label: "Benefits Plan", pages: "Benefits Plan pages", groups: [], labels: ["How it works", "FAQs", "Download app"], hrefs: ["/us/how-it-works/", "/us/faqs/", "/us/download/"] },
+  { kind: "customer", hub: "/us/partners/businesses-organizations/", label: "For businesses", pages: "business and organization pages", groups: US_CUSTOMER_GROUPS, labels: ["Employers", "Self-funded employers", "Associations", "Unions"], hrefs: expectedGroups.slice(0, 1).flatMap(g => g.children.map(slug => `${g.href}${slug}/`)) },
+  { kind: "partner", hub: "/us/partners/", label: "Partners", pages: "partner pages", groups: US_PARTNER_GROUPS, labels: ["Brokers & consultants", "Brokers", "Consultants", "Dentists & DSOs", "Dental clinics", "DSOs"], hrefs: expectedGroups.slice(1).flatMap(g => [g.href, ...g.children.map(slug => `${g.href}${slug}/`)]) },
+] as const;
+const cases = contracts.flatMap(contract => (["desktop", "mobile"] as const).map(surface => ({ ...contract, surface })));
 function mainNavigation(runner: HookRunner, surface: Surface) {
   return find(runner, e => e.type === "nav" && e.props["aria-label"] === (surface === "desktop" ? "U.S. main navigation" : "U.S. mobile navigation"));
 }
+function disclosureParts(runner: HookRunner, kind: string, surface: Surface) {
+  const button = find(runner, e => e.type === "button" && e.props["aria-controls"] === `us-${kind}-pages-${surface}`);
+  const content = find(runner, e => e.props.id === `us-${kind}-pages-${surface}`);
+  const container = find(runner, e => e.props.className === `us-partner-navigation us-partner-navigation-${surface} us-disclosure-${kind}`);
+  return { button, content, container };
+}
+function openDisclosure(runner: HookRunner, kind: string, surface: Surface) {
+  if (surface === "mobile" && !hamburger(runner).props["aria-expanded"]) click(runner, hamburger(runner));
+  click(runner, disclosureParts(runner, kind, surface).button);
+  return runner;
+}
+function topLinks(tree: React.ReactNode): Element[] {
+  return React.Children.toArray(tree).flatMap(child => {
+    if (!React.isValidElement<Record<string, any>>(child) || child.props.className === "us-partner-panel") return [];
+    return child.type === "a" ? [child] : topLinks(child.props.children);
+  });
+}
 
-describe("U.S. Partners navigation contract", () => {
-  it("imports the shared three-group source and exactly eight nested business pages, with no consumer submenu", () => {
-    const source = readFileSync(new URL("../client/src/components/us/UsNavigation.tsx", import.meta.url), "utf8");
-    expect(source).toContain('import { US_PARTNER_GROUPS } from "@shared/usPartnerPages"');
-    expect(US_PARTNER_GROUPS.map(item => item.title.toLowerCase())).toEqual([
-      "businesses & organizations", "brokers & consultants", "dentists & dsos",
-    ]);
-    expect(US_PARTNER_GROUPS.map(item => ({ href: item.href, children: item.items.map(child => child.href) }))).toEqual(
-      expectedGroups.map(item => ({ href: item.href, children: item.children.map(slug => `${item.href}${slug}/`) })),
-    );
-    expect(US_PARTNER_GROUPS.flatMap(item => item.items)).toHaveLength(8);
+describe("compact U.S. customer and partner navigation", () => {
+  it("separates four customers from four partners and retains all eight exact audience routes", () => {
+    expect(US_CUSTOMER_GROUPS.map(g => g.title)).toEqual(["Businesses & organizations"]);
+    expect(US_PARTNER_GROUPS.map(g => g.title)).toEqual(["Brokers & consultants", "Dentists & DSOs"]);
+    expect([...US_CUSTOMER_GROUPS, ...US_PARTNER_GROUPS].map(g => ({ href: g.href, children: g.items.map(item => item.href) }))).toEqual(expectedGroups.map(g => ({ href: g.href, children: g.children.map(slug => `${g.href}${slug}/`) })));
+    expect(US_CUSTOMER_GROUPS.flatMap(g => g.items)).toHaveLength(4);
+    expect(US_PARTNER_GROUPS.flatMap(g => g.items)).toHaveLength(4);
+    expect(JSON.stringify(US_PARTNER_GROUPS)).not.toMatch(/businesses-organizations|individuals|families|\/us\/benefit-plan\//i);
+  });
+
+  it.each(["desktop", "mobile"] as const)("has six concise top-level %s destinations and useful Benefits Plan links", surface => {
+    const runner = new HookRunner().render();
+    const links = topLinks(mainNavigation(runner, surface)).filter(e => e.props.href !== "/us/" && e.props.href !== US_BENEFITS_LOGIN_URL);
+    expect(links.map(e => ({ href: e.props.href, label: text(e.props.children) }))).toEqual(mainLinks);
+    const htmlText = text(runner.tree);
+    expect(htmlText).not.toMatch(/Explore App|Explore the app website/i);
+    expect(htmlText).toContain("Personal AI Dentist");
+    expect(elements(runner.tree).filter(e => e.props.className?.split(" ").includes("us-nav-shell"))).toHaveLength(1);
+    expect(elements(runner.tree).filter(e => e.type === "nav")).toHaveLength(2);
+  });
+
+  it.each(mainLinks)("marks $label current in both top-level menus", ({ href }) => {
+    mocks.route = href;
     const runner = new HookRunner().render();
     for (const surface of ["desktop", "mobile"] as const) {
-      const links = elements(group(runner, surface)).filter(e => e.type === "a");
-      expect(links.map(e => e.props.href)).toEqual(partnerHrefs);
-      expect(JSON.stringify(group(runner, surface))).not.toMatch(/individual|famil(?:y|ies)|\/us\/benefit-plan\//i);
-      expect(elements(panel(runner, surface)).filter(e => e.type === "section")).toHaveLength(3);
+      expect(topLinks(mainNavigation(runner, surface)).find(e => e.props.href === href)?.props["aria-current"]).toBe("page");
     }
   });
 
-  it.each(["desktop", "mobile"] as const)("renders concise %s categories and eight audience labels, without descriptions or paragraphs", surface => {
+  it.each(cases)("renders concise $kind labels on $surface without descriptions", ({ kind, surface, labels, hrefs, groups }) => {
     const runner = new HookRunner().render();
-    const nodes = elements(panel(runner, surface));
-    expect(nodes.filter(e => e.type === "a").map(e => text(e.props.children))).toEqual([
-      "Businesses & organizations", "Employers", "Self-funded employers", "Associations", "Unions",
-      "Brokers & consultants", "Brokers", "Consultants",
-      "Dentists & DSOs", "Dental clinics", "DSOs",
-    ]);
+    const { content } = disclosureParts(runner, kind, surface);
+    const nodes = elements(content);
+    expect(nodes.filter(e => e.type === "a").map(e => text(e.props.children))).toEqual(labels);
+    expect(nodes.filter(e => e.type === "a").map(e => e.props.href)).toEqual(hrefs);
     expect(nodes.filter(e => e.type === "p")).toHaveLength(0);
-    expect(nodes.some(e => /description/.test(e.props.className ?? ""))).toBe(false);
-    const renderedText = text(panel(runner, surface).props.children);
-    for (const category of US_PARTNER_GROUPS) {
+    expect(nodes.filter(e => e.type === "section")).toHaveLength(groups.length);
+    if (kind === "customer") expect(nodes.filter(e => e.type === "h2").map(e => text(e.props.children))).toEqual(["Businesses & organizations"]);
+    for (const category of groups) {
       expect(category.description.length).toBeGreaterThan(0);
-      expect(renderedText).not.toContain(category.description);
-      for (const audience of category.items) {
-        expect(audience.description.length).toBeGreaterThan(0);
-        expect(renderedText).not.toContain(audience.description);
+      expect(text(content)).not.toContain(category.description);
+      for (const item of category.items) {
+        expect(item.description.length).toBeGreaterThan(0);
+        expect(text(content)).not.toContain(item.description);
       }
     }
   });
 
-  it("uses a single desktop main row, with How it works, FAQs and exact Explore App in both menus", () => {
+  it.each(cases)("keeps the $kind hub independent of an accessible $surface disclosure", ({ kind, surface, hub, label, pages }) => {
     const runner = new HookRunner().render();
-    const nodes = elements(runner.tree);
-    expect(nodes.filter(e => e.props.className?.split(" ").includes("us-nav-shell"))).toHaveLength(1);
-    expect(nodes.some(e => e.props.className?.split(" ").includes("us-utility-nav"))).toBe(false);
-    expect(nodes.filter(e => e.type === "nav")).toHaveLength(2);
-    for (const surface of ["desktop", "mobile"] as const) {
-      const main = elements(mainNavigation(runner, surface)).filter(e => e.type === "a" && mainLinks.some(link => link.href === e.props.href));
-      expect(main.map(e => ({ href: e.props.href, label: text(e.props.children) }))).toEqual(mainLinks);
-      expect(new Set(main.map(e => e.props.href)).size).toBe(mainLinks.length);
-    }
-    expect(text(runner.tree)).not.toContain("Explore Personal AI Dentist");
+    const { button, content, container } = disclosureParts(runner, kind, surface);
+    expect(button.type).toBe("button");
+    expect(button.props.type).toBe("button");
+    expect(button.props["aria-label"]).toBe(`Open ${pages}`);
+    expect(button.props["aria-expanded"]).toBe(false);
+    expect(button.props["aria-controls"]).toBe(content.props.id);
+    expect(content.props.hidden).toBe(true);
+    const link = topLinks(container).find(e => e.props.href === hub)!;
+    expect(text(link)).toBe(label);
+    expect(link.props["aria-expanded"]).toBeUndefined();
+    openDisclosure(runner, kind, surface);
+    expect(disclosureParts(runner, kind, surface).button.props["aria-label"]).toBe(`Close ${pages}`);
+    expect(disclosureParts(runner, kind, surface).content.props.hidden).toBe(false);
+    click(runner, disclosureParts(runner, kind, surface).button);
+    expect(disclosureParts(runner, kind, surface).content.props.hidden).toBe(true);
   });
 
-  it.each(["desktop", "mobile"] as const)("closes navigation from every %s main link, with no duplicate mobile destinations", surface => {
-    const runner = new HookRunner().render();
-    for (const { href } of mainLinks) {
-      openPartners(runner, surface);
-      const link = elements(mainNavigation(runner, surface)).find(e => e.type === "a" && e.props.href === href)!;
-      click(runner, link);
-      expect(panel(runner, surface).props.hidden).toBe(true);
-      expect(hamburger(runner).props["aria-expanded"]).toBe(false);
-    }
-    const mobileHrefs = elements(mainNavigation(runner, "mobile")).filter(e => e.type === "a").map(e => e.props.href);
-    expect(new Set(mobileHrefs).size).toBe(mobileHrefs.length);
-  });
-
-  it.each(mainLinks)("marks the $label destination current in both main menus", ({ href }) => {
-    mocks.route = href;
-    const runner = new HookRunner().render();
-    for (const surface of ["desktop", "mobile"] as const) {
-      const link = elements(mainNavigation(runner, surface)).find(e => e.type === "a" && e.props.href === href)!;
-      expect(link.props["aria-current"]).toBe("page");
-    }
-  });
-
-  it("keeps the Partners hub link independent of a real, labelled disclosure button", () => {
-    const runner = new HookRunner().render();
-    for (const surface of ["desktop", "mobile"] as const) {
-      const button = disclosure(runner, surface);
-      expect(button.type).toBe("button");
-      expect(button.props.type).toBe("button");
-      expect(button.props["aria-label"]).toBe("Open partner pages");
-      expect(button.props["aria-expanded"]).toBe(false);
-      expect(button.props["aria-controls"]).toBe(panel(runner, surface).props.id);
-      expect(panel(runner, surface).props.hidden).toBe(true);
-      const hub = elements(group(runner, surface)).find(e => e.type === "a" && e.props.href === "/us/partners/")!;
-      expect(hub.props.children).toBe("Partners");
-      expect(hub.props["aria-expanded"]).toBeUndefined();
-    }
-    openPartners(runner, "desktop");
-    expect(disclosure(runner, "desktop").props["aria-label"]).toBe("Close partner pages");
-    expect(disclosure(runner, "desktop").props["aria-expanded"]).toBe(true);
-    expect(panel(runner, "desktop").props.hidden).toBe(false);
-    expect(panel(runner, "mobile").props.hidden).toBe(true);
-    click(runner, disclosure(runner, "desktop"));
-    expect(panel(runner, "desktop").props.hidden).toBe(true);
-  });
-
-  it.each(["desktop", "mobile"] as const)("leaves Tab and Shift+Tab native in the %s disclosure", surface => {
-    const runner = openPartners(new HookRunner().render(), surface);
+  it.each(cases)("keeps native Tab/Shift+Tab for $kind on $surface", ({ kind, surface }) => {
+    const runner = openDisclosure(new HookRunner().render(), kind, surface);
     const tab = key("Tab");
     const shiftTab = { key: "Tab", shiftKey: true, defaultPrevented: false, preventDefault: vi.fn() };
     [...windowListeners.get("keydown") ?? []].forEach(listener => listener(shiftTab));
     expect(tab.preventDefault).not.toHaveBeenCalled();
     expect(shiftTab.preventDefault).not.toHaveBeenCalled();
-    expect(panel(runner, surface).props.hidden).toBe(false);
-    for (const node of elements(group(runner, surface))) {
+    expect(disclosureParts(runner, kind, surface).content.props.hidden).toBe(false);
+    for (const node of elements(disclosureParts(runner, kind, surface).container)) {
       expect(node.props.role ?? "").not.toMatch(/^(menu|menubar|menuitem)$/);
       expect(node.props.tabIndex).toBeUndefined();
     }
   });
 
-  it.each(["desktop", "mobile"] as const)("closes %s on Escape and restores its disclosure button focus", surface => {
-    const runner = openPartners(new HookRunner().render(), surface);
-    const focus = disclosure(runner, surface).props.ref.current.focus;
+  it.each(cases)("closes $kind on $surface Escape and restores focus, then closes mobile navigation", ({ kind, surface }) => {
+    const runner = openDisclosure(new HookRunner().render(), kind, surface);
+    const focus = disclosureParts(runner, kind, surface).button.props.ref.current.focus;
     const event = key("Escape");
     expect(event.preventDefault).toHaveBeenCalledOnce();
     expect(focus).toHaveBeenCalledOnce();
     runner.render();
-    expect(panel(runner, surface).props.hidden).toBe(true);
+    expect(disclosureParts(runner, kind, surface).content.props.hidden).toBe(true);
     if (surface === "mobile") {
       expect(hamburger(runner).props["aria-expanded"]).toBe(true);
       const hamburgerFocus = hamburger(runner).props.ref.current.focus;
@@ -303,59 +276,70 @@ describe("U.S. Partners navigation contract", () => {
     }
   });
 
-  it.each(["desktop", "mobile"] as const)("closes %s only for an outside pointer, without stealing focus", surface => {
-    const runner = openPartners(new HookRunner().render(), surface);
-    const focus = disclosure(runner, surface).props.ref.current.focus;
-    pointer(new TestNode(group(runner, surface).props.ref.current));
-    runner.render();
-    expect(panel(runner, surface).props.hidden).toBe(false);
+  it.each(cases)("closes $kind on $surface only for outside pointers, without stealing focus", ({ kind, surface }) => {
+    const runner = openDisclosure(new HookRunner().render(), kind, surface);
+    const { button, container } = disclosureParts(runner, kind, surface);
+    const focus = button.props.ref.current.focus;
+    pointer(new TestNode(container.props.ref.current)); runner.render();
+    expect(disclosureParts(runner, kind, surface).content.props.hidden).toBe(false);
     pointer(new TestNode()); runner.render();
-    expect(panel(runner, surface).props.hidden).toBe(true);
+    expect(disclosureParts(runner, kind, surface).content.props.hidden).toBe(true);
     expect(focus).not.toHaveBeenCalled();
     expect(documentListeners.get("pointerdown")?.size).toBe(0);
   });
 
-  it.each(["desktop", "mobile"] as const)("retains %s focus inside, then closes for outside or lost focus", surface => {
-    const runner = openPartners(new HookRunner().render(), surface);
-    let container = group(runner, surface);
-    container.props.onBlur({ currentTarget: container.props.ref.current, relatedTarget: new TestNode(container.props.ref.current) });
-    runner.render();
-    expect(panel(runner, surface).props.hidden).toBe(false);
-    container = group(runner, surface);
-    container.props.onBlur({ currentTarget: container.props.ref.current, relatedTarget: new TestNode() });
-    runner.render();
-    expect(panel(runner, surface).props.hidden).toBe(true);
-    openPartners(runner, surface);
-    container = group(runner, surface);
-    container.props.onBlur({ currentTarget: container.props.ref.current, relatedTarget: null });
-    runner.render();
-    expect(panel(runner, surface).props.hidden).toBe(true);
+  it.each(cases)("retains $kind focus inside on $surface, then closes on lost/outside focus", ({ kind, surface }) => {
+    const runner = openDisclosure(new HookRunner().render(), kind, surface);
+    let { container } = disclosureParts(runner, kind, surface);
+    container.props.onBlur({ currentTarget: container.props.ref.current, relatedTarget: new TestNode(container.props.ref.current) }); runner.render();
+    expect(disclosureParts(runner, kind, surface).content.props.hidden).toBe(false);
+    container = disclosureParts(runner, kind, surface).container;
+    container.props.onBlur({ currentTarget: container.props.ref.current, relatedTarget: new TestNode() }); runner.render();
+    expect(disclosureParts(runner, kind, surface).content.props.hidden).toBe(true);
+    openDisclosure(runner, kind, surface);
+    container = disclosureParts(runner, kind, surface).container;
+    container.props.onBlur({ currentTarget: container.props.ref.current, relatedTarget: null }); runner.render();
+    expect(disclosureParts(runner, kind, surface).content.props.hidden).toBe(true);
   });
 
-  it.each(["desktop", "mobile"] as const)("closes %s and the hamburger on a route change", surface => {
-    const runner = openPartners(new HookRunner().render(), surface);
-    mocks.route = "/us/partners/businesses-organizations/employers/";
-    runner.render();
-    expect(panel(runner, surface).props.hidden).toBe(true);
+  it.each(cases)("closes $kind on $surface from every main, hub, category and child link", ({ kind, surface, hub, hrefs }) => {
+    const runner = new HookRunner().render();
+    for (const href of [...mainLinks.map(link => link.href), hub, ...hrefs]) {
+      openDisclosure(runner, kind, surface);
+      const link = elements(mainNavigation(runner, surface)).find(e => e.type === "a" && e.props.href === href)!;
+      click(runner, link);
+      expect(disclosureParts(runner, kind, surface).content.props.hidden).toBe(true);
+      expect(hamburger(runner).props["aria-expanded"]).toBe(false);
+    }
+  });
+
+  it.each(cases)("closes $kind on $surface on route change and marks the destination current", ({ kind, surface, hrefs }) => {
+    const runner = openDisclosure(new HookRunner().render(), kind, surface);
+    mocks.route = hrefs[hrefs.length - 1]; runner.render();
+    expect(disclosureParts(runner, kind, surface).content.props.hidden).toBe(true);
     expect(hamburger(runner).props["aria-expanded"]).toBe(false);
-    const current = elements(panel(runner, surface)).find(e => e.type === "a" && e.props.href === mocks.route)!;
+    const current = elements(disclosureParts(runner, kind, surface).content).find(e => e.type === "a" && e.props.href === mocks.route)!;
     expect(current.props["aria-current"]).toBe("page");
     expect(windowListeners.get("keydown")?.size).toBe(0);
     expect(documentListeners.get("pointerdown")?.size).toBe(0);
   });
 
-  it.each(["desktop", "mobile"] as const)("closes %s for every hub, category and child link", surface => {
+  it.each(["desktop", "mobile"] as const)("opens only one %s disclosure at a time", surface => {
     const runner = new HookRunner().render();
-    for (const href of partnerHrefs) {
-      openPartners(runner, surface);
-      const link = elements(group(runner, surface)).find(e => e.type === "a" && e.props.href === href)!;
-      click(runner, link);
-      expect(panel(runner, surface).props.hidden).toBe(true);
-      expect(hamburger(runner).props["aria-expanded"]).toBe(false);
+    for (const contract of contracts) {
+      openDisclosure(runner, contract.kind, surface);
+      for (const other of cases) expect(disclosureParts(runner, other.kind, other.surface).content.props.hidden).toBe(other.kind !== contract.kind || other.surface !== surface);
     }
   });
 
-  it("preserves core destinations, branding, U.S. return and both region selectors", () => {
+  it("keeps every mobile destination unique, with no customer links inside Partners", () => {
+    const runner = new HookRunner().render();
+    const hrefs = elements(mainNavigation(runner, "mobile")).filter(e => e.type === "a").map(e => e.props.href);
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+    expect(text(disclosureParts(runner, "partner", "mobile").content)).not.toMatch(/Employers|Associations|Unions|Businesses/);
+  });
+
+  it("preserves branding, U.S. return, calculator, download and both region selectors", () => {
     const runner = new HookRunner().render();
     const nodes = elements(runner.tree);
     const hrefs = nodes.filter(e => e.type === "a").map(e => e.props.href);
@@ -368,18 +352,9 @@ describe("U.S. Partners navigation contract", () => {
     expect(nodes.some(e => e.type === "a" && e.props.children === "Download app")).toBe(true);
   });
 
-  it("scopes opaque, three-column desktop styles and preserves responsive header safety", () => {
+  it("scopes opaque two-column partner/compact customer styles and responsive header safety", () => {
     const css = readFileSync(new URL("../client/src/components/us/UsPartnerNavigation.css", import.meta.url), "utf8");
-    expect(css).toContain(".us-experience .us-header .us-partner-panel");
-    expect(css).toContain("grid-template-columns: repeat(3, minmax(0, 1fr))");
-    expect(css).toContain("background: #fff");
-    expect(css).toContain("flex-wrap: nowrap");
-    expect(css).toContain("white-space: normal");
-    expect(css).toContain("prefers-reduced-motion: no-preference");
-    expect(css).toContain("@media (max-width: 1439px)");
-    expect(css).toContain("@media (min-width: 1440px)");
-    expect(css).toContain(".us-mobile-navigation:not([hidden])");
-    expect(css).toContain("display: block !important");
+    for (const fragment of [".us-experience .us-header .us-partner-panel", "grid-template-columns: repeat(2, minmax(0, 1fr))", "grid-template-columns: minmax(0, 1fr)", "background: #fff", "flex-wrap: nowrap", "white-space: normal", "prefers-reduced-motion: no-preference", "@media (max-width: 1439px)", "@media (min-width: 1440px)", ".us-mobile-navigation:not([hidden])", "display: block !important"]) expect(css).toContain(fragment);
     expect(css).not.toMatch(/us-partner-(?:group|item)-description/);
   });
 });

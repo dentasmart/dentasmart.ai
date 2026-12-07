@@ -1,4 +1,4 @@
-import { US_PARTNER_PAGES } from "./usPartnerPages";
+import { US_CUSTOMER_PAGES, US_PARTNER_PAGES } from "./usPartnerPages";
 /** Approved product facts, with the owner’s December 6 naming and live-offer refinement. Login navigation does not process payment. */
 export const US_BENEFIT_RELEASE_STATUS = "live" as const;
 export const US_BENEFIT_NAME = "DentaSmart Benefits Plan";
@@ -194,14 +194,14 @@ export const US_PAGES = [
     "intro": "Choose Individual or Family and Monthly or Yearly. Review the full commitment, then use the same DentaSmart login to continue on the web."
   },
   {
-    "title": "U.S. Dental Benefit and Clinic Partnerships | DentaSmart",
-    "description": "Explore DentaSmart partnerships for businesses, organizations, brokers, consultants, dental clinics and DSOs. Compare scope, costs and rollout needs.",
-    "heading": "Dental support for the people you serve",
-    "intro": "Explore dental support for employees, members or patients. We focus on businesses with 1–19 or 20–200 employees. Choose your audience to review app tools, costs and proposed partnership roles.",
+    "title": "U.S. Broker, Consultant & Clinic Partnerships | DentaSmart",
+    "description": "Explore DentaSmart partnerships for brokers, consultants, dental clinics and DSOs. Compare scope, costs and rollout needs.",
+    "heading": "Dental partnerships for advisers and clinics",
+    "intro": "Brokers, consultants, dental clinics and DSOs can explore a DentaSmart partnership. Choose your role to review app support, costs and responsibilities before proposing a rollout.",
     "path": "/us/partners"
   },
   {
-    "title": "U.S. Employer & Member Benefit Partnerships | DentaSmart",
+    "title": "Dental Benefits for Businesses & Organizations | DentaSmart",
     "description": "Discuss dental benefits for U.S. employers, self-funded groups, associations and unions. Review contribution options and a measured pilot before rollout.",
     "heading": "Choose dental support that fits your group",
     "intro": "We focus on businesses with 1–19 or 20–200 employees. Explore a first dental benefit, app support alongside insurance or a member offering for your association or union.",
@@ -228,6 +228,7 @@ export const US_PAGES = [
     "intro": "See premiums, membership fees and dentist bills together. Compare your household or employee benefit using dated insurance examples or your own policy, then check the assumptions behind each result.",
     "path": "/us/compare-dental-costs"
   },
+  ...US_CUSTOMER_PAGES,
   ...US_PARTNER_PAGES,
 ] as const;
 export type UsPagePath = typeof US_PAGES[number]["path"];
