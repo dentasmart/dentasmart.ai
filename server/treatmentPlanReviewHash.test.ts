@@ -48,9 +48,10 @@ describe("Treatment Plan Review fragment compatibility", () => {
     expect(clientSources).not.toContain("/pricing/#second-opinion");
   });
 
-  it("preserves only the compatible Pricing fragments instead of resetting the page to the top", () => {
+  it("preserves Pricing fragments and legacy Treatment Plan Review aliases instead of resetting to the top", () => {
     const scrollToTop = source("client/src/components/ScrollToTop.tsx");
 
-    expect(scrollToTop).toContain("isTreatmentPlanReviewHash(window.location.hash)");
+    expect(scrollToTop).toContain("followLocationFragment()");
+    expect(source("client/src/lib/fragmentNavigation.ts")).toContain("getTreatmentPlanReviewTargetId(hash)");
   });
 });

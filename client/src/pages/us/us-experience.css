@@ -441,11 +441,11 @@
   .us-experience .us-calc-table { padding: 16px; }
 }
 
-/* One U.S. bundle beside the globally available standalone app. */
+/* Benefits Plan leads; standalone Personal AI Dentist choices stay below its benefits. */
 .us-experience .us-pricing-hero { padding-block: 42px 56px; }
 .us-experience .us-pricing-hero h1 { font-size: clamp(2.2rem, 3.6vw, 3.35rem); }
 .us-experience .us-pricing-hero > .us-wrap > .us-hero-intro { max-width: 950px; margin-top: 18px; }
-.us-experience .us-pricing-choice-row { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); gap: 26px; align-items: stretch; margin-top: 34px; }
+.us-experience .us-pricing-choice-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: stretch; margin-top: 34px; }
 .us-experience .us-pricing-choice { min-width: 0; padding: 34px; border: 1px solid var(--us-rule); border-radius: 26px; background: #fff; display: flex; flex-direction: column; align-items: stretch; }
 .us-experience .us-pricing-choice-featured { border: 2px solid var(--us-teal); box-shadow: 0 12px 36px #0077840b; }
 .us-experience .us-pricing-choice > .us-eyebrow { margin-bottom: 12px; }
@@ -567,4 +567,20 @@
 .us-experience .us-context-screens .us-app-screen figcaption p { font-size: .875rem; }
 @media (max-width: 639px) {
   .us-experience .us-context-screens { grid-template-columns: 1fr; gap: 38px; }
+}
+
+/* One featured membership, with benefits beside the four-choice price selector. */
+.us-experience .us-benefits-lead { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px; }
+.us-experience .us-benefits-lead-copy { min-width: 0; }
+.us-experience .us-benefits-lead-copy > p { font-size: .87rem; line-height: 1.65; }
+.us-experience .us-benefits-lead-copy .us-check-list { margin-block: 10px; padding-top: 0; border-top: 0; }
+.us-experience .us-benefits-lead-copy .us-check-list li { padding-block: 5px; font-size: .87rem; }
+.us-experience .us-benefits-lead-price { min-width: 0; border-left: 1px solid var(--us-rule); padding-left: 32px; }
+.us-experience .us-benefits-lead-price .us-benefit-selector { margin-top: 0; }
+.us-experience .us-included-services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.us-experience .us-included-services h3 { margin-bottom: 16px; }
+.us-experience .us-included-services p { font-size: .93rem; }
+@media (max-width: 767px) {
+  .us-experience .us-benefits-lead, .us-experience .us-included-services { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .us-experience .us-benefits-lead-price { border-left: 0; padding-left: 0; border-top: 1px solid var(--us-rule); padding-top: 24px; }
 }

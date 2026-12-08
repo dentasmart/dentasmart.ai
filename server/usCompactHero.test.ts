@@ -13,17 +13,13 @@ describe("compact U.S. desktop hero", () => {
     expect(css).not.toMatch(/\.us-hero[^{}]*\{[^}]*overflow\s*:\s*(?:hidden|clip)/);
     expect(css).toContain("object-fit: contain");
   });
-  it("keeps both product choices and the actual selector at the top of pricing", () => {
+  it("leads with only Benefits Plan and the actual four-choice selector", () => {
     const pricing = source.slice(source.indexOf("function PricingChoices()"), source.indexOf("const appScreens"));
-    expect(pricing).toContain("DentaSmart Benefits Plan");
-    expect(pricing).toContain("Personal AI Dentist");
-    expect(pricing).toContain("Nationwide Discounted Dental Network");
-    expect(pricing).toContain("<PriceOffers compact />");
-    expect(pricing).toContain("$19.99 per case");
-    expect(pricing).toContain("$29.99 per case");
-    expect(pricing).toContain("$74.99/year Individual");
-    expect(pricing).toContain("$149.99/year Family");
-    expect(pricing).not.toContain('className="us-check-list"');
+    expect(pricing.match(/<article/g)).toHaveLength(1);
+    for (const value of ["DentaSmart Benefits Plan", "Personal AI Dentist", "Nationwide Discounted Dental Network", "<PriceOffers compact />", "All three digital assessments are unlimited"]) expect(pricing).toContain(value);
+    expect(pricing).not.toMatch(/\$19.99|\$29.99|\$74.99|\$149.99|Start with the app|See app-only details/);
+    expect(source.indexOf('id="network-benefits"')).toBeLessThan(source.indexOf('id="app-only"'));
+    expect(source).toContain('href="#app-only">Standalone Personal AI Dentist');
   });
   it("keeps every monthly commitment, total and member count visible in compact selection", () => {
     const compact = source.slice(source.indexOf("if (compact) return"), source.indexOf("return <><div className=\"us-offer-heading\""));

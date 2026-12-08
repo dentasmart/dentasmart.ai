@@ -16,9 +16,11 @@ describe("December 7 approved Benefits Plan screenshots", () => {
     expect(source).toContain("width: 1170, height: 2532");
     expect(source).toContain("width: 739, height: 1600");
   });
-  it("retains the existing photo and report-navigation assets without fabricated results", () => {
+  it("uses the existing photo and current owner-approved report-navigation assets without fabricated results", () => {
     expect(source).toContain("dentasmart-app-free-quick-check_303190e3.webp");
-    expect(source).toContain("dentasmart-app-ai-report-sections_5245a13a.webp");
+    expect(source).toContain("dentasmart-ai-report-sections-20261208_19803ba1.webp");
+    expect(source).not.toContain("dentasmart-app-ai-report-sections_5245a13a.webp");
+    expect(source).toContain("width: 852, height: 1846");
     expect(source).toContain("not six required photos");
     expect(source).toContain("not a patient’s results");
     expect(source).not.toMatch(/dentasmart-benefits-(?:fee|checkout|app-store)/);

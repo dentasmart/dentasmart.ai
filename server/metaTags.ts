@@ -996,7 +996,7 @@ const staticMeta: Record<string, MetaInfo> = {
   },
   "/us/pricing/": {
     title: "U.S. Pricing | Benefits Plan and App-Only Options",
-    description: "Choose Individual or Family and Monthly or Yearly for DentaSmart Benefits Plan. Compare the U.S. bundle with globally available Personal AI Dentist app options.",
+    description: "Explore DentaSmart Benefits Plan prices, unlimited Personal AI Dentist services and discounted dental network access. Standalone digital options are shown below.",
     canonical: "https://dentasmart.ai/us/pricing/",
   },
   "/us/find-a-dentist/": {

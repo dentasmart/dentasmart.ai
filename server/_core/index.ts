@@ -148,7 +148,7 @@ async function startServer() {
     "/dental-costs/dental-cleaning": "/dental-costs/dental-cleaning-cost",
     "/dental-costs/dental-implants-cost": "/dental-costs/dental-implant-cost",
     // Comparison aliases
-    "/comparisons/invisalign-vs-braces": "/compare/braces-vs-invisalign",
+    "/comparisons/invisalign-vs-braces": "/comparisons/braces-vs-invisalign",
     // Guide aliases
     "/guides/teeth-whitening": "/conditions/teeth-whitening",
     "/guides/when-to-get-second-opinion": "/guides/when-to-get-dental-second-opinion",

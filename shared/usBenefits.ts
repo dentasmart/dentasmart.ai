@@ -22,6 +22,14 @@ export const US_APP_ONLY_OFFERS = [
   { name: "Complete Care Individual", price: "$74.99", billing: "Per year", detail: "App-only annual membership for one person. No discounted-provider network.", href: "/pricing/#complete-care" },
   { name: "Complete Care Family", price: "$149.99", billing: "Per year", detail: "App-only annual membership for up to four total people, including the account holder. No discounted-provider network.", href: "/pricing/#complete-care" },
 ] as const;
+export const US_INCLUDED_SERVICES = [
+  { title: "Unlimited Quick Checks", detail: "Submit mouth photos or supported X-rays for analysis, findings and an Oral Health Score. Keep each report and compare submitted changes over time." },
+  { title: "Unlimited Treatment Plan Reviews", detail: "Want a second opinion on proposed care? Use Treatment Plan Review to understand submitted findings, treatment options and possible timing before deciding with your treating dentist." },
+  { title: "Unlimited Complete Oral Health Checkups", detail: "Answer guided questions and add your images for a broader report with treatment considerations, possible timelines, an Oral Health Score and risk assessment." },
+  { title: "Unlimited Dr. Din conversations", detail: "Ask Dr. Din about your reports and saved history. Keep dental records together, track scores and use personalized weekly tips and reminders for follow-up." },
+] as const;
+export const US_NETWORK_PROCEDURES = ["Routine oral exams", "Cleanings", "Crowns", "Root canals", "Dentures"] as const;
+export const US_NETWORK_EXPLANATION = "Membership gives you access to discounted fees at participating dentists through the Nationwide Discounted Dental Network. Examples include routine oral exams, cleanings and major work such as crowns, root canals and dentures. Confirm that your specific procedure qualifies and ask the office for its exact fee.";
 export const US_DIGITAL_BENEFITS = [
   "Unlimited Quick Checks, Complete Oral Health Checkups and Treatment Plan Reviews during active membership",
   "Oral Health Score and progress tracking based on submitted information",
@@ -140,9 +148,9 @@ export const US_PAGES = [
   {
     "path": "/us/pricing",
     "title": "U.S. Pricing | Benefits Plan and App-Only Options",
-    "description": "Choose Individual or Family and Monthly or Yearly for DentaSmart Benefits Plan. Compare the U.S. bundle with globally available Personal AI Dentist app options.",
-    "heading": "Choose your DentaSmart option.",
-    "intro": "Choose DentaSmart Benefits Plan for the U.S. app-and-network bundle, or start with Personal AI Dentist on its own. Pick Individual or Family, then Monthly or Yearly."
+    "description": "Explore DentaSmart Benefits Plan prices, unlimited Personal AI Dentist services and discounted dental network access. Standalone digital options are shown below.",
+    "heading": "Dental clarity and discounted care, in one plan.",
+    "intro": "Dental care is hard to plan when the treatment and the bill are unclear. DentaSmart Benefits Plan brings unlimited Personal AI Dentist services and discounted dental network access into one U.S. membership."
   },
   {
     "path": "/us/find-a-dentist",

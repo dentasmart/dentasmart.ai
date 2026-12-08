@@ -317,7 +317,7 @@ describe("U.S. price, family and geography boundaries", () => {
       { name: "Complete Care Family", price: "$149.99", href: "/pricing/#complete-care" },
     ]);
     const html = (await resolveSSRContent("/us/pricing/"))!.html;
-    expect(html).toContain("Separate app-only options");
+    expect(html).toContain("Standalone Personal AI Dentist, available globally.");
     for (const offer of US_APP_ONLY_OFFERS) {
       expect(html).toContain(`${offer.name}: ${offer.price}`);
       expect(html).toContain(`href="${offer.href}"`);

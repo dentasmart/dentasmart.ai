@@ -31,6 +31,7 @@ describe("brand-aligned web-first U.S. copy", () => {
     if (isUsCustomerPath(page.path)) expect(content.primaryHref).toBe("#business-discussion");
     else if (page.path.startsWith("/us/partners")) expect(content.primaryHref).toBe("#partner-discussion");
     else if (page.path === "/us/compare-dental-costs") expect(content.primaryHref).toBe("#cost-calculator");
+    else if (page.path === "/us") expect(content.primaryHref).toBe("/us/pricing/");
     else if (page.path === "/us/download") expect(content.primaryHref).toBe("#app-stores");
     else expect([US_BENEFITS_LOGIN_URL, "/us/join/", "/us/join/#plan-selection", "#plan-selection"]).toContain(content.primaryHref);
     expect(JSON.stringify(content)).not.toMatch(/staging|checkout.{0,20}not connected|(?:payment|enrollment|purchase).{0,30}(?:unavailable|disabled)|Check my ZIP/i);
@@ -44,7 +45,7 @@ describe("brand-aligned web-first U.S. copy", () => {
   });
   it("uses unchanged existing safe screen assets, never generated reports or sample identities", () => {
     const ui=source("client/src/pages/us/UsExperience.tsx");
-    for (const filename of ["dentasmart-app-free-quick-check_303190e3.webp", "dentasmart-app-ai-report-sections_5245a13a.webp"]) expect(ui).toContain("/manus-storage/"+filename);
+    for (const filename of ["dentasmart-app-free-quick-check_303190e3.webp", "public/dentasmart-ai-report-sections-20261208_19803ba1.webp"]) expect(ui).toContain("/manus-storage/"+filename);
     expect(ui).not.toMatch(/dentasmart-app-history|dentasmart-app-dr-din|john3|nori/);
     expect(ui).toContain("not six required photos");
     expect(ui).toContain("not a patient’s results");

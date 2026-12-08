@@ -30,8 +30,8 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     ],
     "payoffTitle": "Bring a clearer picture to your dental visit",
     "payoff": "You can bring a dentist-reviewed report and a confirmed office quote to the conversation. That may help you compare your care and payment options with your treating dentist before agreeing to treatment.",
-    "primaryCta": "Buy Benefits Plan",
-    "primaryHref": "https://subscription.dentasmart.ai/login",
+    "primaryCta": "Explore Dental Benefits Plan",
+    "primaryHref": "/us/pricing/",
     "faqs": [
       {
         "question": "What does the Benefits Plan cost?",
@@ -106,10 +106,10 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "seoIntent": ""
   },
   "/us/pricing": {
-    "heading": "Choose your DentaSmart option.",
-    "intro": "Choose DentaSmart Benefits Plan for the U.S. app-and-network bundle, or start with Personal AI Dentist on its own. Pick Individual or Family, then Monthly or Yearly.",
-    "answerTitle": "DentaSmart Benefits Plan or Personal AI Dentist",
-    "answer": "DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network in the U.S. The standalone app is available globally and has no dental discount network. Membership prices cover access and included app benefits; dental treatment is paid separately.",
+    "heading": "Dental clarity and discounted care, in one plan.",
+    "intro": "Dental care is hard to plan when the treatment and the bill are unclear. DentaSmart Benefits Plan brings unlimited Personal AI Dentist services and discounted dental network access into one U.S. membership.",
+    "answerTitle": "Unlimited Personal AI Dentist services, plus dental discounts",
+    "answer": "An active DentaSmart Benefits Plan includes unlimited Quick Checks, Treatment Plan Reviews and Complete Oral Health Checkups, plus Dr. Din conversations, score tracking and dental history. Every AI-generated report is reviewed and approved by licensed dentists before delivery. The Nationwide Discounted Dental Network adds access to participating dentists’ discounted fees. You pay the dental office separately for care.",
     "steps": [
       {
         "title": "Choose your Benefits Plan",

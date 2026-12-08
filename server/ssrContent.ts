@@ -29,6 +29,9 @@ import {
   US_BENEFITS_LOGIN_URL,
   US_CORE_FAQS,
   US_DIGITAL_BENEFITS,
+  US_INCLUDED_SERVICES,
+  US_NETWORK_EXPLANATION,
+  US_NETWORK_PROCEDURES,
   US_PLAN_DISCLOSURE,
   US_PLAN_ELIGIBILITY,
   US_PLAN_SAVINGS,
@@ -75,20 +78,21 @@ function generateUsPageContent(path: string): string | null {
   <ul>${US_DIGITAL_BENEFITS.map((benefit) => `<li>${escapeHtmlText(benefit)}</li>`).join("")}</ul>
   <p>A licensed dentist reviews and approves assessment reports before delivery. Dr. Din replies are AI-generated and not individually dentist-reviewed. Reports are informational and do not replace an in-person dental exam.</p>` : "";
   const benefitPrices = showPrices ? `
-  <h2>Benefits Plan pricing</h2>
+  <section id="benefit-membership"><h2>Benefits Plan pricing</h2>
   ${US_BENEFIT_OFFERS.map((offer) => `<section>
     <h3>${escapeHtmlText(offer.label)}: ${escapeHtmlText(offer.price)}${escapeHtmlText(offer.cadence)}</h3>
     <p>${escapeHtmlText(offer.commitment)}. ${escapeHtmlText(offer.total)}. ${escapeHtmlText(offer.members)}.</p>
     ${offer.cadence === "/year" ? `<p>${escapeHtmlText(offer.price)} paid for the year.</p>` : ""}
   </section>`).join("\n")}
-  <p>${escapeHtmlText(US_PLAN_DISCLOSURE)}. Treatment is paid separately. <a href="/us/faqs/">Read availability and membership FAQs</a>.</p>` : "";
+  <p>${escapeHtmlText(US_PLAN_DISCLOSURE)}. Treatment is paid separately. <a href="/us/faqs/">Read availability and membership FAQs</a>.</p></section>` : "";
   const appPrices = page.path === "/us/pricing" ? `
-  <h2>Separate app-only options</h2>
+  <section id="app-only"><h2>Standalone Personal AI Dentist, available globally.</h2><a href="/?view=app">Explore Personal AI Dentist</a>
   ${US_APP_ONLY_OFFERS.map((offer) => `<section>
     <h3>${escapeHtmlText(offer.name)}: ${escapeHtmlText(offer.price)} (${escapeHtmlText(offer.billing)})</h3>
     <p>${escapeHtmlText(offer.detail)}</p>
     <a href="${escapeHtmlText(offer.href)}">Explore ${escapeHtmlText(offer.name)}</a>
-  </section>`).join("\n")}` : "";
+  </section>`).join("\n")}</section>` : "";
+  const pricingInclusions = page.path === "/us/pricing" ? `<section id="compare-inclusions"><h2>Included during active membership</h2>${US_INCLUDED_SERVICES.map(service => `<section><h3>${escapeHtmlText(service.title)}</h3><p>${escapeHtmlText(service.detail)}</p></section>`).join("")}<p>Every AI-generated report is reviewed and approved by licensed dentists before delivery. Each assessment needs at least one valid mouth photo or supported X-ray. A treatment plan or quote is optional for Treatment Plan Review and is not enough alone. Dr. Din replies are AI-generated and not individually dentist-reviewed.</p></section><section id="network-benefits"><h2>A separate way to pay for in-person dental care.</h2><p>${escapeHtmlText(US_NETWORK_EXPLANATION)}</p><ul>${US_NETWORK_PROCEDURES.map(procedure => `<li>${escapeHtmlText(procedure)}</li>`).join("")}</ul><p>${escapeHtmlText(US_PLAN_SAVINGS)} ${escapeHtmlText(US_PLAN_SAVINGS_QUALIFIER)}</p><p>Cleaning discounts apply to the office’s eligible cleaning fee. Cleanings and other treatment are not free or prepaid.</p><h3>Compare it as a dental insurance alternative</h3><p>You pay membership for access, then pay the participating dentist directly for care. The plan does not pay claims or reimburse bills.</p><p>Already insured? Compare your insured estimate with the separate network fee for the same care. Discounts may not combine. Check the benefits you would give up before cancelling insurance.</p><a href="/us/find-a-dentist/">Confirm a participating dentist</a><a href="/us/dental-discount-plan-vs-insurance/">Benefits Plan vs. dental insurance</a></section>` : "";
   const faqs = page.path === "/us/faqs" ? US_CORE_FAQS : content.faqs;
   const faqContent = faqs.length ? `
   <h2>Questions before you choose</h2>
@@ -117,11 +121,14 @@ function generateUsPageContent(path: string): string | null {
   <p>${page.path === "/us" ? "DentaSmart · Dental Benefits Plan" : `${escapeHtmlText(brand.productName)} · ${escapeHtmlText(brand.tagline)}`}</p>
   <h1>${escapeHtmlText(page.heading)}</h1>
   <p>${escapeHtmlText(page.intro)}</p>
+  <a href="${escapeHtmlText(content.primaryHref)}">${escapeHtmlText(content.primaryCta)}</a>
+  ${page.path === "/us" ? `<a href="/?view=app">Explore Personal AI Dentist</a>` : ""}
   <section><h2>${escapeHtmlText(content.answerTitle)}</h2><p>${escapeHtmlText(content.answer)}</p></section>
   <h2>Your next steps</h2>
   <ol aria-label="Benefits Plan joining steps">${content.steps.map((step) => `<li><h3>${escapeHtmlText(step.title)}</h3><p>${escapeHtmlText(step.text)}</p></li>`).join("")}</ol>
   ${benefitDetails}
   ${benefitPrices}
+  ${pricingInclusions}
   ${appPrices}
   ${joinSelection}
   ${partnerContent}
