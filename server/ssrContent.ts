@@ -30,13 +30,17 @@ import {
   US_CORE_FAQS,
   US_DIGITAL_BENEFITS,
   US_INCLUDED_SERVICES,
-  US_NETWORK_EXPLANATION,
-  US_NETWORK_PROCEDURES,
   US_PLAN_DISCLOSURE,
   US_PLAN_ELIGIBILITY,
   US_PLAN_SAVINGS,
   US_PLAN_SAVINGS_QUALIFIER,
 } from "../shared/usBenefits";
+
+import {
+  US_NETWORK_CARE_CATEGORIES, US_NETWORK_USE_STEPS, US_NETWORK_PRICING_FAQS,
+  US_NETWORK_SAMPLE_FEES, US_NETWORK_SAMPLE_CAPTION, US_NETWORK_SAMPLE_INTRO,
+  US_NETWORK_SAMPLE_METHOD, US_NETWORK_SAMPLE_LIMIT, formatNetworkFee,
+} from "../shared/usNetworkPricing";
 
 const SITE_URL = "https://dentasmart.ai";
 const sourceControlledSsrPaths = new Set(staticRoutes.map((route) => route.path.replace(/\/+$/, "") || "/"));
@@ -92,7 +96,12 @@ function generateUsPageContent(path: string): string | null {
     <p>${escapeHtmlText(offer.detail)}</p>
     <a href="${escapeHtmlText(offer.href)}">Explore ${escapeHtmlText(offer.name)}</a>
   </section>`).join("\n")}</section>` : "";
-  const pricingInclusions = page.path === "/us/pricing" ? `<section id="compare-inclusions"><h2>Included during active membership</h2>${US_INCLUDED_SERVICES.map(service => `<section><h3>${escapeHtmlText(service.title)}</h3><p>${escapeHtmlText(service.detail)}</p></section>`).join("")}<p>Every AI-generated report is reviewed and approved by licensed dentists before delivery. Each assessment needs at least one valid mouth photo or supported X-ray. A treatment plan or quote is optional for Treatment Plan Review and is not enough alone. Dr. Din replies are AI-generated and not individually dentist-reviewed.</p></section><section id="network-benefits"><h2>A separate way to pay for in-person dental care.</h2><p>${escapeHtmlText(US_NETWORK_EXPLANATION)}</p><ul>${US_NETWORK_PROCEDURES.map(procedure => `<li>${escapeHtmlText(procedure)}</li>`).join("")}</ul><p>${escapeHtmlText(US_PLAN_SAVINGS)} ${escapeHtmlText(US_PLAN_SAVINGS_QUALIFIER)}</p><p>Cleaning discounts apply to the office’s eligible cleaning fee. Cleanings and other treatment are not free or prepaid.</p><h3>Compare it as a dental insurance alternative</h3><p>You pay membership for access, then pay the participating dentist directly for care. The plan does not pay claims or reimburse bills.</p><p>Already insured? Compare your insured estimate with the separate network fee for the same care. Discounts may not combine. Check the benefits you would give up before cancelling insurance.</p><a href="/us/find-a-dentist/">Confirm a participating dentist</a><a href="/us/dental-discount-plan-vs-insurance/">Benefits Plan vs. dental insurance</a></section>` : "";
+  const pricingInclusions = page.path === "/us/pricing" ? `<section id="compare-inclusions"><h2>Included during active membership</h2>${US_INCLUDED_SERVICES.map(service => `<section><h3>${escapeHtmlText(service.title)}</h3><p>${escapeHtmlText(service.detail)}</p></section>`).join("")}<p>Every AI-generated report is reviewed and approved by licensed dentists before delivery. Each assessment needs at least one valid mouth photo or supported X-ray. A treatment plan or quote is optional for Treatment Plan Review and is not enough alone. Dr. Din replies are AI-generated and not individually dentist-reviewed.</p></section><section id="network-benefits"><h2>Know what the dental network adds to your membership.</h2><p>When you need in-person care, your membership gives you access to participating dentists’ reduced fees. You pay the office for treatment; the membership does not pay the bill for you.</p><p>${escapeHtmlText(US_PLAN_SAVINGS)} ${escapeHtmlText(US_PLAN_SAVINGS_QUALIFIER)}</p><h3>From routine visits to major dental work</h3>${US_NETWORK_CARE_CATEGORIES.map(item => `<section><h4>${escapeHtmlText(item.title)}</h4><p>${escapeHtmlText(item.detail)}</p></section>`).join("")}
+    <h3>Choose a participating dentist</h3><p>Use any participating dentist and change participating dentists. Check the office’s current participation and fees before care.</p><h3>Use discounts again</h3><p>Visit as often as you need, with no annual network savings limit. You still pay for each visit, and your dentist recommends appropriate care.</p><h3>No insurance claim for the discount</h3><p>Present your active member card and pay the office’s applicable fee. Ask about any office forms or payment arrangements before the visit.</p>
+    <h3>Use the network in three steps</h3><ol>${US_NETWORK_USE_STEPS.map(step => `<li><h4>${escapeHtmlText(step.title)}</h4><p>${escapeHtmlText(step.text)}</p></li>`).join("")}</ol>
+    <h3>A dental insurance alternative with a different payment model</h3><p>You pay membership for access, then pay the participating dentist directly. There are no insurance claims paid or bills reimbursed by this membership. Already insured? Compare the insured estimate with the separate network fee for the same care. Discounts may not combine.</p><p>Check the benefits you would give up before cancelling insurance. ${escapeHtmlText(US_PLAN_ELIGIBILITY)}</p><a href="/us/find-a-dentist/">Confirm a participating dentist</a><a href="/us/dental-discount-plan-vs-insurance/">Benefits Plan vs. dental insurance</a>
+    <section id="sample-dental-fees"><h2>Sample dental fees: see how the discount works.</h2><p>${escapeHtmlText(US_NETWORK_SAMPLE_INTRO)}</p><table><caption>${escapeHtmlText(US_NETWORK_SAMPLE_CAPTION)}</caption><thead><tr><th scope="col">Dental procedure</th><th scope="col">Standard-fee benchmark</th><th scope="col">Sample network fee</th><th scope="col">Illustrative difference</th></tr></thead><tbody>${US_NETWORK_SAMPLE_FEES.map(row => `<tr><th scope="row">${escapeHtmlText(row.procedure)}</th><td>${formatNetworkFee(row.standard)}</td><td>${formatNetworkFee(row.network)}</td><td>${formatNetworkFee(row.standard-row.network)}</td></tr>`).join("")}</tbody></table><p>${escapeHtmlText(US_NETWORK_SAMPLE_METHOD)}</p><p>${escapeHtmlText(US_NETWORK_SAMPLE_LIMIT)}</p><a href="/us/compare-dental-costs/">Compare membership and treatment costs</a></section>
+    <h2>The details to know before you buy.</h2>${US_NETWORK_PRICING_FAQS.map(faq => `<section><h3>${escapeHtmlText(faq.question)}</h3><p>${escapeHtmlText(faq.answer)}</p></section>`).join("")}</section>` : "";
   const faqs = page.path === "/us/faqs" ? US_CORE_FAQS : content.faqs;
   const faqContent = faqs.length ? `
   <h2>Questions before you choose</h2>

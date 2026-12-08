@@ -87,7 +87,7 @@ export const US_CORE_FAQS = [
   },
   {
     "question": "Am I assigned to a dentist, and can I change dentists?",
-    "answer": "Assignment, switching and provider-choice rules for individual family members still need confirmation in the current agreement. Before changing dentists, confirm participation and costs with the office. Participation, fees and savings vary. Each member pays the participating office directly at the time of service; this is a discount plan, not insurance."
+    "answer": "You can use any participating dentist and change participating dentists. Confirm the specific office’s current participation and fees before care. A referral or a nearby office does not establish participation. You pay the participating dentist directly; this is a discount plan, not insurance."
   },
   {
     "question": "Does a referral to a nonparticipating specialist include a discount?",
@@ -111,7 +111,7 @@ export const US_CORE_FAQS = [
   },
   {
     "question": "Are orthodontic discounts included?",
-    "answer": "Orthodontic discounts are not confirmed. Before booking, check whether the exact procedure and dentist qualify and get the office's quote. The general savings range does not guarantee an orthodontic procedure qualifies. You pay the participating office directly; this is a discount plan, not insurance."
+    "answer": "The underlying network offers 20% off eligible orthodontic treatment, including braces. Confirm that the provider and exact procedure qualify, and get a written quote before treatment. This is separate from the general 20%–50% savings range. You pay the participating office directly; this is a discount plan, not insurance."
   },
   {
     "question": "What ages and family relationships qualify?",

@@ -584,3 +584,51 @@
   .us-experience .us-benefits-lead, .us-experience .us-included-services { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .us-experience .us-benefits-lead-price { border-left: 0; padding-left: 0; border-top: 1px solid var(--us-rule); padding-top: 24px; }
 }
+
+/* Pricing network detail and national examples; other tables are unchanged. */
+.us-experience .us-hero-network-summary { margin-top: 12px; }
+.us-experience .us-hero-detail-links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.us-experience .us-network-subheading { font-size: 1.5rem; margin-bottom: 24px; }
+.us-experience .us-network-care-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.us-experience .us-network-care-grid .us-card { padding: 28px; }
+.us-experience .us-network-care-grid svg { color: var(--us-teal); margin-bottom: 14px; }
+.us-experience .us-network-pricing h4 { color: var(--us-ink); font-family: inherit; font-weight: 500; margin: 0; }
+.us-experience .us-network-care-grid h4 { font-size: 1.15rem; line-height: 1.4; margin-bottom: 12px; }
+.us-experience .us-network-care-grid p, .us-experience .us-network-facts p, .us-experience .us-network-use-grid p { font-size: .93rem; }
+.us-experience .us-network-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding-block: 36px; margin-block: 36px; border-block: 1px solid var(--us-rule); }
+.us-experience .us-network-facts h3 { font-size: 1.1rem; line-height: 1.4; margin-bottom: 12px; }
+.us-experience .us-network-use > h3 { font-size: 1.5rem; margin-bottom: 26px; }
+.us-experience .us-network-use-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.us-experience .us-network-use-grid h4 { font-size: 1.15rem; margin-block: 16px 12px; line-height: 1.4; }
+.us-experience .us-network-insurance-note { margin-top: 36px; }
+.us-experience .us-network-insurance-note h3 { font-size: 1.3rem; margin-bottom: 16px; }
+.us-experience .us-network-insurance-note .us-small { margin-top: 18px; }
+.us-experience .us-network-samples, .us-experience .us-network-questions { margin-top: 64px; }
+.us-experience .us-network-fee-table { border: 1px solid var(--us-rule); border-radius: 20px; background: #ffffff; overflow: hidden; }
+.us-experience .us-network-fee-table table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.us-experience .us-network-fee-table caption { padding: 20px 24px; text-align: left; font-size: .93rem; font-weight: 600; color: var(--us-ink); }
+.us-experience .us-network-fee-table th, .us-experience .us-network-fee-table td { padding: 18px 24px; border-top: 1px solid var(--us-rule); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.us-experience .us-network-fee-table thead th { font-size: .82rem; line-height: 1.5; background: #eff9fa; }
+.us-experience .us-network-fee-table th:first-child { width: 40%; }
+.us-experience .us-network-fee-table tbody th { font-size: .9rem; line-height: 1.6; font-weight: 500; }
+.us-experience .us-network-fee-table td { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.us-experience .us-network-fee-table td:nth-child(3) { color: var(--us-teal); font-weight: 600; }
+.us-experience .us-network-fee-table tbody tr:nth-child(even) { background: #f8fbfb; }
+@media (max-width: 1099px) {
+  .us-experience .us-network-care-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .us-experience .us-network-fee-table th, .us-experience .us-network-fee-table td { padding: 16px; }
+}
+@media (max-width: 767px) {
+  .us-experience .us-network-facts, .us-experience .us-network-use-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .us-experience .us-network-care-grid { grid-template-columns: minmax(0, 1fr); }
+  .us-experience .us-network-samples, .us-experience .us-network-questions { margin-top: 44px; }
+  .us-experience .us-network-fee-table { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+  .us-experience .us-network-fee-table table, .us-experience .us-network-fee-table tbody { display: block; }
+  .us-experience .us-network-fee-table caption { display: block; padding: 0 0 20px; }
+  .us-experience .us-network-fee-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .us-experience .us-network-fee-table tbody tr { display: block; border: 1px solid var(--us-rule); border-radius: 18px; margin-bottom: 16px; padding: 18px 20px; background: #ffffff; }
+  .us-experience .us-network-fee-table th:first-child { width: auto; }
+  .us-experience .us-network-fee-table tbody th { display: block; padding: 0 0 12px; border: 0; font-weight: 600; font-size: 1rem; }
+  .us-experience .us-network-fee-table td { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; font-size: 1rem; }
+  .us-experience .us-network-fee-table td::before { content: attr(data-label); font-size: .82rem; line-height: 1.5; color: var(--us-ink); font-weight: 400; }
+}
