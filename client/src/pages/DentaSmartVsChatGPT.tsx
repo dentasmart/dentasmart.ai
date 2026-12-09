@@ -27,7 +27,7 @@ const comparisonRows = [
   { feature: "Cost context", dentasmart: "Yes. Helps you understand submitted treatment costs and prepare questions; it is not a provider quote or savings guarantee.", chatgpt: "General cost explanations only.", dentasmartWins: true },
   { feature: "Family oral-health tracking", dentasmart: "Yes. Complete Care Family includes separate profiles and records for up to 4 total members, including the account holder.", chatgpt: "Not designed for family dental profiles.", dentasmartWins: true },
   { feature: "Dentist visit history", dentasmart: "Yes. Stores visits, prescriptions, bills, notes, reports, images, and X-rays.", chatgpt: "Not built as a dental record system.", dentasmartWins: true },
-  { feature: "Dr. Din", dentasmart: "Yes. Dr. Din gives AI answers about your reports, findings, score, treatment explanations, and saved history. Individual replies are not reviewed by a dentist. Access depends on your plan or service.", chatgpt: "General chatbot without DentaSmart report context.", dentasmartWins: true },
+  { feature: "Dr. Din", dentasmart: "Your 24/7 Personal AI Dentist uses dentistry knowledge and your available dental history, analysis and reports for AI answers. Individual replies are not reviewed by a dentist. Access depends on your plan or service.", chatgpt: "General chatbot without DentaSmart report context.", dentasmartWins: true },
   { feature: "Best use", dentasmart: "Free Quick Checks, Treatment Plan Review, oral health monitoring, cost context, and family dental records.", chatgpt: "General Q&A and broad explanations. Verify current features directly.", dentasmartWins: false },
 ];
 

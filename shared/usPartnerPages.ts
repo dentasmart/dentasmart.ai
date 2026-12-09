@@ -183,7 +183,7 @@ export const US_CUSTOMER_PAGE_CONTENT = {
       },
       {
         "question": "Are Dr. Din chat replies dentist-reviewed?",
-        "answer": "Dr. Din replies are AI-generated and not individually dentist-reviewed. Reports depend on submitted information. They do not replace emergency care; patients and treating dentists decide care."
+        "answer": "Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din replies are AI-generated and not individually dentist-reviewed. Reports depend on submitted information. They do not replace emergency care; patients and treating dentists decide care."
       },
       {
         "question": "Should we send employee dental records?",
@@ -311,7 +311,7 @@ export const US_CUSTOMER_PAGE_CONTENT = {
       },
       {
         "question": "Does a dentist review app chat replies?",
-        "answer": "Dr. Din chat replies are AI-generated and are not individually dentist-reviewed. Generated assessment reports receive licensed-dentist review and approval before delivery."
+        "answer": "Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din chat replies are AI-generated and are not individually dentist-reviewed. Generated assessment reports receive licensed-dentist review and approval before delivery."
       }
     ],
     "visualRole": "Show association member communications or a neutral member discussion. Avoid implied endorsements, active enrollment portals or unconfirmed association program screens.",
@@ -430,7 +430,7 @@ export const US_PARTNER_PAGE_CONTENT = {
       },
       {
         "question": "Can members ask questions in the app?",
-        "answer": "Dr. Din chat replies are AI-generated and are not individually reviewed by dentists. Dentist-approved assessment reports are separate."
+        "answer": "Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din chat replies are AI-generated and are not individually reviewed by dentists. Dentist-approved assessment reports are separate."
       },
       {
         "question": "Can we promise a treatment saving?",
@@ -470,7 +470,7 @@ export const US_PARTNER_PAGE_CONTENT = {
       },
       {
         "title": "Keep clinical limits clear",
-        "text": "Licensed dentists review and approve every generated assessment report before delivery. Reports depend on submitted information and replace neither an in-person exam nor emergency care. Patients and treating dentists decide care. Dr. Din chat replies are AI-generated and are not individually dentist-reviewed."
+        "text": "Licensed dentists review and approve every generated assessment report before delivery. Reports depend on submitted information and replace neither an in-person exam nor emergency care. Patients and treating dentists decide care. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din chat replies are AI-generated and are not individually dentist-reviewed."
       },
       {
         "title": "Separate evaluation from administration",
@@ -550,7 +550,7 @@ export const US_PARTNER_PAGE_CONTENT = {
       },
       {
         "question": "Who reviews DentaSmart reports?",
-        "answer": "Licensed dentists review and approve every generated assessment report before delivery. Dr. Din chat replies are AI-generated and are not individually dentist-reviewed."
+        "answer": "Licensed dentists review and approve every generated assessment report before delivery. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din chat replies are AI-generated and are not individually dentist-reviewed."
       },
       {
         "question": "Will our clinic automatically receive patient records?",
@@ -612,7 +612,7 @@ export const US_PARTNER_PAGE_CONTENT = {
       },
       {
         "question": "Who reviews the app’s responses?",
-        "answer": "Licensed dentists review and approve every generated assessment report before delivery. Dr. Din chat replies are AI-generated and are not individually dentist-reviewed."
+        "answer": "Licensed dentists review and approve every generated assessment report before delivery. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din chat replies are AI-generated and are not individually dentist-reviewed."
       },
       {
         "question": "Can we connect our practice systems?",

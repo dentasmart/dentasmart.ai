@@ -139,7 +139,7 @@ export default function Download() {
             {[
               { icon: Zap, title: "Plain-Language Findings", desc: "AI analyzes submitted mouth photos and supported X-rays. Your Oral Health Score covers only assessable areas; compare scores from completed assessments over time." },
               { icon: Shield, title: "Privacy & Security", desc: "See our Privacy Policy for details on how DentaSmart handles your dental data." },
-              { icon: Heart, title: "Organized Next Steps", desc: "Broader assessments may include treatment considerations, suggested timelines, and risk assessment, depending on the service and available information. Ask Dr. Din about your reports and history; its answers are AI-generated and are not individually reviewed by a dentist." },
+              { icon: Heart, title: "Organized Next Steps", desc: "Broader assessments may include treatment considerations, suggested timelines, and risk assessment, depending on the service and available information. Dr. Din, your 24/7 Personal AI Dentist, uses dentistry knowledge and your available dental history, analysis and reports to explain next steps. Its answers are AI-generated and are not individually reviewed by a dentist. Access depends on your plan or message allowance." },
             ].map((item, idx) => (
               <motion.div
                 key={idx}

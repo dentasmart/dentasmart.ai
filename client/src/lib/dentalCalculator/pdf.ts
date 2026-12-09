@@ -186,7 +186,7 @@ export async function exportPdf(snapshot: CalculatorSnapshot): Promise<Uint8Arra
     paragraph(`Hypothetical five-year totals: starting ${moneyText(fiveYearTotal(hBase, selected.key))}; selected ${moneyText(fiveYearTotal(hOption, selected.key))}. Base totals and recommendation above remain unchanged. All rows/years and both cases are in CSV.`, 8.5);
   } else paragraph("AI savings what-if is off. Base estimates use 0% AI-driven care savings. No AI preference is monetized.", 8.5);
   paragraph("The sensitivity reduces only nonpreventive expense before recalculating claims, deductibles, caps and allowances. It does not change contracted unit fees, routine care, premiums, ASO or membership fees, and is not measured DentaSmart performance or guaranteed clinical savings.", 8);
-  paragraph("Personal AI Dentist value: dentist-reviewed assessment reports, monitoring, risk awareness, Treatment Plan Review, Dr. Din, portable family histories, weekly tips and reminders. Dr. Din responses are AI-generated and not individually dentist-reviewed. Nonfinancial value is not a cash credit.", 8);
+  paragraph("Personal AI Dentist value: dentist-reviewed assessment reports, monitoring, risk awareness, Treatment Plan Review, Dr. Din, portable family histories, weekly tips and reminders. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din responses are AI-generated and not individually dentist-reviewed. Nonfinancial value is not a cash credit.", 8);
 
   heading("Actual dental work | starting point / selected option");
   const groups = before?.feeGroups ?? [];

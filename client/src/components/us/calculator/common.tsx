@@ -233,8 +233,9 @@ export function AIValue({ compact = false }: { compact?: boolean }) {
           histories.
         </li>
         <li>
-          Dr. Din explanations using available reports and records, plus weekly
-          tips and reminders.
+          Dr. Din, your Personal AI Dentist, available 24/7. Answers use dentistry
+          knowledge and your available dental history, analysis and reports.
+          Weekly tips and reminders are also included.
         </li>
       </ul>
       <p className="dc-help">

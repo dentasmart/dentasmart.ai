@@ -525,7 +525,7 @@ export default function Pricing() {
               {
                 step: "3",
                 title: "Review your report and track changes",
-                desc: "Read your findings and Oral Health Score. Treatment considerations, suggested timelines and risk assessment depend on your service and submitted information. Ask Dr. Din about your report and compare completed checks in History. Replies are AI-generated, not individually dentist-reviewed.",
+                desc: "Read your findings and Oral Health Score, and compare completed checks in History. Treatment considerations, suggested timelines and risk assessment depend on your service and submitted information. Dr. Din is your 24/7 Personal AI Dentist, using dentistry knowledge and your available dental history, analysis and reports for explanations. Replies are AI-generated, not individually dentist-reviewed. Your plan's access limits apply.",
               },
             ].map((item, idx) => (
               <motion.div

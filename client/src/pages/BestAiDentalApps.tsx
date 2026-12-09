@@ -66,7 +66,7 @@ const faqs = [
   },
   {
     question: "How should I compare AI dental apps?",
-    answer: "Compare supported images, report limits, price, privacy, account requirements and next steps for care. DentaSmart's Oral Health Score reflects only areas that can be assessed from the information you submit. Completed assessments add to your score and report history. Dr. Din gives AI answers about your reports, findings and saved dental history, subject to your plan's message allowance. Individual chat answers are not reviewed by a dentist.",
+    answer: "Compare supported images, report limits, price, privacy, account requirements and next steps for care. DentaSmart's Oral Health Score reflects only areas that can be assessed from the information you submit. Completed assessments add to your score and report history. Dr. Din, your Personal AI Dentist, is available 24/7 within your plan's message allowance. It uses dentistry knowledge and your available dental history, analysis and reports for AI answers. Individual chat answers are not reviewed by a dentist.",
   },
   {
     question: "Are AI dental apps free?",

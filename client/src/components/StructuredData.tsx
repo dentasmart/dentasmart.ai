@@ -71,7 +71,7 @@ export function SoftwareApplicationSchema() {
     name: "DentaSmart",
     operatingSystem: "iOS, Android",
     applicationCategory: "HealthApplication",
-    description: "Your Personal AI Dentist analyzes mouth photos and supported X-rays. Reports can include findings, treatment considerations, suggested timelines, risk assessments and an Oral Health Score, based on your service and submitted information. Licensed dentists review and approve reports before delivery. Talk to Dr. Din about reports and history; individual chat answers are AI-generated and not individually dentist-reviewed. The app does not replace an in-person dental examination.",
+    description: "Your Personal AI Dentist analyzes mouth photos and supported X-rays. Reports can include findings, treatment considerations, suggested timelines, risk assessments and an Oral Health Score, based on your service and submitted information. Licensed dentists review and approve reports before delivery. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Individual chat answers are AI-generated and not individually dentist-reviewed. The app does not replace an in-person dental examination.",
     url: toSchemaUrl(SITE_URL),
     downloadUrl: toSchemaUrl("/download"),
     offers: [

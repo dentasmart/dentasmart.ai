@@ -57,7 +57,7 @@ export default function FAQs() {
       title: "Accuracy and Safety",
       faqs: [
         { q: "How should I use DentaSmart's AI results?", a: "Every AI-generated report is reviewed and approved by licensed dentists before delivery. Discuss the findings and next steps with your treating dentist. Results reflect the information you submit and do not replace an in-person dental examination." },
-        { q: "Is Dr. Din a real dentist?", a: "No. Dr. Din is an AI oral-health companion. Talk to Dr. Din about your reports, findings, Oral Health Score, treatment explanations, dental history, and dental questions. Individual chat answers are AI responses and are not individually reviewed by a dentist." },
+        { q: "Is Dr. Din a real dentist?", a: "No. Dr. Din is your Personal AI Dentist, available 24/7, not a licensed dentist. Free accounts include 10 messages once per account; continued access needs an eligible paid service or subscription. It uses dentistry knowledge and your available dental history, analysis and reports to explain findings, your Oral Health Score and treatment considerations. Access depends on your plan or message allowance. Individual chat answers are AI responses and are not individually reviewed by a dentist." },
         { q: "Can Dr. Din diagnose me?", a: "No. Dr. Din is AI. It can explain report findings and oral-health information, but a licensed dentist must examine you to confirm your care needs." },
       ],
     },

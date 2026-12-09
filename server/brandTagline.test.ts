@@ -86,7 +86,7 @@ describe("approved website brand tagline", () => {
     expect(home).toContain("Dr. Din's answers are AI-generated and are not individually reviewed by a dentist. Dr. Din cannot examine you or provide hands-on care.");
     expect(schemas).toContain(`${LEGACY_DEFINITION}. DentaSmart provides mouth-photo and supported X-ray analysis, treatment considerations, suggested timelines, risk assessments and Oral Health Score tracking based on your service and information.`);
     expect(schemas).toContain("Licensed dentists review and approve reports before delivery.");
-    expect(schemas).toContain("individual chat answers are AI-generated and not individually dentist-reviewed.");
+    expect(schemas).toContain("Individual chat answers are AI-generated and not individually dentist-reviewed.");
     expect(schemas).toContain("The app does not replace an in-person dental examination.");
   });
 

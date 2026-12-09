@@ -173,7 +173,7 @@ export default function Employers() {
             {[
               { title: "Plain-language reports", desc: "Analysis of submitted mouth photos and supported dental X-rays. Every AI-generated report is reviewed and approved by licensed dentists before delivery." },
               { title: "Decision preparation", desc: "Treatment considerations, possible alternatives, suggested timelines, risk assessment, and cost context, depending on the service and available records." },
-              { title: "Record organization", desc: "Track Oral Health Scores based on assessed areas, reports, and dental-visit records over time, with separate profiles when included. Ask Dr. Din about reports and oral health; its AI answers are not individually dentist-reviewed." },
+              { title: "Record organization", desc: "Track Oral Health Scores based on assessed areas, reports, and dental-visit records over time, with separate profiles when included. Dr. Din is your Personal AI Dentist, available 24/7 with access under your employer agreement. It uses dentistry knowledge and your available dental history, analysis and reports for explanations. Its AI answers are not individually dentist-reviewed." },
             ].map((item) => (
               <article key={item.title} className="rounded-3xl border border-stone-200 bg-white p-7">
                 <h3 className="mb-3 text-xl font-medium text-stone-900">{item.title}</h3>

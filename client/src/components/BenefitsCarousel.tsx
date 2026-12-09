@@ -47,7 +47,7 @@ const benefits = [
     tag: "Talk to Dr. Din",
     title: "Talk to Dr. Din About Your Reports",
     desc: "Ask about findings, treatment considerations and saved history.",
-    detail: "Dr. Din uses your available records to explain your reports and answer oral-health questions. Chat answers are AI-generated and are not individually reviewed by dentists. Shown: an example conversation in the app.",
+    detail: "Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to answer oral-health questions, within your plan's access limits. Chat answers are AI-generated and are not individually reviewed by dentists. Shown: an example conversation in the app.",
     image: "/manus-storage/public/dentasmart-app-dr-din-report_3021ed15.webp"
   }
 ];

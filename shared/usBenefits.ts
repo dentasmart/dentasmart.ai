@@ -67,7 +67,7 @@ export const US_CORE_FAQS = [
   },
   {
     "question": "Are Dr. Din answers reviewed by a dentist?",
-    "answer": "Dr. Din gives AI-generated replies that are not individually dentist-reviewed. A licensed dentist reviews and approves assessment findings, scores, risk assessments and reports before delivery."
+    "answer": "Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din gives AI-generated replies that are not individually dentist-reviewed. A licensed dentist reviews and approves assessment findings, scores, risk assessments and reports before delivery."
   },
   {
     "question": "What happens when paid membership ends?",

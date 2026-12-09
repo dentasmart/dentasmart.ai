@@ -47,7 +47,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "Are the reports and Dr. Din replies dentist-reviewed?",
-        "answer": "A licensed dentist reviews and approves assessment findings, scores, risk assessments and reports before delivery. Dr. Din replies are AI-generated and are not individually dentist-reviewed. Reports are informational and do not replace an in-person exam."
+        "answer": "A licensed dentist reviews and approves assessment findings, scores, risk assessments and reports before delivery. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din replies are AI-generated and are not individually dentist-reviewed. Reports are informational and do not replace an in-person exam."
       },
       {
         "question": "Can I use the app without joining?",
@@ -95,7 +95,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "Are app reports and Dr. Din answers dentist-reviewed?",
-        "answer": "A licensed dentist reviews and approves assessment findings, scores, risk assessments and reports before delivery. Dr. Din replies are AI-generated and are not individually dentist-reviewed. Reports are informational and do not replace an in-person dental exam. You and your treating dentist decide care."
+        "answer": "A licensed dentist reviews and approves assessment findings, scores, risk assessments and reports before delivery. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din replies are AI-generated and are not individually dentist-reviewed. Reports are informational and do not replace an in-person dental exam. You and your treating dentist decide care."
       },
       {
         "question": "Can I use the app without joining?",
@@ -143,7 +143,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "Are reports and Dr. Din replies both dentist-reviewed?",
-        "answer": "A licensed dentist reviews and approves assessment reports before release. Dr. Din replies are AI-generated and not individually dentist-reviewed. Full Quick Check and one-time Treatment Plan Review include unlimited chat for 30 days; Benefits Plan membership includes unlimited chat while active. Reports do not replace an in-person dental exam."
+        "answer": "A licensed dentist reviews and approves assessment reports before release. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din replies are AI-generated and not individually dentist-reviewed. Full Quick Check and one-time Treatment Plan Review include unlimited chat for 30 days; Benefits Plan membership includes unlimited chat while active. Reports do not replace an in-person dental exam."
       },
       {
         "question": "What should I check about renewal and cancellation?",
@@ -195,7 +195,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "Can the app decide what treatment I need?",
-        "answer": "Reports are informational and do not replace an in-person dental exam. A licensed dentist reviews and approves assessment reports before delivery. Dr. Din replies are AI-generated and not individually dentist-reviewed. You and your treating dentist decide care."
+        "answer": "Reports are informational and do not replace an in-person dental exam. A licensed dentist reviews and approves assessment reports before delivery. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din replies are AI-generated and not individually dentist-reviewed. You and your treating dentist decide care."
       }
     ],
     "visualRole": "report",
@@ -239,7 +239,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "Does a dentist review my report and Dr. Din answers?",
-        "answer": "A licensed dentist reviews and approves assessment findings, scores, risk assessments and reports before delivery. Dr. Din answers are AI-generated and are not individually dentist-reviewed. Reports are informational; you and your treating dentist decide care. For urgent or worsening symptoms, seek prompt dental or medical care rather than waiting for a report. Seek emergency care for severe symptoms."
+        "answer": "A licensed dentist reviews and approves assessment findings, scores, risk assessments and reports before delivery. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din answers are AI-generated and are not individually dentist-reviewed. Reports are informational; you and your treating dentist decide care. For urgent or worsening symptoms, seek prompt dental or medical care rather than waiting for a report. Seek emergency care for severe symptoms."
       },
       {
         "question": "Can I use the plan at any dental office?",
@@ -287,7 +287,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "Are Dr. Din answers reviewed by a dentist?",
-        "answer": "Dr. Din gives AI-generated replies that are not individually dentist-reviewed. A licensed dentist reviews and approves assessment findings, scores, risk assessments and reports before delivery."
+        "answer": "Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din gives AI-generated replies that are not individually dentist-reviewed. A licensed dentist reviews and approves assessment findings, scores, risk assessments and reports before delivery."
       },
       {
         "question": "What does monthly billing commit me to?",
@@ -301,7 +301,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "heading": "Questions about your teeth?",
     "intro": "Choosing dental insurance or a Benefits Plan can be confusing. Start with Free Quick Check to understand your mouth photos or X-rays. Download DentaSmart for iOS or Android, with no Benefits Plan required.",
     "answerTitle": "Your Personal AI Dentist helps you understand your teeth",
-    "answer": "DentaSmart analyzes the mouth photos or supported dental X-rays you submit. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Read the findings and Oral Health Score, then ask Dr. Din about your report. Dr. Din replies are AI-generated.",
+    "answer": "DentaSmart analyzes the mouth photos or supported dental X-rays you submit. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Read the findings and Oral Health Score, then ask Dr. Din about your report. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din replies are AI-generated and not individually dentist-reviewed.",
     "steps": [
       {
         "title": "Download DentaSmart",
@@ -331,7 +331,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "Are reports and Dr. Din chat reviewed the same way?",
-        "answer": "Every AI-generated report is reviewed and approved by licensed dentists before delivery. Dr. Din replies are AI-generated and are not individually dentist-reviewed. Your treating dentist examines you and decides care with you."
+        "answer": "Every AI-generated report is reviewed and approved by licensed dentists before delivery. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din replies are AI-generated and are not individually dentist-reviewed. Your treating dentist examines you and decides care with you."
       },
       {
         "question": "Does downloading the app make me a Benefits Plan member?",
@@ -387,7 +387,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "Are app reports and Dr. Din chat both dentist-reviewed?",
-        "answer": "A licensed dentist reviews and approves assessment findings, scores, risk assessments and reports before delivery. Dr. Din replies are AI-generated and are not individually dentist-reviewed. Reports are informational; you and your treating dentist decide care."
+        "answer": "A licensed dentist reviews and approves assessment findings, scores, risk assessments and reports before delivery. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din replies are AI-generated and are not individually dentist-reviewed. Reports are informational; you and your treating dentist decide care."
       }
     ],
     "visualRole": "report",
@@ -431,7 +431,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "Can an app report replace a dental exam?",
-        "answer": "No. Assessment reports are informational. A licensed dentist reviews and approves reports before delivery, but they do not replace an in-person exam. Dr. Din replies are AI-generated and not individually dentist-reviewed. You and your treating dentist decide care."
+        "answer": "No. Assessment reports are informational. A licensed dentist reviews and approves reports before delivery, but they do not replace an in-person exam. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din replies are AI-generated and not individually dentist-reviewed. You and your treating dentist decide care."
       },
       {
         "question": "Can I use the discounts with dental insurance?",
@@ -541,7 +541,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "heading": "Choose dental support that fits your group",
     "intro": "We focus on businesses with 1–19 or 20–200 employees. Explore a first dental benefit, app support alongside insurance or a member offering for your association or union.",
     "answerTitle": "App support and a separate dental discount route",
-    "answer": "The DentaSmart Benefits Plan is a discount plan, not insurance. Active membership includes unlimited Quick Checks, Complete Oral Health Checkups and Treatment Plan Reviews. Members submit mouth photos or supported X-rays. A licensed dentist reviews and approves assessment findings and reports before release. Dr. Din offers AI chat answers that are not individually dentist-reviewed. The separate Nationwide Discounted Dental Network gives eligible members access to participating dentists’ discounted fees. Members pay dentists directly for treatment. The app does not replace an exam or emergency care. Members and their treating dentists decide care.",
+    "answer": "The DentaSmart Benefits Plan is a discount plan, not insurance. Active membership includes unlimited Quick Checks, Complete Oral Health Checkups and Treatment Plan Reviews. Members submit mouth photos or supported X-rays. A licensed dentist reviews and approves assessment findings and reports before release. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din offers AI chat answers that are not individually dentist-reviewed. The separate Nationwide Discounted Dental Network gives eligible members access to participating dentists’ discounted fees. Members pay dentists directly for treatment. The app does not replace an exam or emergency care. Members and their treating dentists decide care.",
     "sections": [
       {
         "title": "If you do not offer dental benefits",
@@ -607,7 +607,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "sections": [
       {
         "title": "Start with the client's needs",
-        "text": "A client without dental benefits may want help understanding both treatment and member-paid fees. An insured client may want app support alongside existing benefits. A self-funded client may want to discuss a measured pilot. The app includes Treatment Plan Review, saved reports and Dr. Din AI chat. A licensed dentist reviews assessment reports before release; individual chat replies are not dentist-reviewed. Members still need a treating dentist for an exam and care."
+        "text": "A client without dental benefits may want help understanding both treatment and member-paid fees. An insured client may want app support alongside existing benefits. A self-funded client may want to discuss a measured pilot. The app includes Treatment Plan Review and saved reports. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. A licensed dentist reviews assessment reports before release; individual chat replies are not dentist-reviewed. Members still need a treating dentist for an exam and care."
       },
       {
         "title": "Check where members would seek care",
@@ -647,7 +647,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "What should we tell clients about the app's dental review?",
-        "answer": "A licensed dentist reviews and approves assessment findings and reports before release. Dr. Din gives AI chat replies that are not individually dentist-reviewed. An assessment needs at least one valid mouth photo or supported X-ray. A treatment plan or quote is optional for Treatment Plan Review and is not enough by itself. Reports support discussion with the treating dentist and do not replace an exam or emergency care."
+        "answer": "A licensed dentist reviews and approves assessment findings and reports before release. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din gives AI chat replies that are not individually dentist-reviewed. An assessment needs at least one valid mouth photo or supported X-ray. A treatment plan or quote is optional for Treatment Plan Review and is not enough by itself. Reports support discussion with the treating dentist and do not replace an exam or emergency care."
       },
       {
         "question": "How should we scope costs for a client?",
@@ -673,7 +673,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "title": "Keep treatment-plan questions tied to the evidence",
-        "text": "Treatment Plan Review helps patients understand possible priorities, alternatives and questions to bring to their treating dentist. It requires at least one valid mouth photo or supported dental X-ray. A dentist's plan or quote is optional and is not enough on its own. Differences in a review are prompts for clarification, not proof the treating dentist is wrong. Between visits, patients can revisit their reports and history or ask Dr. Din to explain terms and follow-up instructions. Dr. Din replies are AI-generated and are not individually dentist-reviewed. The treating dentist decides care after the needed examination."
+        "text": "Treatment Plan Review helps patients understand possible priorities, alternatives and questions to bring to their treating dentist. It requires at least one valid mouth photo or supported dental X-ray. A dentist's plan or quote is optional and is not enough on its own. Differences in a review are prompts for clarification, not proof the treating dentist is wrong. Between visits, patients can revisit their reports and history or ask Dr. Din to explain terms and follow-up instructions. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din replies are AI-generated and are not individually dentist-reviewed. The treating dentist decides care after the needed examination."
       },
       {
         "title": "Scope review and routing around your clinic",
@@ -701,7 +701,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "faqs": [
       {
         "question": "Who reviews reports, and who decides treatment?",
-        "answer": "A licensed dentist must review and approve assessment findings, scores, risk assessments and reports before release. If we scope clinic-owned review, the clinic's licensed-dentist roles and approval process must preserve that rule. Dr. Din chat replies are AI-generated and are not individually dentist-reviewed. Reports are informational and do not replace an in-person exam. The treating dentist decides care."
+        "answer": "A licensed dentist must review and approve assessment findings, scores, risk assessments and reports before release. If we scope clinic-owned review, the clinic's licensed-dentist roles and approval process must preserve that rule. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din chat replies are AI-generated and are not individually dentist-reviewed. Reports are informational and do not replace an in-person exam. The treating dentist decides care."
       },
       {
         "question": "Would our team get automatic access to patient records?",

@@ -153,7 +153,7 @@ export default function HowItWorks() {
               Compare new assessments with past Oral Health Scores and reports in History, and add dentist-visit records to keep your history up to date. If you have pain, swelling, bleeding, trauma, or another urgent concern, contact a dental professional rather than relying on the app. Do not wait for a report if symptoms are urgent or worsening; seek emergency care for severe symptoms.
             </p>
             <p className="text-stone-700 leading-relaxed ml-[52px]">
-              Ask Dr. Din about report findings, your Oral Health Score, treatment explanations, and dental history, using your available records as context. Individual Dr. Din answers are AI responses and are not individually reviewed by a dentist. Dr. Din cannot examine you or provide hands-on care.
+              Dr. Din is your Personal AI Dentist, available 24/7 within your plan's access limits. It uses dentistry knowledge and your available dental history, analysis and reports to explain findings, your Oral Health Score and treatment considerations. Individual Dr. Din answers are AI responses and are not individually reviewed by a dentist. Dr. Din cannot examine you or provide hands-on care.
             </p>
           </div>
         </div>

@@ -91,7 +91,7 @@ const whatYouGet = [
   "Treatment considerations and suggested timelines",
   "Cost context where supported by the assessment",
   "Score and report history as you add new checks",
-  "AI answers from Dr. Din about your reports and history, as your plan allows",
+  "Dr. Din, your 24/7 Personal AI Dentist for report and history questions, as your plan allows",
   "Questions to discuss with a dentist",
 ];
 
@@ -114,7 +114,7 @@ const faqs = [
   },
   {
     q: "Does this replace going to the dentist?",
-    a: "No. DentaSmart helps you understand findings and track oral health as you add checks and records. It does not replace an in-person dental examination, hands-on care, or treatment decisions made with your treating dentist. Dr. Din answers questions using your reports and history, as your plan allows. These are AI replies, not individually reviewed by a dentist.",
+    a: "No. DentaSmart helps you understand findings and track oral health as you add checks and records. It does not replace an in-person dental examination, hands-on care, or treatment decisions made with your treating dentist. Dr. Din, your 24/7 Personal AI Dentist, uses dentistry knowledge and your available dental history, analysis and reports to answer questions, as your plan allows. These are AI replies, not individually reviewed by a dentist.",
   },
   {
     q: "Is my data private?",

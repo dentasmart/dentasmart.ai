@@ -99,7 +99,7 @@ function getSoftwareApplicationSchema(): Record<string, unknown> {
     name: company.name,
     operatingSystem: "iOS, Android",
     applicationCategory: "HealthApplication",
-    description: "Your Personal AI Dentist analyzes mouth photos and supported X-rays. Reports can include findings, treatment considerations, suggested timelines, risk assessments and an Oral Health Score, based on your service and submitted information. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Talk to Dr. Din about reports and saved history; individual chat answers are AI-generated and not individually dentist-reviewed. Free Quick Check is unlimited, with limited free X-ray findings. The app does not replace an in-person dental examination or hands-on treatment.",
+    description: "Your Personal AI Dentist analyzes mouth photos and supported X-rays. Reports can include findings, treatment considerations, suggested timelines, risk assessments and an Oral Health Score, based on your service and submitted information. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Individual chat answers are AI-generated and not individually dentist-reviewed. Free Quick Check is unlimited, with limited free X-ray findings. The app does not replace an in-person dental examination or hands-on treatment.",
     url: toSchemaUrl(SITE_URL),
     downloadUrl: toSchemaUrl("/download"),
     installUrl: [app.iosUrl, app.androidUrl],
@@ -148,7 +148,7 @@ function getHowToSchema(): Record<string, unknown> {
     step: [
       { "@type": "HowToStep", position: 1, name: "Add Your Information", text: "Add at least one valid mouth photo or supported X-ray. Either or both are accepted. Add history, symptoms and an optional treatment plan or quote as relevant to your service." },
       { "@type": "HowToStep", position: 2, name: "Receive Your Dentist-Reviewed Report", text: "DentaSmart analyzes your submission. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Review findings and, depending on your service and information, treatment considerations, suggested timelines, risk assessments and an Oral Health Score." },
-      { "@type": "HowToStep", position: 3, name: "Talk to Dr. Din and Track Your History", text: "Talk to Dr. Din about your report and saved history. Track reports and scores over time. Individual chat answers are AI-generated and are not individually reviewed by dentists." },
+      { "@type": "HowToStep", position: 3, name: "Talk to Dr. Din and Track Your History", text: "Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Track reports and scores over time. Individual chat answers are AI-generated and are not individually reviewed by dentists." },
     ],
   };
 }

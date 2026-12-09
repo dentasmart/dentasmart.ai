@@ -14,7 +14,7 @@ import FAQSchema from "@/components/FAQSchema";
 import { HowToSchema } from "@/components/StructuredData";
 
 const homeFaqs = [
-  { question: "What is DentaSmart?", answer: "DentaSmart is Your Personal AI Dentist in Your Pocket. It analyzes submitted mouth photos and supported dental X-rays. Depending on the service and available information, reports include detailed findings, treatment considerations, suggested timelines, and risk assessment. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Track your Oral Health Score and history, and talk to Dr. Din, the AI companion, about your reports and oral health." },
+  { question: "What is DentaSmart?", answer: "DentaSmart is Your Personal AI Dentist in Your Pocket. It analyzes submitted mouth photos and supported dental X-rays. Depending on the service and available information, reports include detailed findings, treatment considerations, suggested timelines, and risk assessment. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Track your Oral Health Score and history. Dr. Din is your 24/7 Personal AI Dentist for questions, using dentistry knowledge and your available dental history, analysis and reports. Its AI-generated replies are not individually reviewed by a dentist; access depends on your plan or message allowance." },
   { question: "Who is DentaSmart for?", answer: "DentaSmart is for people who want to understand their mouth photos, X-rays, or treatment plans and keep track of oral health between dental visits. It can help individuals and families organize records and questions, including when dental anxiety, a confusing estimate, or a lack of insurance makes planning care harder. Persistent or urgent symptoms need professional care." },
   { question: "How much does DentaSmart cost?", answer: "Free Quick Check is unlimited. Full Quick Check is $19.99 per case, Treatment Plan Review is $29.99 per case, and Complete Care is $74.99/year for individuals or $149.99/year for families of up to 4 members. Additional family members beyond 4 are $19.99/year each." },
   { question: "How is DentaSmart different from ChatGPT?", answer: "ChatGPT is a general AI assistant. DentaSmart is built for supported oral-health workflows, including Free Quick Check, Full Quick Check, Treatment Plan Review, Oral Health Score tracking, dental records, family profiles, cost context, and guidance from Dr. Din.", link: "/compare/dentasmart-vs-chatgpt-dental/", linkText: "Read the full DentaSmart vs ChatGPT comparison" },
@@ -399,7 +399,7 @@ export default function Home() {
                 "Review treatment options, with a dentist's plan if available",
                 "Review risk assessment based on available information",
                 "Organize dental records for yourself and your family",
-                "Talk to Dr. Din, the AI companion, about your reports and oral health"
+                "Ask Dr. Din, your Personal AI Dentist, about your reports and oral health"
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-3">
                   <CheckCircle className="w-5 h-5 text-primary/80 mt-0.5 flex-shrink-0" />
@@ -638,13 +638,13 @@ export default function Home() {
               Dr. Din
             </div>
             <h2 className="text-4xl md:text-5xl font-normal text-black mb-6">
-              Talk to Dr. Din, your <span className="italic text-primary">AI oral health companion.</span>
+              Talk to Dr. Din, your <span className="italic text-primary">Personal AI Dentist.</span>
             </h2>
             <p className="text-xl text-stone-700 font-light leading-relaxed mb-6 max-w-3xl mx-auto">
-              Talk with Dr. Din about your report findings, treatment explanations, dental history, or everyday oral-health questions.
+              Available 24/7, Dr. Din uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health.
             </p>
             <p className="text-lg text-stone-700 leading-relaxed mb-6 max-w-3xl mx-auto">
-              Dr. Din uses your reports and permitted history to explain your Oral Health Score, treatment considerations, and follow-up guidance, and help you prepare questions before or after a dental visit.
+              Ask about your Oral Health Score, treatment considerations or everyday dental questions, and prepare for a visit with your dentist. Dr. Din uses only your permitted context; access depends on your plan or message allowance.
             </p>
             <p className="text-lg text-stone-800 font-medium max-w-2xl mx-auto">
               Dr. Din's answers are AI-generated and are not individually reviewed by a dentist. Dr. Din cannot examine you or provide hands-on care.

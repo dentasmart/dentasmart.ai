@@ -22,7 +22,7 @@ const pathways = [
   {
     icon: History,
     title: "Keep Records Together",
-    description: "With an active Complete Care membership, track Oral Health Scores and reports from your submitted assessments, keep your dental history, and get reminders. Ask Dr. Din about your records; its AI answers are not individually dentist-reviewed. Complete Care Family keeps each person's records separate.",
+    description: "With an active Complete Care membership, track Oral Health Scores and reports from your submitted assessments, keep your dental history, and get reminders. Dr. Din, your 24/7 Personal AI Dentist, uses dentistry knowledge and your available dental history, analysis and reports for explanations. Its AI answers are not individually dentist-reviewed. Complete Care Family keeps each person's records separate.",
     link: "/pricing/#complete-care",
     label: "Explore Complete Care",
   },

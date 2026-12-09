@@ -44,7 +44,7 @@ const compareData: Record<string, CompareData> = {
       { feature: "Oral Health Score", dentasmart: "0–100 score based on areas the submitted images allow us to assess", competitor: "Verify current features", dentasmartWins: true },
       { feature: "Risk and treatment guidance", dentasmart: "Risk assessment, treatment considerations and suggested timelines, depending on the service and available information", competitor: "Verify current features and limitations", dentasmartWins: true },
       { feature: "Oral health history", dentasmart: "Scores, reports and records from completed checks and saved visits", competitor: "Verify current memory and record features", dentasmartWins: true },
-      { feature: "Dental questions", dentasmart: "Dr. Din gives AI answers using available reports and history; replies are not individually dentist-reviewed", competitor: "General AI answers; verify current features", dentasmartWins: false },
+      { feature: "Dental questions", dentasmart: "Dr. Din, your 24/7 Personal AI Dentist, uses dentistry knowledge and your available dental history, analysis and reports. Replies are AI-generated, not individually dentist-reviewed; plan access applies", competitor: "General AI answers; verify current features", dentasmartWins: false },
       { feature: "Report review", dentasmart: "Every AI-generated report is reviewed and approved by licensed dentists before delivery", competitor: "Verify current provider guidance", dentasmartWins: true },
     ],
     verdict: "Use a general chatbot for broad explanations. DentaSmart is available on iOS and Android for image-based assessments, reports and history, with access based on the service or plan. Each assessment needs at least one valid mouth photo or supported X-ray. For Treatment Plan Review, a plan or quote is optional and is not enough on its own. Discuss findings and suggested timing with your dentist; the app does not replace an in-person examination or treatment. For urgent or worsening symptoms, seek prompt dental or medical care instead of waiting for an app report.",
@@ -67,7 +67,7 @@ const compareData: Record<string, CompareData> = {
       { feature: "Clinical care and prescriptions", dentasmart: "Image-based analysis and reports; no in-person examination or prescriptions", competitor: "Ask the licensed provider what is available", dentasmartWins: false },
       { feature: "Oral health history", dentasmart: "Oral Health Score for assessable areas, past reports and saved visit records", competitor: "Varies by provider", dentasmartWins: true },
     ],
-    verdict: "Use DentaSmart to review findings and prepare questions for your dentist. Dr. Din can explain available reports and history, with access based on your service or plan. Its answers are AI-generated and are not individually dentist-reviewed. For Treatment Plan Review, a plan or quote is optional; at least one valid mouth photo or supported X-ray is still required. An in-person dental examination and any needed tests remain part of determining care; prescriptions and hands-on treatment require a dental professional. For urgent or worsening symptoms, seek prompt dental or medical care instead of waiting for an app report.",
+    verdict: "Use DentaSmart to review findings and prepare questions for your dentist. Dr. Din is your Personal AI Dentist, available 24/7 with access based on your service or plan. It uses dentistry knowledge and your available dental history, analysis and reports to explain your oral health. Its answers are AI-generated and are not individually dentist-reviewed. For Treatment Plan Review, a plan or quote is optional; at least one valid mouth photo or supported X-ray is still required. An in-person dental examination and any needed tests remain part of determining care; prescriptions and hands-on treatment require a dental professional. For urgent or worsening symptoms, seek prompt dental or medical care instead of waiting for an app report.",
   },
   "dentasmart-vs-dental-insurance": {
     title: "DentaSmart vs Dental Insurance",
@@ -203,7 +203,7 @@ export default function ComparePage() {
                 <div>
                   <h2 className="text-3xl font-medium text-black mb-4">Can someone use both?</h2>
                   <p className="text-lg text-stone-600 font-light leading-relaxed">
-                    You can use DentaSmart to track your Oral Health Score and history and ask Dr. Din about available reports and records, with access based on your service or plan. Dr. Din gives AI answers that are not individually dentist-reviewed. Insurance serves a separate payment role. Whether coverage is useful depends on your plan, expected needs, budget, and circumstances.
+                    You can use DentaSmart to track your Oral Health Score and history. Dr. Din, your 24/7 Personal AI Dentist, uses dentistry knowledge and your available dental history, analysis and reports to answer questions. Access depends on your service or plan. Dr. Din gives AI answers that are not individually dentist-reviewed. Insurance serves a separate payment role. Whether coverage is useful depends on your plan, expected needs, budget, and circumstances.
                   </p>
                 </div>
               </div>

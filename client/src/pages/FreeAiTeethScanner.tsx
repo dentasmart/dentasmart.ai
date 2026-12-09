@@ -57,7 +57,7 @@ const faqs = [
   },
   {
     question: "How is DentaSmart different from other AI dental apps?",
-    answer: "DentaSmart is your Personal AI Dentist, with mouth-photo and supported X-ray analysis, dentist-approved reports, and an Oral Health Score based only on assessed areas. Each completed assessment keeps its score and report in History. Ask Dr. Din, the AI companion, about your reports and history. Individual answers are AI-generated, not individually reviewed by a dentist; access depends on your plan."
+    answer: "DentaSmart offers mouth-photo and supported X-ray analysis, dentist-approved reports, and an Oral Health Score based only on assessed areas. Each completed assessment keeps its score and report in History. Dr. Din, your 24/7 Personal AI Dentist, uses dentistry knowledge and your available dental history, analysis and reports to answer questions. Individual answers are AI-generated, not individually reviewed by a dentist; access depends on your plan."
   }
 ];
 

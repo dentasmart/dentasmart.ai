@@ -53,10 +53,10 @@ describe("Phase 5 verified product truth", () => {
     });
   });
 
-  it("standardizes Dr. Din without adding a 24/7 dentist implication", () => {
+  it("standardizes Dr. Din without implying a 24/7 human dentist", () => {
     expect(phase5PublicSources).toContain("Dr. Din");
     expect(phase5PublicSources).not.toMatch(/\bDr Din\b/);
-    expect(phase5PublicSources).not.toMatch(/24\/7 (Dr\.? Din|Personal AI Dentist)/i);
+    expect(phase5PublicSources).not.toMatch(/24\/7 (?:licensed|human|live|on-call) dentist/i);
     expect(projectFile("server/seo.ts")).not.toMatch(/ChatGPT provides|Teledentistry requires|Traditional dental insurance costs/i);
   });
 
@@ -165,7 +165,7 @@ describe("Phase 5 conversion and trust contracts", () => {
 
     expect(highFanoutSources).not.toMatch(/free AI assessment|free AI oral health score|first free scan|results in 2 min|under 2 minutes|clarity in minutes/i);
     expect(highFanoutSources).not.toMatch(/save you thousands|insurance can save you thousands|guaranteed savings|helps you save on .* costs/i);
-    expect(highFanoutSources).not.toMatch(/24\/7 Personal AI Dentist/i);
+    expect(highFanoutSources).not.toMatch(/24\/7 (?:licensed|human|live|on-call) dentist/i);
   });
 
   it("keeps the free symptom quiz educational rather than diagnostic or triage-directed", () => {
@@ -321,7 +321,7 @@ describe("Phase 5 visible, metadata, and schema parity", () => {
     expect(serverHowTo?.step).toEqual([
       { "@type": "HowToStep", position: 1, name: "Add Your Information", text: "Add at least one valid mouth photo or supported X-ray. Either or both are accepted. Add history, symptoms and an optional treatment plan or quote as relevant to your service." },
       { "@type": "HowToStep", position: 2, name: "Receive Your Dentist-Reviewed Report", text: "DentaSmart analyzes your submission. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Review findings and, depending on your service and information, treatment considerations, suggested timelines, risk assessments and an Oral Health Score." },
-      { "@type": "HowToStep", position: 3, name: "Talk to Dr. Din and Track Your History", text: "Talk to Dr. Din about your report and saved history. Track reports and scores over time. Individual chat answers are AI-generated and are not individually reviewed by dentists." },
+      { "@type": "HowToStep", position: 3, name: "Talk to Dr. Din and Track Your History", text: "Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Track reports and scores over time. Individual chat answers are AI-generated and are not individually reviewed by dentists." },
     ]);
     expect(JSON.stringify(serverHowTo)).not.toMatch(/"position":4|Step\s*4\b/i);
   });
@@ -343,7 +343,7 @@ describe("Phase 5 visible, metadata, and schema parity", () => {
     expect(schemas).toContain("Oral Health Score tracking for assessed areas");
     expect(schemas).toContain("Dr. Din, the AI oral health companion");
     expect(schemas).toContain("Reports can include findings, treatment considerations, suggested timelines, risk assessments and an Oral Health Score, based on your service and submitted information.");
-    expect(schemas).toContain("individual chat answers are AI-generated and not individually dentist-reviewed.");
+    expect(schemas).toContain("Individual chat answers are AI-generated and not individually dentist-reviewed.");
     expect(schemas).not.toMatch(/24\/7 AI dentist/i);
     expect(schemas).toContain(pricing.fullQuickCheck.price.toString());
     expect(schemas).toContain(pricing.treatmentPlanReview.price.toString());

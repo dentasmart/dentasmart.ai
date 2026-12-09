@@ -107,7 +107,7 @@ export default function Features() {
     },
     {
       title: "Talk to Dr. Din",
-      description: "Dr. Din is DentaSmart's AI oral-health companion. Ask about your report findings, Oral Health Score, treatment considerations, suggested timing, dental history, or everyday oral-health questions. Answers use your available records and context. Individual chat replies are AI-generated and are not individually reviewed by a dentist. Dr. Din cannot examine you or provide hands-on care.",
+      description: "Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to explain findings, your Oral Health Score, treatment considerations and suggested timing. Ask everyday oral-health questions too, within your plan's message allowance. Individual chat replies are AI-generated and are not individually reviewed by a dentist. Dr. Din cannot examine you or provide hands-on care.",
       points: [
         "Plain-Language Help: Review report language and common dental terms.",
         "Question Preparation: Organize what to discuss with a dentist.",

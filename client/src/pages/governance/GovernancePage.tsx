@@ -94,7 +94,7 @@ const pageDetails: Record<Exclude<GovernancePageKind, "product-facts">, {
         title: "Product and editorial use",
         paragraphs: [
           "Your Personal AI Dentist analyzes submitted mouth photos and supported X-rays. Reports can include findings, treatment considerations, suggested timelines, risk assessments and an Oral Health Score, depending on the service and available information. The app does not replace an in-person dental examination or hands-on treatment.",
-          "Talk to Dr. Din about reports, findings and your saved oral health history. Individual Dr. Din answers are AI-generated and are not individually reviewed by dentists.",
+          "Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to explain your oral health, within your plan's access limits. Only your permitted records and context are used. Individual Dr. Din answers are AI-generated and are not individually reviewed by dentists.",
           "AI tools may help draft content. New blog content is saved as a draft. It is not published automatically.",
         ],
       },
@@ -174,7 +174,7 @@ function ProductFactsPage() {
 
           <section className="mt-8 rounded-2xl border border-stone-200 bg-white p-6 md:p-8">
             <h2 className="text-2xl font-medium text-black mb-3">Product scope and limits</h2>
-            <p className="text-stone-700 leading-relaxed">Your Personal AI Dentist analyzes submitted mouth photos, supported dental X-rays and records. Report details can include an Oral Health Score, risk assessments, treatment considerations and suggested timelines, depending on the service and available information. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Talk to Dr. Din about your reports and oral health. Individual chat answers are AI-generated and are not individually reviewed by dentists. The app does not replace an in-person dental examination or hands-on treatment.</p>
+            <p className="text-stone-700 leading-relaxed">Your Personal AI Dentist analyzes submitted mouth photos, supported dental X-rays and records. Report details can include an Oral Health Score, risk assessments, treatment considerations and suggested timelines, depending on the service and available information. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Dr. Din is your Personal AI Dentist for questions, available 24/7 within your plan's access limits. It uses dentistry knowledge and your available dental history, analysis and reports to explain your oral health. Individual chat answers are AI-generated and are not individually reviewed by dentists. The app does not replace an in-person dental examination or hands-on treatment.</p>
           </section>
           <ExternalSources sources={productEvidence} heading="How these facts are checked" />
           <PolicyNavigation />
