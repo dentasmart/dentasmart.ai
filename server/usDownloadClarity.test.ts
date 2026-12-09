@@ -34,7 +34,7 @@ describe("U.S. Download clarity and process visuals", () => {
     expect(c.faqs).toHaveLength(5);
     expect(c.payoff).toContain("compare future reports over time");
   });
-  it("separates optional membership and direct treatment payment", () => {
+  it("leads from free access to Benefits Plan without changing direct treatment payment", () => {
     expect(US_DOWNLOAD_DETAILS.membershipIntro).toContain("discount membership, not insurance");
     expect(US_DOWNLOAD_DETAILS.membershipPayment).toContain("does not pay claims or reimburse bills");
     const body = ui.slice(ui.indexOf("function DownloadBody"), ui.indexOf("const comparisonRows"));
@@ -42,6 +42,12 @@ describe("U.S. Download clarity and process visuals", () => {
     expect(body).toContain('href="/us/dental-discount-plan-vs-insurance/"');
     expect(body).not.toContain("<PlanCta");
     expect(body).toContain("Downloading the app does not enroll you");
+    expect(body).not.toContain("/us/pricing/#app-only");
+    expect(body).not.toContain("href={US_GLOBAL_APP_HREF}");
+    expect(body).toContain("{d.freeNext}");
+    expect(ui).toContain('href={isDownload ? "/us/pricing/" : content.primaryHref}');
+    expect(US_DOWNLOAD_DETAILS.freeNext).toContain("unlimited digital assessments and Dr. Din");
+    expect(c.payoff).toContain("Nationwide Discounted Dental Network");
   });
   it("uses approved complete screenshots within steps without duplicate member-card context", () => {
     expect(ui).toContain('screenKey={index === 1 ? "quick" : "report"}');
@@ -67,6 +73,8 @@ describe("U.S. Download clarity and process visuals", () => {
     expect(html).toContain(app.iosUrl);
     expect(html).toContain(app.androidUrl);
     expect(html).toContain('id="app-stores"');
+    expect(html).toContain('href="/us/pricing/">Explore Dental Benefits Plan');
+    expect(html).not.toContain('href="/pricing/#treatment-plan-review"');
     expect(html).toContain('aria-label="Start Free Quick Check in three steps"');
     expect(html).not.toMatch(/Choosing an app or a membership|<form|<input/);
   });

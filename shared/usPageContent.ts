@@ -316,8 +316,8 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
         "text": "AI analyzes your submission, and a licensed dentist reviews and approves the report before delivery. When it is ready, read the findings and ask Dr. Din about them."
       }
     ],
-    "payoffTitle": "Know what to discuss and what to track",
-    "payoff": "Use your report to understand the submitted findings and Oral Health Score. Keep it in History, ask Dr. Din about it, and compare future reports over time. Discuss treatment options with your treating dentist.",
+    "payoffTitle": "Continue with DentaSmart Benefits Plan",
+    "payoff": "Use your report to understand the submitted findings and compare future reports over time. Continue with DentaSmart Benefits Plan for unlimited Personal AI Dentist services and the Nationwide Discounted Dental Network. Check participating dentists and written fees, then choose Individual or Family on the website.",
     "primaryCta": "Download the app",
     "primaryHref": "#app-stores",
     "faqs": [
@@ -803,9 +803,10 @@ export const US_DOWNLOAD_DETAILS = {
   "freeTitle": "Start with Free Quick Check",
   "freeIntro": "Quick Check is free and unlimited. Add at least one valid mouth photo or supported dental X-ray. You do not need to buy a Benefits Plan.",
   "freeLimits": "Free X-ray reports show about 25% of eligible finding data. Free accounts include 10 Dr. Din messages once per account, not each month.",
-  "membershipTitle": "Still comparing dental insurance and a Benefits Plan?",
+  "freeNext": "For unlimited digital assessments and Dr. Din, plus access to discounted dentist fees, explore DentaSmart Benefits Plan.",
+  "membershipTitle": "Continue with DentaSmart Benefits Plan",
   "membershipIntro": "DentaSmart Benefits Plan combines unlimited Personal AI Dentist services with the Nationwide Discounted Dental Network. It is a discount membership, not insurance.",
   "membershipPayment": "You pay participating dentists directly for treatment. Membership does not pay claims or reimburse bills. Check the dentist’s participation and written fees before joining.",
   "treatmentTitle": "Have a treatment estimate you want to understand?",
-  "treatmentIntro": "Treatment Plan Review can help you understand submitted findings and proposed care. Include at least one valid mouth photo or supported dental X-ray. Add the estimate if you have it; an estimate alone is not enough."
+  "treatmentIntro": "Treatment Plan Review is unlimited during active DentaSmart Benefits Plan membership. It can help you understand submitted findings and proposed care. Include at least one valid mouth photo or supported dental X-ray. Add the estimate if you have it; an estimate alone is not enough."
 } as const;

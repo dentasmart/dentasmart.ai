@@ -35,10 +35,11 @@ describe("source-controlled internal fragment handoffs", () => {
     expect(source("server/_core/index.ts")).not.toContain('"/comparisons/invisalign-vs-braces": "/compare/braces-vs-invisalign"');
   });
 
-  it("keeps SPA navigation from U.S. Download to standalone Pricing", () => {
-    expect(links(us).filter((link) => link.href === "/us/pricing/#app-only")).toEqual([
-      { tag: "Link", href: "/us/pricing/#app-only" },
-    ]);
+  it("leads U.S. Download readers to Benefits Pricing while retaining standalone options on Pricing", () => {
+    const body = source(us).split("function DownloadBody()")[1].split("const comparisonRows")[0];
+    expect(body).toContain('href="/us/pricing/"');
+    expect(body).not.toContain('/us/pricing/#app-only');
+    expect(links(us).some(link => link.href === "/us/pricing/" && link.tag === "Link")).toBe(true);
     expect(source(us)).toContain('id="app-only"');
   });
 
