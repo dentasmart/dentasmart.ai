@@ -1016,7 +1016,7 @@ const staticMeta: Record<string, MetaInfo> = {
   },
   "/us/download/": {
     title: "Download DentaSmart for iOS and Android | U.S.",
-    description: "Download DentaSmart on iOS or Android after a web Benefits Plan purchase, or start with Free Quick Check separately. Installation is not enrollment.",
+    description: "Download DentaSmart for iOS or Android. Start Free Quick Check without a Benefits Plan, or sign in to use the digital benefits of your active membership.",
     canonical: "https://dentasmart.ai/us/download/",
   },
   "/us/dental-discount-plan-vs-insurance/": {

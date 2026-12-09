@@ -299,25 +299,25 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
   },
   "/us/download": {
     "heading": "Questions about your teeth?",
-    "intro": "Choosing an app or a membership can be confusing. Download DentaSmart for Free Quick Check, or check participating care and fees before choosing a DentaSmart Benefits Plan on the website. After a successful web purchase, download the app to use your included digital benefits.",
-    "answerTitle": "What the DentaSmart app helps you understand",
-    "answer": "DentaSmart provides dentist-reviewed assessment reports from mouth photos or supported dental X-rays, plus separate AI chat with Dr. Din. The DentaSmart Benefits Plan includes app benefits and access to the Nationwide Discounted Dental Network. You pay participating dentists directly. Free Quick Check is a separate app-only option.",
+    "intro": "Choosing dental insurance or a Benefits Plan can be confusing. Start with Free Quick Check to understand your mouth photos or X-rays. Download DentaSmart for iOS or Android, with no Benefits Plan required.",
+    "answerTitle": "Your Personal AI Dentist helps you understand your teeth",
+    "answer": "DentaSmart analyzes the mouth photos or supported dental X-rays you submit. Every AI-generated report is reviewed and approved by licensed dentists before delivery. Read the findings and Oral Health Score, then ask Dr. Din about your report. Dr. Din replies are AI-generated.",
     "steps": [
       {
-        "title": "Check care before choosing a plan",
-        "text": "Before joining, check participating care and ask the office about your procedure and exact fee. Choose your plan on DentaSmart’s website for review."
+        "title": "Download DentaSmart",
+        "text": "Choose App Store or Google Play. Create your account or sign in. Already a Benefits Plan member? Sign in to the account you used to buy it."
       },
       {
-        "title": "Download for iOS or Android",
-        "text": "After a successful web purchase, download DentaSmart on iOS or Android to use included digital benefits. You can also download for Free Quick Check without joining the Benefits Plan. Installing the app does not enroll you."
+        "title": "Add a mouth photo or X-ray",
+        "text": "Open Quick Check and add at least one valid mouth photo or supported dental X-ray. You can add both. Review your images, then submit."
       },
       {
-        "title": "Send an image for a report",
-        "text": "Submit at least one valid mouth photo or supported dental X-ray for Quick Check. A licensed dentist reviews the assessment report before release. Read it, then discuss care with your treating dentist; Dr. Din’s chat replies are AI-generated."
+        "title": "Read your reviewed report",
+        "text": "AI analyzes your submission, and a licensed dentist reviews and approves the report before delivery. When it is ready, read the findings and ask Dr. Din about them."
       }
     ],
-    "payoffTitle": "A clearer question for your dentist",
-    "payoff": "Your app report can help you focus a conversation about your teeth while keeping the dentist’s treatment fee separate from your membership cost. Reports are informational and do not replace an in-person dental exam.",
+    "payoffTitle": "Know what to discuss and what to track",
+    "payoff": "Use your report to understand the submitted findings and Oral Health Score. Keep it in History, ask Dr. Din about it, and compare future reports over time. Discuss treatment options with your treating dentist.",
     "primaryCta": "Download the app",
     "primaryHref": "#app-stores",
     "faqs": [
@@ -331,7 +331,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "Are reports and Dr. Din chat reviewed the same way?",
-        "answer": "A licensed dentist reviews and approves assessment findings, scores, risk assessments and reports before delivery. Dr. Din replies are AI-generated and are not individually dentist-reviewed. Reports are informational; you and your treating dentist decide care."
+        "answer": "Every AI-generated report is reviewed and approved by licensed dentists before delivery. Dr. Din replies are AI-generated and are not individually dentist-reviewed. Your treating dentist examines you and decides care with you."
       },
       {
         "question": "Does downloading the app make me a Benefits Plan member?",
@@ -339,7 +339,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "Can I still read my reports when paid membership ends?",
-        "answer": "Previously unlocked reports stay accessible in History. Paid app features require active membership; new assessments follow the applicable free-plan rules. Ongoing support does not mean a free lifetime subscription."
+        "answer": "Previously unlocked reports stay accessible in History. Paid features require an active membership. New assessments after membership ends follow the free-plan rules."
       }
     ],
     "visualRole": "quick",
@@ -795,3 +795,17 @@ export const US_PARTNER_AUDIENCES = [
     "text": "Scope patient-held records, treatment-plan conversations and clinic-led review options."
   }
 ] as const;
+
+/** Download section copy shared by the visible page and initial HTML. */
+export const US_DOWNLOAD_DETAILS = {
+  "storeTitle": "Download DentaSmart for iOS or Android",
+  "storeIntro": "Start with Free Quick Check, or use the digital benefits of your active Benefits Plan. Choose your phone’s store below.",
+  "freeTitle": "Start with Free Quick Check",
+  "freeIntro": "Quick Check is free and unlimited. Add at least one valid mouth photo or supported dental X-ray. You do not need to buy a Benefits Plan.",
+  "freeLimits": "Free X-ray reports show about 25% of eligible finding data. Free accounts include 10 Dr. Din messages once per account, not each month.",
+  "membershipTitle": "Still comparing dental insurance and a Benefits Plan?",
+  "membershipIntro": "DentaSmart Benefits Plan combines unlimited Personal AI Dentist services with the Nationwide Discounted Dental Network. It is a discount membership, not insurance.",
+  "membershipPayment": "You pay participating dentists directly for treatment. Membership does not pay claims or reimburse bills. Check the dentist’s participation and written fees before joining.",
+  "treatmentTitle": "Have a treatment estimate you want to understand?",
+  "treatmentIntro": "Treatment Plan Review can help you understand submitted findings and proposed care. Include at least one valid mouth photo or supported dental X-ray. Add the estimate if you have it; an estimate alone is not enough."
+} as const;

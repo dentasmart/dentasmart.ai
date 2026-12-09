@@ -1,8 +1,8 @@
 import { useId, useLayoutEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Smartphone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Smartphone, Download, Camera, FileCheck2, Search, ClipboardList, CreditCard, Users, MessageSquare, Scale, LogIn, BookOpen, type LucideIcon } from "lucide-react";
 import { app } from "@shared/facts";
-import { US_PAGE_CONTENT } from "@shared/usPageContent";
+import { US_PAGE_CONTENT, US_DOWNLOAD_DETAILS } from "@shared/usPageContent";
 import { isUsCustomerPath, US_CUSTOMER_GROUPS, US_PARTNER_GROUPS } from "@shared/usPartnerPages";
 import UsCostComparison from "./UsCostComparison";
 import {
@@ -165,7 +165,6 @@ const contextScreens: Record<string, { title: string; screens: ScreenKey[] }> = 
   "/us/benefit-plan": { title: "Find dentist details and read your agreements.", screens: ["providers", "agreements"] },
   "/us/pricing": { title: "Review the membership and agreements.", screens: ["membership", "agreements"] },
   "/us/how-it-works": { title: "Prepare your images and read the agreements.", screens: ["quick", "agreements"] },
-  "/us/download": { title: "Open your membership details and reports.", screens: ["member", "report"] },
   "/us/join": { title: "See what you choose and use after purchase.", screens: ["membership", "member"] },
 };
 function ContextScreens({ path }: { path: string }) {
@@ -183,10 +182,34 @@ function AssessmentDetail({ index }: { index: number }) {
   return <div className="us-step-detail"><p>A licensed dentist reviews and approves the AI image/X-ray findings, score, risk assessment and report before release. The displayed 5–60 minutes is an estimate, not a guaranteed delivery time.</p><p>Read the report, ask Dr. Din about it, then decide on care with your treating dentist. Dr. Din replies are AI-generated and not individually dentist-reviewed. A score of 100 does not mean the whole mouth is disease-free. A report flag does not prove a dentist is wrong or treatment is unnecessary.</p></div>;
 }
 
+function stepIcon(title: string): LucideIcon {
+  if (/download|use the app/i.test(title)) return Smartphone;
+  if (/mouth photo|image|x-ray/i.test(title)) return Camera;
+  if (/login/i.test(title)) return LogIn;
+  if (/report|reviewed/i.test(title)) return FileCheck2;
+  if (/dentist|participating|check care|care and fees/i.test(title)) return Search;
+  if (/compare|cost|estimates/i.test(title)) return Scale;
+  if (/audience|group|client/i.test(title)) return Users;
+  if (/discuss|ask|agree|rules/i.test(title)) return MessageSquare;
+  if (/answer|records/i.test(title)) return BookOpen;
+  if (/membership|plan|enrollment/i.test(title)) return CreditCard;
+  return ClipboardList;
+}
+
+function StepSymbol({ icon: Icon }: { icon: LucideIcon }) {
+  return <span className="us-step-symbol" aria-hidden="true"><Icon size={38} strokeWidth={1.6} /></span>;
+}
+
+function DownloadStepVisual({ index }: { index: number }) {
+  if (index === 0) return <div className="us-step-download-visual" aria-hidden="true"><Smartphone size={86} strokeWidth={1.4} /><Download size={32} /><span>iOS · Android</span></div>;
+  return <div className="us-step-preview"><ScreenFigure screenKey={index === 1 ? "quick" : "report"} /></div>;
+}
+
 function ThreeSteps({ content, path }: { content: PageContent; path: string }) {
-  return <section className="us-section us-process-band" aria-labelledby="us-process-title"><div className="us-wrap">
-    <SectionHeading eyebrow="Your next steps" titleId="us-process-title" title={path === "/us/how-it-works" ? "Check care, choose online, then use the app" : path === "/us/join" ? "Choose, review, then use the app after purchase" : "Take it one step at a time"} />
-    <ol className="us-process-steps">{content.steps.map((step, index) => <li key={step.title}><span className="us-step-number" aria-hidden="true">{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+  const isDownload = path === "/us/download";
+  return <section className={`us-section us-process-band${isDownload ? " us-download-process" : ""}`} aria-labelledby="us-process-title"><div className="us-wrap">
+    <SectionHeading eyebrow="Your next steps" titleId="us-process-title" title={isDownload ? "Start Free Quick Check in three steps" : path === "/us/how-it-works" ? "Check care, choose online, then use the app" : path === "/us/join" ? "Choose, review, then use the app after purchase" : "Take it one step at a time"} />
+    <ol className="us-process-steps">{content.steps.map((step, index) => <li key={step.title}><div className="us-step-heading"><span className="us-step-number" aria-hidden="true">{index + 1}</span>{!isDownload && <StepSymbol icon={stepIcon(step.title)} />}</div><h3>{step.title}</h3><p>{step.text}</p>{isDownload && <DownloadStepVisual index={index} />}</li>)}</ol>
   </div></section>;
 }
 
@@ -220,7 +243,7 @@ function NetworkPricingDetails() {
     <SectionHeading eyebrow="Nationwide Discounted Dental Network" titleId="network-benefits-title" title="Know what the dental network adds to your membership."><p>When you need in-person care, your membership gives you access to participating dentists’ reduced fees. You pay the office for treatment; the membership does not pay the bill for you.</p><SavingsNote /><div className="us-actions us-spaced"><Action href="/us/find-a-dentist/" secondary>Confirm a participating dentist</Action><a className="us-text-link" href="#sample-dental-fees">See sample dental fees <ArrowRight size={16} aria-hidden="true" /></a></div></SectionHeading>
     <h3 className="us-network-subheading">From routine visits to major dental work</h3><div className="us-network-care-grid">{US_NETWORK_CARE_CATEGORIES.map(item => <article className="us-card" key={item.title}><Check size={22} aria-hidden="true" /><h4>{item.title}</h4><p>{item.detail}</p></article>)}</div>
     <div className="us-network-facts"><article><h3>Choose a participating dentist</h3><p>Use any participating dentist and change participating dentists. Check the office’s current participation and fees before care.</p></article><article><h3>Use discounts again</h3><p>Visit as often as you need, with no annual network savings limit. You still pay for each visit, and your dentist recommends appropriate care.</p></article><article><h3>No insurance claim for the discount</h3><p>Present your active member card and pay the office’s applicable fee. Ask about any office forms or payment arrangements before the visit.</p></article></div>
-    <div className="us-network-use" aria-labelledby="network-use-title"><h3 id="network-use-title">Use the network in three steps</h3><div className="us-network-use-grid">{US_NETWORK_USE_STEPS.map((step, index) => <article key={step.title}><span className="us-step-number" aria-hidden="true">{index + 1}</span><h4>{step.title}</h4><p>{step.text}</p></article>)}</div></div>
+    <div className="us-network-use" aria-labelledby="network-use-title"><h3 id="network-use-title">Use the network in three steps</h3><div className="us-network-use-grid">{US_NETWORK_USE_STEPS.map((step, index) => <article key={step.title}><div className="us-step-heading"><span className="us-step-number" aria-hidden="true">{index + 1}</span><StepSymbol icon={[ClipboardList, CreditCard, CreditCard][index]} /></div><h4>{step.title}</h4><p>{step.text}</p></article>)}</div></div>
     <div className="us-network-insurance-note us-card"><h3>A dental insurance alternative with a different payment model</h3><p>You pay membership for access, then pay the participating dentist directly. There are no insurance claims paid or bills reimbursed by this membership. Already insured? Compare the insured estimate with the separate network fee for the same care. Discounts may not combine.</p><Link href="/us/dental-discount-plan-vs-insurance/" className="us-text-link">Benefits Plan vs. dental insurance <ArrowRight size={16} aria-hidden="true" /></Link><p className="us-small">Check the benefits you would give up before cancelling insurance. {US_PLAN_ELIGIBILITY}</p></div>
     <section className="us-network-samples" id="sample-dental-fees" aria-labelledby="sample-dental-fees-title"><SectionHeading eyebrow="A closer look at fees" titleId="sample-dental-fees-title" title="Sample dental fees: see how the discount works."><p>{US_NETWORK_SAMPLE_INTRO}</p></SectionHeading><div className="us-network-fee-table"><table role="table" aria-describedby="sample-fee-method sample-fee-limit"><caption>{US_NETWORK_SAMPLE_CAPTION}</caption><thead><tr><th scope="col">Dental procedure</th><th scope="col">Standard-fee benchmark</th><th scope="col">Sample network fee</th><th scope="col">Illustrative difference</th></tr></thead><tbody>{US_NETWORK_SAMPLE_FEES.map(row => <tr key={row.procedure}><th scope="row">{row.procedure}</th><td data-label="Standard-fee benchmark">{formatNetworkFee(row.standard)}</td><td data-label="Sample network fee">{formatNetworkFee(row.network)}</td><td data-label="Illustrative difference">{formatNetworkFee(row.standard - row.network)}</td></tr>)}</tbody></table></div><div className="us-pricing-footnotes"><p id="sample-fee-method">{US_NETWORK_SAMPLE_METHOD}</p><p id="sample-fee-limit">{US_NETWORK_SAMPLE_LIMIT}</p></div><Link href="/us/compare-dental-costs/" className="us-text-link">Compare membership and treatment costs <ArrowRight size={16} aria-hidden="true" /></Link></section>
     <section className="us-network-questions" aria-labelledby="network-questions-title"><SectionHeading titleId="network-questions-title" title="The details to know before you buy." /><FaqList items={US_NETWORK_PRICING_FAQS} /></section>
@@ -248,7 +271,10 @@ function FaqBody() {
 }
 
 function DownloadBody() {
-  return <><section className="us-section us-wrap us-split" id="app-stores"><div className="us-download-card us-card"><Smartphone size={36} aria-hidden="true" /><SectionHeading eyebrow="iOS and Android" title="Use your included app benefits after purchase."><p>After a successful Benefits Plan purchase on the website, download DentaSmart to use the included digital features. </p></SectionHeading><div className="us-store-links"><a href={app.iosUrl} className="us-button" target="_blank" rel="noopener noreferrer">Download on App Store <ArrowUpRight size={18} aria-hidden="true" /></a><a href={app.androidUrl} className="us-button us-button-outline" target="_blank" rel="noopener noreferrer">Get it on Google Play <ArrowUpRight size={18} aria-hidden="true" /></a></div><p className="us-small us-spaced">The standalone app is available globally. DentaSmart Benefits Plan and its network are offered only in the U.S.</p></div><div className="us-prose"><SectionHeading eyebrow="Separate free app option" title="You can start free without a Benefits Plan."><p>Free Quick Check uses at least one valid mouth photo or supported dental X-ray. Either alone can be enough. Free X-ray finding data is limited; a six-photo set is not required.</p></SectionHeading><p>Free accounts have 10 Dr. Din messages once per account. Paid per-case services and active subscriptions have their own limits. Installing the app does not commit you to a membership.</p><p>Assessment reports are dentist-reviewed before delivery. Dr. Din answers are AI-generated and not individually dentist-reviewed.</p><Link href="/us/pricing/#app-only" className="us-text-link">Compare separate Personal AI Dentist options <ArrowRight size={16} aria-hidden="true" /></Link><PlanCta /></div></section><section className="us-band"><div className="us-wrap us-narrow"><SectionHeading title="Have a treatment estimate you want to understand?"><p>Treatment Plan Review needs a valid mouth photo or supported dental X-ray. A proposed plan or quote can add context, but it is optional and cannot be the only evidence.</p></SectionHeading><Action href="/pricing/#treatment-plan-review" secondary>Explore Treatment Plan Review</Action></div></section></>;
+  const d = US_DOWNLOAD_DETAILS;
+  return <><section className="us-section us-wrap us-split" id="app-stores"><div className="us-download-card us-card"><Smartphone size={36} aria-hidden="true" /><SectionHeading eyebrow="iOS and Android" title={d.storeTitle}><p>{d.storeIntro}</p></SectionHeading><div className="us-store-links"><a href={app.iosUrl} className="us-button" target="_blank" rel="noopener noreferrer">Download on App Store <ArrowUpRight size={18} aria-hidden="true" /></a><a href={app.androidUrl} className="us-button us-button-outline" target="_blank" rel="noopener noreferrer">Get it on Google Play <ArrowUpRight size={18} aria-hidden="true" /></a></div><p className="us-small us-spaced">Already a member? Sign in to the account you used for your Benefits Plan purchase.</p></div><div className="us-prose"><SectionHeading eyebrow="No membership purchase needed" title={d.freeTitle}><p>{d.freeIntro}</p></SectionHeading><p>{d.freeLimits}</p><Link href={US_GLOBAL_APP_HREF} className="us-text-link">Explore Personal AI Dentist <ArrowRight size={16} aria-hidden="true" /></Link></div></section>
+    <section className="us-band" id="download-membership-options"><div className="us-wrap us-split"><SectionHeading eyebrow="Optional dental discount membership" title={d.membershipTitle}><p>{d.membershipIntro}</p><p>{d.membershipPayment}</p><div className="us-actions us-spaced"><Action href="/us/pricing/" secondary>Explore Dental Benefits Plan</Action><Link href="/us/dental-discount-plan-vs-insurance/" className="us-text-link">Compare Benefits Plan with insurance <ArrowRight size={16} aria-hidden="true" /></Link></div><p className="us-small us-spaced">{US_PLAN_ELIGIBILITY} Review and buy on the website. Downloading the app does not enroll you.</p></SectionHeading><DigitalBenefits /></div></section>
+    <section className="us-section us-wrap us-narrow"><SectionHeading title={d.treatmentTitle}><p>{d.treatmentIntro}</p></SectionHeading><Link href="/us/pricing/#app-only" className="us-button us-button-outline">See standalone Personal AI Dentist options <ArrowRight size={18} aria-hidden="true" /></Link></section></>;
 }
 
 const comparisonRows = [
@@ -294,7 +320,7 @@ const eyebrowByPath: Record<string, string> = {
   "/us/find-a-dentist": "Before you choose a plan",
   "/us/how-it-works": "App reports and membership",
   "/us/faqs": "Benefits Plan questions",
-  "/us/download": "After purchase, use the app",
+  "/us/download": "Your Personal AI Dentist · iOS and Android",
   "/us/dental-discount-plan-vs-insurance": "Compare ways to pay",
   "/us/affordable-dental-care": "Plan for your dental bill",
   "/us/join": "Choose on the website",
@@ -360,9 +386,9 @@ export default function UsExperience() {
       {isJoin && <JoinBody />}
       {isAudience && <PartnerBody content={content} path={page.path} />}
       {isCalculator && <><UsCostComparison /><ThreeSteps content={content} path={page.path} /></>}
-      <ContextScreens path={page.path} />
+      {!isDownload && <ContextScreens path={page.path} />}
       <section className="us-section us-wrap us-faq-section" aria-labelledby="us-faq-title"><div><p className="us-eyebrow">Before you decide</p><h2 id="us-faq-title">{page.path === "/us/faqs" ? "Benefits Plan FAQs" : "Questions about this next step"}</h2>{page.path !== "/us/faqs" && <Link href="/us/faqs/" className="us-text-link">Read all Benefits Plan FAQs <ArrowRight size={16} aria-hidden="true" /></Link>}</div><FaqList items={faqs} /></section>
-      <section className="us-final-section"><div className="us-wrap"><div className="us-final-card"><h2>{content.payoffTitle}</h2><p>{content.payoff}</p><div className="us-actions"><Action href={content.primaryHref}>{content.primaryCta}</Action></div><div className="us-actions"><Action href="/us/compare-dental-costs/" secondary>Use the cost calculator</Action><Action href="/us/download/" secondary>Download the app</Action></div></div><SafetyNote /></div></section>
+      <section className="us-final-section"><div className="us-wrap"><div className="us-final-card"><h2>{content.payoffTitle}</h2><p>{content.payoff}</p><div className="us-actions"><Action href={content.primaryHref}>{content.primaryCta}</Action></div>{!isDownload && <div className="us-actions"><Action href="/us/compare-dental-costs/" secondary>Use the cost calculator</Action><Action href="/us/download/" secondary>Download the app</Action></div>}</div><SafetyNote /></div></section>
     </main>
     <UsFooter />
   </div>;

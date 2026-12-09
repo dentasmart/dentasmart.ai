@@ -176,9 +176,9 @@ export const US_PAGES = [
   {
     "path": "/us/download",
     "title": "Download DentaSmart for iOS and Android | U.S.",
-    "description": "Download DentaSmart on iOS or Android after a web Benefits Plan purchase, or start with Free Quick Check separately. Installation is not enrollment.",
+    "description": "Download DentaSmart for iOS or Android. Start Free Quick Check without a Benefits Plan, or sign in to use the digital benefits of your active membership.",
     "heading": "Questions about your teeth?",
-    "intro": "Choosing an app or a membership can be confusing. Download DentaSmart for Free Quick Check, or check participating care and fees before choosing a DentaSmart Benefits Plan on the website. After a successful web purchase, download the app to use your included digital benefits."
+    "intro": "Choosing dental insurance or a Benefits Plan can be confusing. Start with Free Quick Check to understand your mouth photos or X-rays. Download DentaSmart for iOS or Android, with no Benefits Plan required."
   },
   {
     "path": "/us/dental-discount-plan-vs-insurance",

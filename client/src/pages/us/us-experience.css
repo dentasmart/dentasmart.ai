@@ -632,3 +632,21 @@
   .us-experience .us-network-fee-table td { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; font-size: 1rem; }
   .us-experience .us-network-fee-table td::before { content: attr(data-label); font-size: .82rem; line-height: 1.5; color: var(--us-ink); font-weight: 400; }
 }
+
+/* Action-matched process visuals reuse existing icons and unchanged app screens. */
+.us-experience .us-step-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+.us-experience .us-step-heading .us-step-number { margin-bottom: 0; }
+.us-experience .us-step-symbol { display: inline-flex; color: var(--us-teal); padding: 12px; border-radius: 18px; background: #eff9fa; }
+.us-experience .us-download-process .us-process-steps li { display: flex; flex-direction: column; }
+.us-experience .us-step-preview { margin-top: 28px; }
+.us-experience .us-step-preview .us-app-screen { width: 100%; max-width: 100%; transform: none; }
+.us-experience .us-step-preview .us-screen-link { display: flex; justify-content: center; }
+.us-experience .us-step-preview img { width: auto; max-width: 100%; height: 340px; object-fit: contain; }
+.us-experience .us-step-preview figcaption { margin-top: 16px; }
+.us-experience .us-step-preview figcaption p { font-size: .8rem; }
+.us-experience .us-step-download-visual { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; margin-top: 28px; min-height: 340px; border: 1px solid var(--us-rule); border-radius: 24px; background: #eff9fa; color: var(--us-teal); }
+.us-experience .us-step-download-visual span { color: var(--us-ink); font-size: 1rem; }
+@media (max-width: 767px) {
+  .us-experience .us-step-preview img { height: 380px; }
+  .us-experience .us-step-download-visual { min-height: 220px; }
+}
