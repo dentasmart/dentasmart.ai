@@ -20,7 +20,7 @@ export const US_APP_ONLY_OFFERS = [
   { name: "Full Quick Check", price: "$19.99", billing: "Per case", detail: "Full Quick Check report access and unlimited Dr. Din for 30 days.", href: "/pricing/#quick-check" },
   { name: "Treatment Plan Review", price: "$29.99", billing: "Per case", detail: "At least one valid mouth photo or supported X-ray. A plan or quote is optional and alone is insufficient. Unlimited Dr. Din for 30 days.", href: "/pricing/#treatment-plan-review" },
   { name: "Complete Care Individual", price: "$74.99", billing: "Per year", detail: "App-only annual membership for one person. No discounted-provider network.", href: "/pricing/#complete-care" },
-  { name: "Complete Care Family", price: "$149.99", billing: "Per year", detail: "App-only annual membership for up to four total people, including the account holder. No discounted-provider network.", href: "/pricing/#complete-care" },
+  { name: "Complete Care Family", price: "$149.99", billing: "Per year", detail: "App-only annual membership for up to four total people, including the account holder. No discounted-provider network.", href: "/pricing/?plan=family#complete-care" },
 ] as const;
 export const US_INCLUDED_SERVICES = [
   { title: "Unlimited Quick Checks", detail: "Submit mouth photos or supported X-rays for analysis, findings and an Oral Health Score. Keep each report and compare submitted changes over time." },

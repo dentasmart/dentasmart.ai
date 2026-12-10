@@ -650,3 +650,23 @@
   .us-experience .us-step-preview img { height: 380px; }
   .us-experience .us-step-download-visual { min-height: 220px; }
 }
+
+/* Brand-color plan choices: keep prices, terms and focus states easy to read. */
+.us-experience .us-pricing-hero .us-pricing-choice-featured { background: linear-gradient(115deg, #c9f4f3, #f1fcfc 65%, #ffffff); border-color: var(--us-brand); box-shadow: 0 14px 38px #00778418; }
+.us-experience .us-pricing-hero .us-benefits-lead-price { background: #e0f7f7; border-color: #93dadd; border-radius: 18px; padding-inline: 20px; }
+.us-experience .us-pricing-hero .us-selected-price { border-top-color: #93dadd; }
+.us-experience .us-pricing-hero .us-segmented { background: #ffffff; border-color: #93dadd; }
+.us-experience .us-pricing-hero .us-segmented input:checked + span { background: var(--us-ink); color: #ffffff; }
+.us-experience .us-pricing-hero .us-benefits-lead-copy .us-check-list svg { background: var(--us-brand); color: var(--us-ink); border-radius: 50%; }
+.us-experience .us-pricing-hero .us-price > span:first-child { color: #00616b; }
+.us-experience #app-only .us-app-offers article { border-color: #a2dfe2; border-left: 5px solid var(--us-brand); background: linear-gradient(110deg, #f0fbfb, #ffffff); box-shadow: 0 6px 20px #0077840a; }
+.us-experience #app-only .us-app-offers article:nth-child(even) { background: linear-gradient(110deg, #d4f5f4, #effafa); }
+.us-experience #app-only .us-app-offer-cost strong { color: #00616b; font-weight: 500; }
+.us-experience #app-only .us-app-offer-cost .us-text-link { background: var(--us-brand); color: var(--us-ink); padding: 10px 14px; border-radius: 12px; text-decoration: none; }
+.us-experience #app-only .us-app-offer-cost .us-text-link:hover { background: #9ae5e8; }
+.us-experience #app-only .us-app-offer-cost .us-text-link:focus-visible { outline: 3px solid var(--us-ink); outline-offset: 3px; }
+.us-experience #app-only .us-app-offers article:last-child { background: var(--us-ink); border-color: var(--us-brand); }
+.us-experience #app-only .us-app-offers article:last-child h3,
+.us-experience #app-only .us-app-offers article:last-child p { color: #ffffff; }
+.us-experience #app-only .us-app-offers article:last-child strong { color: #78e1e7; }
+.us-experience #app-only .us-app-offers article:last-child .us-text-link:focus-visible { outline-color: #ffffff; }

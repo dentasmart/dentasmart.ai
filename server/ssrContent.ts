@@ -133,13 +133,13 @@ function generateUsPageContent(path: string): string | null {
   <p>${escapeHtmlText(page.intro)}</p>
   <a href="${escapeHtmlText(content.primaryHref)}">${escapeHtmlText(content.primaryCta)}</a>
   ${page.path === "/us" ? `<a href="/?view=app">Explore Personal AI Dentist</a>` : ""}
+  ${page.path === "/us/pricing" ? benefitPrices + appPrices : ""}
   <section><h2>${escapeHtmlText(content.answerTitle)}</h2><p>${escapeHtmlText(content.answer)}</p></section>
   <h2>Your next steps</h2>
   <ol aria-label="${page.path === "/us/download" ? "Start Free Quick Check in three steps" : "Benefits Plan joining steps"}">${content.steps.map((step) => `<li><h3>${escapeHtmlText(step.title)}</h3><p>${escapeHtmlText(step.text)}</p></li>`).join("")}</ol>
   ${benefitDetails}
-  ${benefitPrices}
+  ${page.path === "/us/pricing" ? "" : benefitPrices}
   ${pricingInclusions}
-  ${appPrices}
   ${joinSelection}
   ${partnerContent}
   ${calculatorContent}

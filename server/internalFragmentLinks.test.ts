@@ -52,7 +52,7 @@ describe("source-controlled internal fragment handoffs", () => {
     expect(US_APP_ONLY_OFFERS[0].href).toBe("/download/");
     const pricing = source("client/src/pages/Pricing.tsx");
     for (const offer of sectionOffers) {
-      expect(offer.href).toMatch(/^\/pricing\/#(?:quick-check|treatment-plan-review|complete-care)$/);
+      expect(offer.href).toMatch(/^\/pricing\/(?:\?plan=family)?#(?:quick-check|treatment-plan-review|complete-care)$/);
       expect(pricing).toContain(`id="${offer.href.split("#")[1]}"`);
     }
   });

@@ -18,7 +18,7 @@ describe("compact U.S. desktop hero", () => {
     expect(pricing.match(/<article/g)).toHaveLength(1);
     for (const value of ["DentaSmart Benefits Plan", "Personal AI Dentist", "Nationwide Discounted Dental Network", "<PriceOffers compact />", "All three digital assessments are unlimited"]) expect(pricing).toContain(value);
     expect(pricing).not.toMatch(/\$19.99|\$29.99|\$74.99|\$149.99|Start with the app|See app-only details/);
-    expect(source.indexOf('id="network-benefits"')).toBeLessThan(source.indexOf('id="app-only"'));
+    expect(source.indexOf("{isPricing && <StandalonePricing />}" )).toBeLessThan(source.indexOf('<section className="us-answer-section'));
     expect(source).toContain('href="#app-only">Standalone Personal AI Dentist');
   });
   it("keeps every monthly commitment, total and member count visible in compact selection", () => {

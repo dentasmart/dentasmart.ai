@@ -53,7 +53,7 @@ describe("source-backed Pricing dental network details", () => {
     for (const text of [US_NETWORK_SAMPLE_CAPTION,US_NETWORK_SAMPLE_INTRO,US_NETWORK_SAMPLE_METHOD,US_NETWORK_SAMPLE_LIMIT]) expect(html).toContain(escape(text));
     expect(html.indexOf('id="compare-inclusions"')).toBeLessThan(html.indexOf('id="network-benefits"'));
     expect(html.indexOf('id="network-benefits"')).toBeLessThan(html.indexOf('id="sample-dental-fees"'));
-    expect(html.indexOf('id="sample-dental-fees"')).toBeLessThan(html.indexOf('id="app-only"'));
+    expect(html.indexOf('id="app-only"')).toBeLessThan(html.indexOf('id="compare-inclusions"'));
   });
   it("keeps vendor retail/telehealth claims and invented code/fee guarantees out of public content", async () => {
     const html=(await resolveSSRContent("/us/pricing/"))!.html;

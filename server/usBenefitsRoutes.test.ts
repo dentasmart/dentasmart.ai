@@ -314,7 +314,7 @@ describe("U.S. price, family and geography boundaries", () => {
       { name: "Full Quick Check", price: "$19.99", href: "/pricing/#quick-check" },
       { name: "Treatment Plan Review", price: "$29.99", href: "/pricing/#treatment-plan-review" },
       { name: "Complete Care Individual", price: "$74.99", href: "/pricing/#complete-care" },
-      { name: "Complete Care Family", price: "$149.99", href: "/pricing/#complete-care" },
+      { name: "Complete Care Family", price: "$149.99", href: "/pricing/?plan=family#complete-care" },
     ]);
     const html = (await resolveSSRContent("/us/pricing/"))!.html;
     expect(html).toContain("Standalone Personal AI Dentist, available globally.");

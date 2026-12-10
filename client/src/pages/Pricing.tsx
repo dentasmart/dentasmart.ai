@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { useLayoutEffect, useState } from "react";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import { Check, X, Shield, Sparkles, Zap, ArrowRight, Users } from "lucide-react";
 import { DownloadSection } from "@/components/DownloadSection";
 import ExternalSources from "@/components/ExternalSources";
@@ -24,7 +24,14 @@ const pricingFaqs = [
 ];
 
 export default function Pricing() {
-  const [planType, setPlanType] = useState<"individual" | "family">("individual");
+  const search = useSearch();
+  const [planType, setPlanType] = useState<"individual" | "family">(
+    () => new URLSearchParams(search).get("plan") === "family" ? "family" : "individual",
+  );
+
+  useLayoutEffect(() => {
+    setPlanType(new URLSearchParams(search).get("plan") === "family" ? "family" : "individual");
+  }, [search]);
   const [location] = useLocation();
 
   useLayoutEffect(() => {
