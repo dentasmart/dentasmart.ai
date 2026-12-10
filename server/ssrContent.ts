@@ -158,7 +158,7 @@ function generateUsPageContent(path: string): string | null {
     <a href="/us/faqs/">U.S. FAQs</a> |
     <a href="/?view=app">Personal AI Dentist</a> |
     <a href="/us/download/">App download</a> |
-    <a href="/us/partners/businesses-organizations/">For businesses</a> |
+    <a href="/us/partners/businesses-organizations/">Organizations</a> |
     <a href="/us/partners/">Partners</a> |
     <a href="/us/compare-dental-costs/">Dental cost calculator</a>
   </nav>

@@ -27,7 +27,7 @@ type DisclosureKind = "benefits" | "customer" | "partner";
 type DisclosureKey = `${DisclosureKind}-${Surface}`;
 const disclosureSettings = {
   benefits: { href: "/us/benefit-plan/", label: "Benefits Plan", pages: "Benefits Plan pages" },
-  customer: { href: "/us/partners/businesses-organizations/", label: "For businesses", pages: "business and organization pages" },
+  customer: { href: "/us/partners/businesses-organizations/", label: "Organizations", pages: "business and organization pages" },
   partner: { href: "/us/partners/", label: "Partners", pages: "partner pages" },
 } as const;
 const disclosureKeys: DisclosureKey[] = ["benefits-desktop", "benefits-mobile", "customer-desktop", "customer-mobile", "partner-desktop", "partner-mobile"];
@@ -112,7 +112,7 @@ export default function UsNavigation() {
         <div className="us-partner-panel" id={panelId} hidden={!expanded}>
           {kind === "benefits" ? benefitLinks.map(link => <Link key={link.href} href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined} onClick={closeNavigation}>{link.label}</Link>) : groups.map((group, index) => (
             <section className="us-partner-group" key={group.href} aria-labelledby={`${panelId}-group-${index}`}>
-              <h2 id={`${panelId}-group-${index}`}>{kind === "customer" ? group.title : <Link href={group.href} aria-current={isCurrent(group.href) ? "page" : undefined} onClick={closeNavigation}>{group.title}</Link>}</h2>
+              <h2 id={`${panelId}-group-${index}`}>{kind === "customer" ? "Businesses and Organizations" : <Link href={group.href} aria-current={isCurrent(group.href) ? "page" : undefined} onClick={closeNavigation}>{group.title}</Link>}</h2>
               <ul>{group.items.map(item => <li key={item.href}><Link href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} onClick={closeNavigation}>{audienceLabels[item.href] ?? item.title}</Link></li>)}</ul>
             </section>
           ))}

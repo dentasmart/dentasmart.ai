@@ -143,7 +143,7 @@ const mainLinks = [
   { href: "/us/pricing/", label: "Pricing" },
   { href: "/us/compare-dental-costs/", label: "Calculator" },
   { href: "/?view=app", label: "Personal AI Dentist" },
-  { href: "/us/partners/businesses-organizations/", label: "For businesses" },
+  { href: "/us/partners/businesses-organizations/", label: "Organizations" },
   { href: "/us/partners/", label: "Partners" },
 ];
 const expectedGroups = [
@@ -153,7 +153,7 @@ const expectedGroups = [
 ];
 const contracts = [
   { kind: "benefits", hub: "/us/benefit-plan/", label: "Benefits Plan", pages: "Benefits Plan pages", groups: [], labels: ["How it works", "FAQs", "Download app"], hrefs: ["/us/how-it-works/", "/us/faqs/", "/us/download/"] },
-  { kind: "customer", hub: "/us/partners/businesses-organizations/", label: "For businesses", pages: "business and organization pages", groups: US_CUSTOMER_GROUPS, labels: ["Employers", "Self-funded employers", "Associations", "Unions"], hrefs: expectedGroups.slice(0, 1).flatMap(g => g.children.map(slug => `${g.href}${slug}/`)) },
+  { kind: "customer", hub: "/us/partners/businesses-organizations/", label: "Organizations", pages: "business and organization pages", groups: US_CUSTOMER_GROUPS, labels: ["Employers", "Self-funded employers", "Associations", "Unions"], hrefs: expectedGroups.slice(0, 1).flatMap(g => g.children.map(slug => `${g.href}${slug}/`)) },
   { kind: "partner", hub: "/us/partners/", label: "Partners", pages: "partner pages", groups: US_PARTNER_GROUPS, labels: ["Brokers & consultants", "Brokers", "Consultants", "Dentists & DSOs", "Dental clinics", "DSOs"], hrefs: expectedGroups.slice(1).flatMap(g => [g.href, ...g.children.map(slug => `${g.href}${slug}/`)]) },
 ] as const;
 const cases = contracts.flatMap(contract => (["desktop", "mobile"] as const).map(surface => ({ ...contract, surface })));
@@ -215,7 +215,7 @@ describe("compact U.S. customer and partner navigation", () => {
     expect(nodes.filter(e => e.type === "a").map(e => e.props.href)).toEqual(hrefs);
     expect(nodes.filter(e => e.type === "p")).toHaveLength(0);
     expect(nodes.filter(e => e.type === "section")).toHaveLength(groups.length);
-    if (kind === "customer") expect(nodes.filter(e => e.type === "h2").map(e => text(e.props.children))).toEqual(["Businesses & organizations"]);
+    if (kind === "customer") expect(nodes.filter(e => e.type === "h2").map(e => text(e.props.children))).toEqual(["Businesses and Organizations"]);
     for (const category of groups) {
       expect(category.description.length).toBeGreaterThan(0);
       expect(text(content)).not.toContain(category.description);
