@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import { US_BENEFITS_LOGIN_URL } from "@shared/usBenefits";
 import { US_CUSTOMER_GROUPS, US_PARTNER_GROUPS } from "@shared/usPartnerPages";
 import { US_GLOBAL_APP_HREF } from "@/lib/usSiteContext";
 import { RegionSelector } from "./RegionSelector";
@@ -139,7 +138,7 @@ export default function UsNavigation() {
         <nav className="us-desktop-nav" aria-label="U.S. main navigation">{mainNavigation("desktop")}</nav>
         <div className="us-desktop-tools">
           <RegionSelector />
-          <div className="us-nav-cta"><a href={US_BENEFITS_LOGIN_URL} className="us-button us-button-small">Buy Benefits Plan <ArrowRight size={15} aria-hidden="true" /></a></div>
+          <div className="us-nav-cta"><a href="/us/pricing/" className="us-button us-button-small">Explore Dental Benefits Plan <ArrowRight size={15} aria-hidden="true" /></a></div>
         </div>
         <button
           ref={toggle}
@@ -160,7 +159,7 @@ export default function UsNavigation() {
         }}>
           <Link href="/us/" aria-current={isCurrent("/us/") ? "page" : undefined} onClick={closeNavigation}>U.S. home</Link>
           {mainNavigation("mobile")}
-          <div className="us-mobile-plan-cta"><a href={US_BENEFITS_LOGIN_URL} className="us-button">Buy Benefits Plan <ArrowRight size={17} aria-hidden="true" /></a></div>
+          <div className="us-mobile-plan-cta"><a href="/us/pricing/" className="us-button">Explore Dental Benefits Plan <ArrowRight size={17} aria-hidden="true" /></a></div>
           <RegionSelector />
         </nav>
       </div>

@@ -236,7 +236,8 @@ describe("web-first U.S. plan choice and shared-login navigation", () => {
   it("renders plan choices and continues to the existing shared login without claiming purchase success", async () => {
     const html = (await resolveSSRContent("/us/join/"))?.html;
     expect(html).toBeDefined();
-    expect(html).toContain(`<a href="${escaped(US_BENEFITS_LOGIN_URL)}">Continue to login</a>`);
+    expect(html).toContain(`<a href="/us/pricing/">Explore Dental Benefits Plan</a>`);
+    expect(html).not.toContain(US_BENEFITS_LOGIN_URL);
     expect(html).toContain("Individual or Family, then Monthly or Yearly");
     expect(html).toContain("membership agreement, billing and cancellation terms before purchase");
     expect(html).not.toMatch(/<form\b|<input\b|<button\b[^>]*disabled|data-us-payment-state|create-saas-account|apps\.apple\.com|play\.google\.com|payment.success|membership.activated|purchase (?:complete|verified)/i);
@@ -247,7 +248,9 @@ describe("web-first U.S. plan choice and shared-login navigation", () => {
   it("keeps Benefit pricing acquisition web-first instead of diverting to an app store", async () => {
     for (const path of ["/us/benefit-plan/", "/us/pricing/"]) {
       const html = (await resolveSSRContent(path))!.html;
-      expect(html).toContain(`<a href="${escaped(US_BENEFITS_LOGIN_URL)}">Buy Benefits Plan</a>`);
+      if (path !== "/us/pricing/") expect(html).toContain(`<a href="/us/pricing/">Explore Dental Benefits Plan</a>`);
+      if (path === "/us/pricing/") expect(html).toContain(`<a href="${escaped(US_BENEFITS_LOGIN_URL)}">Buy Benefits Plan</a>`);
+      else expect(html).not.toContain(US_BENEFITS_LOGIN_URL);
       expect(html).not.toMatch(/apps\.apple\.com|play\.google\.com|create-saas-account/);
       expect(html).not.toMatch(/staging|checkout is not connected|data-us-payment-state/i);
     }

@@ -63,7 +63,8 @@ describe("Dr. Din Personal AI Dentist positioning", () => {
     const us = source("client/src/pages/us/UsExperience.tsx");
     expect(us).toContain("Explore Dental Benefits Plan");
     expect(us).toContain('href="/us/pricing/"');
-    expect(source("client/src/components/us/UsNavigation.tsx")).toContain("US_BENEFITS_LOGIN_URL");
+    expect(source("client/src/components/us/UsNavigation.tsx")).toContain("Explore Dental Benefits Plan");
+    expect(source("client/src/components/us/UsNavigation.tsx")).not.toContain("US_BENEFITS_LOGIN_URL");
     expect(source("shared/schemaOwnership.ts")).toContain('operatingSystem: "iOS, Android"');
   });
 

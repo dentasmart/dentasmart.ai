@@ -32,8 +32,10 @@ describe("brand-aligned web-first U.S. copy", () => {
     else if (page.path.startsWith("/us/partners")) expect(content.primaryHref).toBe("#partner-discussion");
     else if (page.path === "/us/compare-dental-costs") expect(content.primaryHref).toBe("#cost-calculator");
     else if (page.path === "/us") expect(content.primaryHref).toBe("/us/pricing/");
+    else if (page.path === "/us/pricing") expect(content.primaryHref).toBe(US_BENEFITS_LOGIN_URL);
     else if (page.path === "/us/download") expect(content.primaryHref).toBe("#app-stores");
-    else expect([US_BENEFITS_LOGIN_URL, "/us/join/", "/us/join/#plan-selection", "#plan-selection"]).toContain(content.primaryHref);
+    else if (page.path === "/us/find-a-dentist") expect(content.primaryHref).toBe("/us/download/#app-stores");
+    else expect(content.primaryHref).toBe("/us/pricing/");
     expect(JSON.stringify(content)).not.toMatch(/staging|checkout.{0,20}not connected|(?:payment|enrollment|purchase).{0,30}(?:unavailable|disabled)|Check my ZIP/i);
   });
   it("renders the same answer, steps, FAQs and payoff contract on every route", () => {
@@ -60,7 +62,7 @@ describe("brand-aligned web-first U.S. copy", () => {
     expect(ui).toContain("US_BENEFITS_LOGIN_URL");
     expect(ui).not.toMatch(/Check my ZIP|function ZipCheck|data-us-payment-state|web-checkout-status|staging preview/i);
     expect(ui).not.toMatch(/fetch\(|\.useMutation\(|localStorage|sessionStorage|document\.cookie|create-saas-account|type="(?:email|password)"/);
-    const html=(await resolveSSRContent("/us/join/"))!.html;
+    const html=(await resolveSSRContent("/us/pricing/"))!.html;
     const purchaseLinks=[...html.matchAll(/<a href="([^"]+)">(?:Continue to login|Buy Benefits Plan)<\/a>/g)];
     expect(purchaseLinks.length).toBeGreaterThan(0);
     for (const [, href] of purchaseLinks) expect(href).toBe(US_BENEFITS_LOGIN_URL.replace(/&/g, "&amp;"));

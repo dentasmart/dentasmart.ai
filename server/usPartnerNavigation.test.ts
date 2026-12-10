@@ -190,7 +190,7 @@ describe("compact U.S. customer and partner navigation", () => {
 
   it.each(["desktop", "mobile"] as const)("has six concise top-level %s destinations and useful Benefits Plan links", surface => {
     const runner = new HookRunner().render();
-    const links = topLinks(mainNavigation(runner, surface)).filter(e => e.props.href !== "/us/" && e.props.href !== US_BENEFITS_LOGIN_URL);
+    const links = topLinks(mainNavigation(runner, surface)).filter(e => e.props.href !== "/us/" && !e.props.className?.split(" ").includes("us-button"));
     expect(links.map(e => ({ href: e.props.href, label: text(e.props.children) }))).toEqual(mainLinks);
     const htmlText = text(runner.tree);
     expect(htmlText).not.toMatch(/Explore App|Explore the app website/i);
@@ -334,8 +334,11 @@ describe("compact U.S. customer and partner navigation", () => {
 
   it("keeps every mobile destination unique, with no customer links inside Partners", () => {
     const runner = new HookRunner().render();
-    const hrefs = elements(mainNavigation(runner, "mobile")).filter(e => e.type === "a").map(e => e.props.href);
+    const hrefs = elements(mainNavigation(runner, "mobile")).filter(e => e.type === "a" && !e.props.className?.split(" ").includes("us-button")).map(e => e.props.href);
     expect(new Set(hrefs).size).toBe(hrefs.length);
+    const cta = elements(mainNavigation(runner, "mobile")).find(e => e.props.className?.split(" ").includes("us-button"));
+    expect(cta?.props.href).toBe("/us/pricing/");
+    expect(text(cta?.props.children)).toContain("Explore Dental Benefits Plan");
     expect(text(disclosureParts(runner, "partner", "mobile").content)).not.toMatch(/Employers|Associations|Unions|Businesses/);
   });
 
@@ -343,7 +346,7 @@ describe("compact U.S. customer and partner navigation", () => {
     const runner = new HookRunner().render();
     const nodes = elements(runner.tree);
     const hrefs = nodes.filter(e => e.type === "a").map(e => e.props.href);
-    for (const href of ["/us/", "/us/benefit-plan/", "/us/pricing/", "/us/compare-dental-costs/", "/us/download/", "/us/how-it-works/", "/us/faqs/", "/?view=app", US_BENEFITS_LOGIN_URL]) expect(hrefs).toContain(href);
+    for (const href of ["/us/", "/us/benefit-plan/", "/us/pricing/", "/us/compare-dental-costs/", "/us/download/", "/us/how-it-works/", "/us/faqs/", "/?view=app"]) expect(hrefs).toContain(href);
     expect(nodes.filter(e => e.type === RegionSelector)).toHaveLength(2);
     expect(nodes.find(e => e.props.className === "us-brand")?.props.href).toBe("/us/");
     expect(nodes.find(e => e.type === "img")?.props).toMatchObject({ src: "/images/logo.png", alt: "DentaSmart", width: "178", height: "50" });

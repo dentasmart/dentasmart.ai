@@ -1,7 +1,6 @@
 import { Link } from "wouter";
 import { ArrowUpRight } from "lucide-react";
 import { app } from "@shared/facts";
-import { US_BENEFITS_LOGIN_URL } from "@shared/usBenefits";
 import { openConsentPreferences } from "@/lib/analytics";
 import { US_GLOBAL_APP_HREF } from "@/lib/usSiteContext";
 
@@ -18,7 +17,7 @@ export default function UsFooter() {
           <nav aria-label="U.S. membership pages">
             <h2>Explore U.S. options</h2>
             <Link href="/us/benefit-plan/">DentaSmart Benefits Plan</Link>
-            <a href={US_BENEFITS_LOGIN_URL}>Buy Benefits Plan</a>
+            <a href="/us/pricing/">Explore Dental Benefits Plan</a>
             <Link href="/us/pricing/">Pricing &amp; app-only options</Link>
             <Link href="/us/how-it-works/">How it works</Link>
             <Link href="/us/faqs/">Membership FAQs</Link>

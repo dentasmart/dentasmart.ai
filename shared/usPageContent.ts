@@ -78,8 +78,8 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     ],
     "payoffTitle": "Prepare for a more informed dental visit",
     "payoff": "You can bring clearer questions to your dental visit and compare confirmed treatment fees before choosing care. Your report helps explain the information you submitted; you and your treating dentist decide what to do next.",
-    "primaryCta": "Buy Benefits Plan",
-    "primaryHref": "https://subscription.dentasmart.ai/login",
+    "primaryCta": "Explore Dental Benefits Plan",
+    "primaryHref": "/us/pricing/",
     "faqs": [
       {
         "question": "Is the DentaSmart Benefits Plan dental insurance?",
@@ -155,13 +155,13 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
   },
   "/us/find-a-dentist": {
     "heading": "Confirm your dentist’s participation before booking.",
-    "intro": "A nearby clinic may not be in the network. Before joining DentaSmart Benefits Plan, confirm the office’s participation, the care it offers and the fee for your procedure.",
+    "intro": "Participating-dentist search is currently available in the DentaSmart app only. Download it for iOS or Android, then confirm the office’s participation and the fee for your care before booking.",
     "answerTitle": "Check the office and the fee",
-    "answer": "DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network. Ask DentaSmart and the office to confirm current participation. Get the exact treatment fee in writing before you book. A clinic listing alone does not confirm network access.",
+    "answer": "DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network. Use the app’s directory to explore dentists, then ask the office to confirm current participation. Get the exact treatment fee in writing before you book. A clinic listing alone does not confirm network access.",
     "steps": [
       {
-        "title": "Check participating dentists",
-        "text": "Confirm the office’s participation with DentaSmart and the office before joining. A nearby clinic listing does not prove participation in the Nationwide Discounted Dental Network."
+        "title": "Download the app",
+        "text": "Download DentaSmart for iOS or Android to explore participating-dentist search. The directory is currently available in the app only. A nearby clinic listing does not prove current network participation."
       },
       {
         "title": "Ask the office about your care",
@@ -174,12 +174,12 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     ],
     "payoffTitle": "Know the office’s fee before deciding",
     "payoff": "A confirmed fee gives you a concrete amount to compare with your estimate before choosing a membership or booking care. Your dentist can explain the proposed treatment, and DentaSmart’s reports can help you follow that conversation.",
-    "primaryCta": "Buy Benefits Plan",
-    "primaryHref": "https://subscription.dentasmart.ai/login",
+    "primaryCta": "Download app to find a participating dentist",
+    "primaryHref": "/us/download/#app-stores",
     "faqs": [
       {
         "question": "How do I know a dentist participates?",
-        "answer": "Confirm current network participation with DentaSmart and the office before joining or booking. Ask about your exact procedure and fee. A general clinic listing in the app does not confirm participation in the Nationwide Discounted Dental Network."
+        "answer": "Participating-dentist search is currently available in the app only. Download DentaSmart for iOS or Android, then confirm current network participation with the office before joining or booking. Ask about your exact procedure and fee. A general clinic listing in the app does not confirm participation in the Nationwide Discounted Dental Network."
       },
       {
         "question": "What if there is no participating dentist near me?",
@@ -222,8 +222,8 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     ],
     "payoffTitle": "Ask clearer questions at your visit",
     "payoff": "Bring your dentist-reviewed report and confirmed treatment quote to your visit. You can ask clearer questions and compare the care and costs with your treating dentist.",
-    "primaryCta": "Buy Benefits Plan",
-    "primaryHref": "https://subscription.dentasmart.ai/login",
+    "primaryCta": "Explore Dental Benefits Plan",
+    "primaryHref": "/us/pricing/",
     "faqs": [
       {
         "question": "Who can join the Benefits Plan?",
@@ -270,8 +270,8 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     ],
     "payoffTitle": "Know what to confirm before you join",
     "payoff": "You can compare the app benefits, membership terms and a participating office's quoted fee before deciding whether the plan fits your needs.",
-    "primaryCta": "Buy Benefits Plan",
-    "primaryHref": "https://subscription.dentasmart.ai/login",
+    "primaryCta": "Explore Dental Benefits Plan",
+    "primaryHref": "/us/pricing/",
     "faqs": [
       {
         "question": "Is the Benefits Plan dental insurance?",
@@ -366,8 +366,8 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     ],
     "payoffTitle": "Know what you’re comparing",
     "payoff": "You can compare the membership cost, the office’s quoted fee and your insurance estimate for the care you’re considering. That gives you a clearer basis for deciding which payment route fits your situation.",
-    "primaryCta": "Buy Benefits Plan",
-    "primaryHref": "https://subscription.dentasmart.ai/login",
+    "primaryCta": "Explore Dental Benefits Plan",
+    "primaryHref": "/us/pricing/",
     "faqs": [
       {
         "question": "Can I combine the discount plan with dental insurance?",
@@ -414,8 +414,8 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     ],
     "payoffTitle": "Know what you would pay",
     "payoff": "Put the membership cost beside a participating office’s written quote for the same proposed care. You can then compare the costs you know and ask about anything that is still unclear.",
-    "primaryCta": "Buy Benefits Plan",
-    "primaryHref": "https://subscription.dentasmart.ai/login",
+    "primaryCta": "Explore Dental Benefits Plan",
+    "primaryHref": "/us/pricing/",
     "faqs": [
       {
         "question": "Does membership pay my dental bill?",
@@ -462,8 +462,8 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     ],
     "payoffTitle": "See whether the plan fits your needs",
     "payoff": "With the membership cost and the dentist's fee in view, you can make a more informed choice about joining before taking on another bill.",
-    "primaryCta": "Choose Benefits Plan options",
-    "primaryHref": "/us/join/#plan-selection",
+    "primaryCta": "Explore Dental Benefits Plan",
+    "primaryHref": "/us/pricing/",
     "faqs": [
       {
         "question": "What does each plan cost?",

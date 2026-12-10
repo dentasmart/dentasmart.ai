@@ -40,7 +40,7 @@ describe("December 7 approved Benefits Plan screenshots", () => {
     expect(source).toContain("Directory example, not live search results.");
     expect(source).toContain("Discounts vary by provider, location and procedure.");
     expect(source).toContain("An app agreement screen, not web checkout.");
-    expect(source).toContain("Buy through DentaSmart login on the website, then download the app for iOS or Android.");
+    expect(source).toContain("Download the app for iOS or Android to check participating dentists before joining. Explore the Benefits Plan on U.S. pricing, then buy through DentaSmart login on the website.");
     expect(source).not.toMatch(/Cancel within 30 days for a full refund|Save -2%/);
   });
   it("keeps the full source visible and offers native keyboard-accessible full-size viewing", () => {

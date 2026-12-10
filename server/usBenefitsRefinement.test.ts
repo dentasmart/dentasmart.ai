@@ -39,7 +39,7 @@ describe("approved U.S. Benefits Plan refinement", () => {
   it("uses the same unchanged shared login for purchase links, without offer or tracking parameters", async () => {
     expect(US_BENEFIT_NAME).toBe("DentaSmart Benefits Plan");
     expect(US_BENEFITS_LOGIN_URL).toMatch(/^(?:https:\/\/|\/(?!\/))/);
-    for (const path of ["/us", "/us/benefit-plan", "/us/pricing", "/us/join"]) {
+    for (const path of ["/us/pricing"]) {
       const html = (await resolveSSRContent(path))!.html;
       const purchaseLinks = [...html.matchAll(/<a href="([^"]+)">(?:Continue to login|Buy Benefits Plan)<\/a>/g)];
       expect(purchaseLinks.length).toBeGreaterThan(0);
@@ -56,7 +56,7 @@ describe("approved U.S. Benefits Plan refinement", () => {
     expect((await resolveSSRContent("/us/join"))!.html).toContain(escaped(US_PLAN_ELIGIBILITY));
     const home = (await resolveSSRContent("/us"))!.html;
     expect(home.split('<h2>Your next steps</h2>')[0]).not.toMatch(/Vermont|Utah|Washington|eligible U\.S\. members only/);
-    expect(home.match(/<section aria-label="Buy Benefits Plan">([\s\S]*?)<\/section>/)?.[1]).not.toMatch(/Vermont|Utah|Washington|eligible U\.S\. members only/);
+    expect(home.match(/<section aria-label="Explore Dental Benefits Plan">([\s\S]*?)<\/section>/)?.[1]).not.toMatch(/Vermont|Utah|Washington|eligible U\.S\. members only/);
   });
 
   it.each(["/us/dental-discount-plan-vs-insurance", "/us/compare-dental-costs"])("compares insurance and membership factually on %s", async path => {
@@ -87,6 +87,7 @@ describe("approved U.S. Benefits Plan refinement", () => {
     expect(html).not.toMatch(/<form\b|type="submit"|name="(?:card|payment|email|patientName)"/i);
     expect(html).toContain('href="/us/download/"');
     const joining = (await resolveSSRContent("/us/join"))!.html;
-    expect(joining).toContain(`<a href="${escaped(US_BENEFITS_LOGIN_URL)}">Continue to login</a>`);
+    expect(joining).toContain(`<a href="/us/pricing/">Explore Dental Benefits Plan</a>`);
+    expect(joining).not.toContain(US_BENEFITS_LOGIN_URL);
   });
 });

@@ -157,7 +157,7 @@ export const US_PAGES = [
     "title": "Find a Participating Dentist | U.S. Benefits Plan",
     "description": "Check the Benefits Plan’s participating-dentist route and learn what to confirm about participation, procedures and fees before a visit.",
     "heading": "Confirm your dentist’s participation before booking.",
-    "intro": "A nearby clinic may not be in the network. Before joining DentaSmart Benefits Plan, confirm the office’s participation, the care it offers and the fee for your procedure."
+    "intro": "Participating-dentist search is currently available in the DentaSmart app only. Download it for iOS or Android, then confirm the office’s participation and the fee for your care before booking."
   },
   {
     "path": "/us/how-it-works",
