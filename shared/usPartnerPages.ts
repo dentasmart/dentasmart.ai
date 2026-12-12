@@ -135,7 +135,7 @@ export const US_CUSTOMER_PAGE_CONTENT = {
     "heading": "Dental support for your employees",
     "intro": "We focus on businesses with 1–19 or 20–200 employees. Explore a first dental benefit or app support alongside insurance, then confirm contributions and enrollment before rollout.",
     "answerTitle": "When does an employee offering fit?",
-    "answer": "Talk with DentaSmart when you want to discuss an employee membership benefit. Other business sizes can also contact us. The DentaSmart Benefits Plan combines Complete Care app benefits with access to the Nationwide Discounted Dental Network. It is a discount membership, not insurance. Any employer rollout needs operational confirmation before employees enroll.",
+    "answer": "Talk with DentaSmart when you want to discuss an employee membership benefit. Other business sizes can also contact us. The DentaSmart Benefits Plan combines Complete Care app benefits with access to the Nationwide Discounted Dental Network with 90,000+ dentists. It is a discount membership, not insurance. Any employer rollout needs operational confirmation before employees enroll.",
     "steps": [
       {
         "title": "1. Describe your workforce",
@@ -281,7 +281,7 @@ export const US_CUSTOMER_PAGE_CONTENT = {
       },
       {
         "title": "Explain the app and network separately",
-        "text": "The Benefits Plan combines Complete Care app benefits with access to the Nationwide Discounted Dental Network. Members pay participating dental offices directly for treatment. Participation, fees and savings vary; members should verify the office and fee."
+        "text": "The Benefits Plan combines Complete Care app benefits with access to the Nationwide Discounted Dental Network with 90,000+ dentists. Members pay participating dental offices directly for treatment. Participation, fees and savings vary; members should verify the office and fee."
       },
       {
         "title": "Keep care decisions with members and dentists",
@@ -343,7 +343,7 @@ export const US_CUSTOMER_PAGE_CONTENT = {
       },
       {
         "title": "Explain what members could use",
-        "text": "DentaSmart Benefits Plan combines Complete Care app benefits with access to the Nationwide Discounted Dental Network. It is a discount membership, not insurance. Members pay participating dental offices directly for treatment. Office participation, fees and savings vary; members should verify the office and fee."
+        "text": "DentaSmart Benefits Plan combines Complete Care app benefits with access to the Nationwide Discounted Dental Network with 90,000+ dentists. It is a discount membership, not insurance. Members pay participating dental offices directly for treatment. Office participation, fees and savings vary; members should verify the office and fee."
       },
       {
         "title": "Keep care decisions with members and dentists",
@@ -408,7 +408,7 @@ export const US_PARTNER_PAGE_CONTENT = {
       },
       {
         "title": "Keep the payment model clear",
-        "text": "The DentaSmart Benefits Plan combines Complete Care app benefits with access to the Nationwide Discounted Dental Network. Members pay participating dental offices directly for treatment. Membership payments do not pay those treatment bills. Participation, fees and savings vary."
+        "text": "The DentaSmart Benefits Plan combines Complete Care app benefits with access to the Nationwide Discounted Dental Network with 90,000+ dentists. Members pay participating dental offices directly for treatment. Membership payments do not pay those treatment bills. Participation, fees and savings vary."
       },
       {
         "title": "Check the fit before presenting it",
@@ -466,7 +466,7 @@ export const US_PARTNER_PAGE_CONTENT = {
     "sections": [
       {
         "title": "Compare the payment models",
-        "text": "The Benefits Plan combines Complete Care app benefits with access to the Nationwide Discounted Dental Network. It is a discount membership, not insurance. Members pay participating offices directly for treatment. Office participation, fees and savings vary; verify the office and fee."
+        "text": "The Benefits Plan combines Complete Care app benefits with access to the Nationwide Discounted Dental Network with 90,000+ dentists. It is a discount membership, not insurance. Members pay participating offices directly for treatment. Office participation, fees and savings vary; verify the office and fee."
       },
       {
         "title": "Keep clinical limits clear",

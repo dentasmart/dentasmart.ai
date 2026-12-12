@@ -5,7 +5,7 @@ export const US_COST_COMPARISON_LIMITS = {
   maxContributionPercent: 100,
 } as const;
 
-/** Monthly billing is an annual commitment of 12 installments. Values are cents. */
+/** Monthly totals model 12 months of use, not a commitment. Values are cents. */
 export const US_COST_COMPARISON_ANNUAL_CENTS = {
   annual: { individual: 15_000, family: 30_000 },
   monthly: { individual: 18_000, family: 36_000 },
@@ -94,7 +94,7 @@ export function validateUsCostComparison(input: UsCostComparisonInput):
   UsCostComparisonInvalid | { ok: true; value: UsCostComparisonValidated } {
   const errors: UsCostComparisonErrors = {};
   if (input.mode !== "household" && input.mode !== "organization") errors.mode = "Choose household or organization.";
-  if (input.membershipBilling !== "annual" && input.membershipBilling !== "monthly") errors.membershipBilling = "Choose annual payment or 12 monthly installments.";
+  if (input.membershipBilling !== "annual" && input.membershipBilling !== "monthly") errors.membershipBilling = "Choose annual or monthly payment.";
   if (input.geography === "excludedstate") errors.geography = "The Benefit Plan is unavailable in Vermont, Utah and Washington. No Benefit subtotal can be calculated for this selection.";
   else if (input.geography === "nonUS") errors.geography = "The Benefit Plan is unavailable outside the United States. No Benefit subtotal can be calculated for this selection.";
   else if (input.geography !== "eligible-US-excludingVTUTWA") errors.geography = "Declare that everyone being compared is in the United States, excluding Vermont, Utah and Washington. This declaration does not verify eligibility.";

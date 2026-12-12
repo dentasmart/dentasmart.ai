@@ -739,7 +739,7 @@ export function Answers({
         <p className="dc-help">
           Samples are not statewide prices. The provider’s applicable schedule
           or written quote takes precedence. Annual membership and dentist bills
-          are separate; monthly billing includes the entire 12-month commitment.
+          are separate. Monthly totals assume 12 months of use, with no 12-month commitment.
         </p>
         <a className="dc-text-link" href="/us/find-a-dentist/">
           How to check a participating dentist

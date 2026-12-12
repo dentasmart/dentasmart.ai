@@ -13,6 +13,7 @@ import {
   US_CORE_FAQS,
   US_DIGITAL_BENEFITS,
   US_INCLUDED_SERVICES,
+  US_HOLIDAY_OFFER,
   US_NETWORK_NAME,
   US_PLAN_DISCLOSURE,
   US_PLAN_ELIGIBILITY,
@@ -79,9 +80,16 @@ function PriceOffers({ compact = false }: { compact?: boolean }) {
   </div>;
 }
 
+function HolidayOffer() {
+  return <aside className="us-holiday-offer" aria-label="Holiday enrollment offer">
+    <span className="us-holiday-label">Holiday offer</span>
+    <p>For enrollments by <time dateTime={US_HOLIDAY_OFFER.deadlineDate}>{US_HOLIDAY_OFFER.deadline}</time>, use <strong className="us-holiday-code">{US_HOLIDAY_OFFER.code}</strong> for <strong>{US_HOLIDAY_OFFER.discount}</strong> off the first year on all plans.</p>
+  </aside>;
+}
+
 function PricingChoices() {
   return <div className="us-pricing-choice-row" id="benefit-membership"><article className="us-pricing-choice us-pricing-choice-featured us-benefits-lead">
-    <div className="us-benefits-lead-copy"><h2>DentaSmart Benefits Plan</h2><p className="us-product-pair">Personal AI Dentist <span aria-hidden="true">+</span> Nationwide Discounted Dental Network</p>
+    <div className="us-benefits-lead-copy"><h2>DentaSmart Benefits Plan</h2><p className="us-product-pair">Personal AI Dentist <span aria-hidden="true">+</span> Nationwide Discounted Dental Network with 90,000+ dentists</p>
       <p className="us-spaced">All three digital assessments are unlimited while your membership is active.</p>
       <ul className="us-check-list"><li><Check size={18} aria-hidden="true" /><span>Quick Check for mouth-photo and X-ray analysis</span></li><li><Check size={18} aria-hidden="true" /><span>Treatment Plan Review for a second look at proposed care</span></li><li><Check size={18} aria-hidden="true" /><span>Complete Oral Health Checkup for a guided assessment</span></li></ul>
       <p className="us-small">Plus unlimited Dr. Din, Oral Health Score tracking and dental history. iOS and Android.</p>
@@ -106,12 +114,19 @@ const appScreens = {
     alt: "DentaSmart AI Report sections with X-rays and Mouth Photo Analysis, treatment considerations, maintenance, Oral Health Score and other section links",
     caption: "This screen shows report navigation, not a patient’s results. The available details depend on the assessment and the evidence you submit.",
   },
-  membership: {
-    src: "/manus-storage/public/dentasmart-benefits-family-yearly_b2339186.webp",
+  xray: {
+    src: "/manus-storage/public/dentasmart-app-xray-analysis_f7d36a9f.webp",
     width: 1170, height: 2532,
-    title: "Benefits Plan membership options",
-    alt: "DentaSmart app showing Family yearly Benefits Plan membership and included digital benefits",
-    caption: "Family yearly membership is shown. Dental treatment is paid separately. Discounts vary by provider, location and procedure.",
+    title: "See the X-ray view in a report",
+    alt: "Example DentaSmart AI Report X-ray view with image overlays and listed existing-treatment findings",
+    caption: "Example X-ray report view, not your results. DentaSmart analyzes submitted X-rays; every AI-generated report is reviewed and approved by licensed dentists before delivery.",
+  },
+  membership: {
+    src: "/manus-storage/public/dentasmart-benefits-individual-monthly-20261212_1dd4c02b.jpeg",
+    width: 738, height: 1600,
+    title: "Individual Benefits Plan, paid monthly",
+    alt: "DentaSmart app with Individual and Monthly selected at $15 per month, $180 for 12 months of use",
+    caption: "Individual is $15/month. $180 illustrates 12 months of use, not a 12-month commitment. Dental treatment is paid separately. Discounts vary by provider, location and procedure.",
   },
   agreements: {
     src: "/manus-storage/public/dentasmart-benefits-agreements_c6379c28.webp",
@@ -149,7 +164,7 @@ function ScreenFigure({ screenKey, eager = false }: { screenKey: ScreenKey; eage
 
 function AppVisual({ path, visualRole }: { path: string; visualRole: string }) {
   // Source screens explain supported actions, not a patient result or live enrollment.
-  const screens: ScreenKey[] = path === "/us" ? ["membership", "report"]
+  const screens: ScreenKey[] = path === "/us" ? ["membership", "xray"]
     : path === "/us/benefit-plan" ? ["membership", "member"]
     : path === "/us/find-a-dentist" ? ["providers"]
     : path === "/us/how-it-works" ? ["member"]
@@ -223,24 +238,24 @@ function PlanUse() {
 
 function HomeBody() {
   return <><section className="us-section us-wrap"><SectionHeading eyebrow="What you get" title="Understand your teeth and compare the dentist’s fee."><p>One U.S. membership brings app support and network access together. You can also choose Personal AI Dentist on its own.</p></SectionHeading><div className="us-topic-cards">
-    <Link href="/us/pricing/" className="us-card"><h3>DentaSmart Benefits Plan</h3><p>Personal AI Dentist plus the Nationwide Discounted Dental Network. See the included app benefits and how participating dentists’ discounted fees work.</p><span className="us-text-link">Explore Dental Benefits Plan <ArrowRight size={16} aria-hidden="true" /></span></Link>
+    <Link href="/us/pricing/" className="us-card"><h3>DentaSmart Benefits Plan</h3><p>Personal AI Dentist plus the Nationwide Discounted Dental Network with 90,000+ dentists. See the included app benefits and how participating dentists’ discounted fees work.</p><span className="us-text-link">Explore Dental Benefits Plan <ArrowRight size={16} aria-hidden="true" /></span></Link>
     <Link href="/us/affordable-dental-care/" className="us-card"><h3>Understand a treatment estimate</h3><p>Use Treatment Plan Review to understand submitted findings and treatment considerations before a conversation with your treating dentist.</p><span className="us-text-link">Make sense of proposed care <ArrowRight size={16} aria-hidden="true" /></span></Link>
     <Link href={US_GLOBAL_APP_HREF} className="us-card"><Smartphone size={28} aria-hidden="true" /><h3>Personal AI Dentist</h3><p>See the globally available app, or start Free Quick Check on iOS or Android. The standalone app has no dental discount network.</p><span className="us-text-link">Explore Personal AI Dentist <ArrowRight size={16} aria-hidden="true" /></span></Link></div></section>
-    <section className="us-band"><div className="us-wrap us-split"><SectionHeading title="See how the membership fits the care you need."><p>DentaSmart Benefits Plan includes active Complete Care digital benefits and access to the Nationwide Discounted Dental Network.</p><PlanCta supporting /></SectionHeading><div className="us-card"><SavingsNote /><p className="us-small us-spaced">Confirm the office’s participation, treatment availability and exact fee before booking.</p><Link className="us-text-link" href="/us/compare-dental-costs/">Compare dental costs <ArrowRight size={16} aria-hidden="true" /></Link><Link className="us-text-link" href="/us/dental-discount-plan-vs-insurance/">Benefits Plan vs. dental insurance <ArrowRight size={16} aria-hidden="true" /></Link></div></div></section></>;
+    <section className="us-band"><div className="us-wrap us-split"><SectionHeading title="See how the membership fits the care you need."><p>DentaSmart Benefits Plan includes active Complete Care digital benefits and access to the Nationwide Discounted Dental Network with 90,000+ dentists.</p><PlanCta supporting /></SectionHeading><div className="us-card"><SavingsNote /><p className="us-small us-spaced">Confirm the office’s participation, treatment availability and exact fee before booking.</p><Link className="us-text-link" href="/us/compare-dental-costs/">Compare dental costs <ArrowRight size={16} aria-hidden="true" /></Link><Link className="us-text-link" href="/us/dental-discount-plan-vs-insurance/">Benefits Plan vs. dental insurance <ArrowRight size={16} aria-hidden="true" /></Link></div></div></section></>;
 }
 
 function BenefitBody() {
   return <><section className="us-section us-wrap us-split" id="app-and-membership"><SectionHeading eyebrow="The app and the network" title="Understand the care. Compare the dentist’s fee."><p>Personal AI Dentist explains the information you submit through dentist-reviewed reports. The network gives you access to participating dentists’ discounted fees.</p><SavingsNote /><Link href="/us/dental-discount-plan-vs-insurance/" className="us-text-link">Compare Benefits Plan with insurance <ArrowRight size={16} aria-hidden="true" /></Link></SectionHeading><DigitalBenefits /></section>
-    <section className="us-band" id="benefit-prices"><div className="us-wrap us-split"><SectionHeading eyebrow="Simple membership choices" title="Individual or Family. Monthly or Yearly."><p>Family includes up to four total people, including you. Monthly billing is a 12-month commitment. You pay the dental office separately for treatment.</p><p>Want app support without network access? <Link href={US_GLOBAL_APP_HREF} className="us-inline-link">Explore Personal AI Dentist.</Link></p></SectionHeading><div className="us-card"><PriceOffers /></div></div></section><PlanUse /></>;
+    <section className="us-band" id="benefit-prices"><div className="us-wrap us-split"><SectionHeading eyebrow="Simple membership choices" title="Individual or Family. Monthly or Yearly."><p>Family includes up to four total people, including you. Monthly billing has no 12-month commitment. You pay the dental office separately for treatment.</p><p>Want app support without network access? <Link href={US_GLOBAL_APP_HREF} className="us-inline-link">Explore Personal AI Dentist.</Link></p></SectionHeading><div className="us-card"><PriceOffers /></div></div></section><PlanUse /></>;
 }
 
 function BillingDetails() {
-  return <details className="us-billing-details"><summary>Cancellation, renewal and billing details <ChevronDown size={20} aria-hidden="true" /></summary><div className="us-prose"><h3>Read the full commitment</h3><p>Monthly billing is 12 payments over a year, not cancel-anytime monthly membership. Yearly billing is paid once for the year. Review the full amount due, any taxes or fees, renewal terms and required agreements in your account before paying.</p><h3>30-day cancellation summary</h3><p>The membership agreement governs a 30-day cancellation right starting from the later of the effective date or receipt of membership materials. It provides a full refund less any applicable processing fee and an end to fee collection within 30 days of receiving an eligible cancellation request. Applicable Florida/Oklahoma pro-rata provisions and agreement exceptions apply.</p><p>After the initial period, the 12-month commitment applies subject to agreement exceptions. Check your agreement for the exact cancellation method, applicable fees and renewal terms. Manage a purchase through its original channel: DentaSmart.ai, Apple App Store or Google Play.</p><p>{US_PLAN_ELIGIBILITY} Treatment is paid separately. {US_PLAN_DISCLOSURE}.</p></div></details>;
+  return <details className="us-billing-details"><summary>Cancellation, renewal and billing details <ChevronDown size={20} aria-hidden="true" /></summary><div className="us-prose"><h3>Read the billing terms</h3><p>Monthly billing has no 12-month commitment. The displayed $180 Individual and $360 Family totals illustrate 12 months of use. Yearly billing is paid once for the year. Review the full amount due, any taxes or fees, renewal terms and required agreements in your account before paying.</p><h3>30-day cancellation summary</h3><p>The membership agreement governs a 30-day cancellation right starting from the later of the effective date or receipt of membership materials. It provides a full refund less any applicable processing fee and an end to fee collection within 30 days of receiving an eligible cancellation request. Applicable Florida/Oklahoma pro-rata provisions and agreement exceptions apply.</p><p>Check your agreement for the exact cancellation method, applicable fees and renewal terms. Manage a purchase through its original channel: DentaSmart.ai, Apple App Store or Google Play.</p><p>{US_PLAN_ELIGIBILITY} Treatment is paid separately. {US_PLAN_DISCLOSURE}.</p></div></details>;
 }
 
 function NetworkPricingDetails() {
   return <section className="us-band us-network-pricing" id="network-benefits" aria-labelledby="network-benefits-title"><div className="us-wrap">
-    <SectionHeading eyebrow="Nationwide Discounted Dental Network" titleId="network-benefits-title" title="Know what the dental network adds to your membership."><p>When you need in-person care, your membership gives you access to participating dentists’ reduced fees. You pay the office for treatment; the membership does not pay the bill for you.</p><SavingsNote /><p className="us-small us-spaced">Participating-dentist search is currently available in the DentaSmart app only. Download it for iOS or Android, then confirm the office’s participation and your treatment fee before booking.</p><div className="us-actions us-spaced"><Action href="/us/download/#app-stores" secondary>Download app to find a participating dentist</Action><a className="us-text-link" href="#sample-dental-fees">See sample dental fees <ArrowRight size={16} aria-hidden="true" /></a></div></SectionHeading>
+    <SectionHeading eyebrow="Nationwide Discounted Dental Network with 90,000+ dentists" titleId="network-benefits-title" title="Know what the dental network adds to your membership."><p>When you need in-person care, your membership gives you access to participating dentists’ reduced fees. You pay the office for treatment; the membership does not pay the bill for you.</p><SavingsNote /><p className="us-small us-spaced">Participating-dentist search is currently available in the DentaSmart app only. Download it for iOS or Android, then confirm the office’s participation and your treatment fee before booking.</p><div className="us-actions us-spaced"><Action href="/us/download/#app-stores" secondary>Download app to find a participating dentist</Action><a className="us-text-link" href="#sample-dental-fees">See sample dental fees <ArrowRight size={16} aria-hidden="true" /></a></div></SectionHeading>
     <h3 className="us-network-subheading">From routine visits to major dental work</h3><div className="us-network-care-grid">{US_NETWORK_CARE_CATEGORIES.map(item => <article className="us-card" key={item.title}><Check size={22} aria-hidden="true" /><h4>{item.title}</h4><p>{item.detail}</p></article>)}</div>
     <div className="us-network-facts"><article><h3>Choose a participating dentist</h3><p>Use any participating dentist and change participating dentists. Check the office’s current participation and fees before care.</p></article><article><h3>Use discounts again</h3><p>Visit as often as you need, with no annual network savings limit. You still pay for each visit, and your dentist recommends appropriate care.</p></article><article><h3>No insurance claim for the discount</h3><p>Present your active member card and pay the office’s applicable fee. Ask about any office forms or payment arrangements before the visit.</p></article></div>
     <div className="us-network-use" aria-labelledby="network-use-title"><h3 id="network-use-title">Use the network in three steps</h3><div className="us-network-use-grid">{US_NETWORK_USE_STEPS.map((step, index) => <article key={step.title}><div className="us-step-heading"><span className="us-step-number" aria-hidden="true">{index + 1}</span><StepSymbol icon={[ClipboardList, CreditCard, CreditCard][index]} /></div><h4>{step.title}</h4><p>{step.text}</p></article>)}</div></div>
@@ -259,7 +274,7 @@ function PricingBody() {
     <section className="us-section us-wrap" id="compare-inclusions"><SectionHeading eyebrow="Included during active membership" title="Keep checking, understanding and tracking your teeth."><p>Use all three assessments as often as you need during active membership, without buying each case separately. Every AI-generated report is reviewed and approved by licensed dentists before delivery.</p></SectionHeading><div className="us-included-services">{US_INCLUDED_SERVICES.map(service => <article className="us-card" key={service.title}><h3>{service.title}</h3><p>{service.detail}</p></article>)}</div><div className="us-pricing-footnotes"><p>Each assessment needs at least one valid mouth photo or supported X-ray. A treatment plan or quote is optional for Treatment Plan Review and is not enough alone.</p><p>Report details depend on the service and information submitted. You and your treating dentist decide care. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din replies are AI-generated and not individually dentist-reviewed.</p></div></section>
     <NetworkPricingDetails />
     <CostComparisonLink />
-    <section className="us-wrap us-section us-section-compact" id="billing-details"><SectionHeading title="Read the billing terms before you commit."><p>Confirm your membership, full amount due and agreements through DentaSmart login before paying.</p></SectionHeading><BillingDetails /><PlanCta /></section></>;
+    <section className="us-wrap us-section us-section-compact" id="billing-details"><SectionHeading title="Read the billing terms before paying."><p>Confirm your membership, full amount due and agreements through DentaSmart login before paying.</p></SectionHeading><BillingDetails /><PlanCta /></section></>;
 }
 
 function FindBody() {
@@ -271,7 +286,7 @@ function HowBody() {
 }
 
 function FaqBody() {
-  return <section className="us-section us-wrap us-split"><SectionHeading title="Find the answer for your next decision."><p>Compare the price and commitment, check how reports work or learn what to ask a dental office.</p><nav className="us-faq-side-links" aria-label="More detailed answers"><Link href="/us/pricing/">Prices and commitments <ArrowRight size={16} aria-hidden="true" /></Link><Link href="/us/how-it-works/">Reports and membership use <ArrowRight size={16} aria-hidden="true" /></Link><Link href="/us/find-a-dentist/">Confirm dentist participation <ArrowRight size={16} aria-hidden="true" /></Link></nav></SectionHeading><div className="us-card us-prose"><h3>Need help with a question?</h3><p><a href="mailto:support@dentasmart.ai" className="us-inline-link">Contact DentaSmart</a> for general help. For an existing purchase, check the support details and terms in your account.</p><p>For an existing purchase, management follows its original purchase channel and agreement. Check unresolved specialist, travel, treatment-in-progress and refund details before relying on them.</p></div></section>;
+  return <section className="us-section us-wrap us-split"><SectionHeading title="Find the answer for your next decision."><p>Compare the price and commitment, check how reports work or learn what to ask a dental office.</p><nav className="us-faq-side-links" aria-label="More detailed answers"><Link href="/us/pricing/">Prices and billing terms <ArrowRight size={16} aria-hidden="true" /></Link><Link href="/us/how-it-works/">Reports and membership use <ArrowRight size={16} aria-hidden="true" /></Link><Link href="/us/find-a-dentist/">Confirm dentist participation <ArrowRight size={16} aria-hidden="true" /></Link></nav></SectionHeading><div className="us-card us-prose"><h3>Need help with a question?</h3><p><a href="mailto:support@dentasmart.ai" className="us-inline-link">Contact DentaSmart</a> for general help. For an existing purchase, check the support details and terms in your account.</p><p>For an existing purchase, management follows its original purchase channel and agreement. Check unresolved specialist, travel, treatment-in-progress and refund details before relying on them.</p></div></section>;
 }
 
 function DownloadBody() {
@@ -370,11 +385,12 @@ export default function UsExperience() {
     <SEO title={page.title} description={page.description} canonical={`https://dentasmart.ai${page.path}/`} textMetadataOwner="us" />
     <UsNavigation />
     <main id="us-main" tabIndex={-1}>
-      {isPricing ? <section className="us-hero us-pricing-hero"><div className="us-wrap"><h1>{content.heading}</h1><p className="us-hero-intro">{content.intro}</p><PricingChoices /></div></section> : <section className="us-hero"><div className="us-wrap us-hero-grid"><div className="us-hero-copy">
+      {isPricing ? <section className="us-hero us-pricing-hero"><div className="us-wrap"><HolidayOffer /><h1>{content.heading}</h1><p className="us-hero-intro">{content.intro}</p><PricingChoices /></div></section> : <section className="us-hero"><div className="us-wrap us-hero-grid"><div className="us-hero-copy">
+        {isHome && <HolidayOffer />}
         {!isHome && <nav className="us-breadcrumb" aria-label="Breadcrumb"><Link href="/us/">United States</Link><span aria-hidden="true">/</span>{isPartner && page.path !== "/us/partners" && <><Link href="/us/partners/">Partners</Link><span aria-hidden="true">/</span></>}{audienceGroup && <><Link href={audienceGroup.href}>{isCustomer ? "For businesses" : audienceGroup.title}</Link><span aria-hidden="true">/</span></>}<span>{audienceTitle}</span></nav>}
         <p className="us-eyebrow">{eyebrowByPath[page.path] || (isCustomer ? "For businesses and organizations" : isPartner ? "DentaSmart partnerships" : "Compare dental insurance and membership")}</p><h1>{content.heading}</h1><p className="us-hero-intro">{content.intro}</p>
         <div className="us-actions"><Action href={content.primaryHref}>{content.primaryCta}</Action>{!isAudience && !isCalculator && !isJoin && !isDownload && <Action href={US_GLOBAL_APP_HREF} secondary>Explore Personal AI Dentist</Action>}</div>
-        <p className="us-small us-spaced">U.S. bundle: Personal AI Dentist + Nationwide Discounted Dental Network. <Link className="us-inline-link" href={US_GLOBAL_APP_HREF}>Personal AI Dentist, available globally.</Link></p>
+        <p className="us-small us-spaced">U.S. bundle: Personal AI Dentist + Nationwide Discounted Dental Network with 90,000+ dentists. <Link className="us-inline-link" href={US_GLOBAL_APP_HREF}>Personal AI Dentist, available globally.</Link></p>
       </div><AppVisual path={page.path} visualRole={content.visualRole} /></div></section>}
       {isPricing && <StandalonePricing />}
       <section className="us-answer-section us-wrap" aria-labelledby="us-answer-title"><div className="us-answer-card"><p className="us-eyebrow">A clear answer</p><h2 id="us-answer-title">{content.answerTitle}</h2><p>{content.answer}</p></div></section>

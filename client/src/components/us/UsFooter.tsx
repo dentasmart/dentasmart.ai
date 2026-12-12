@@ -12,7 +12,7 @@ export default function UsFooter() {
           <div className="us-footer-brand">
             <Link href="/us/" aria-label="DentaSmart United States home"><img src="/images/logo.png" alt="DentaSmart" width="178" height="50" loading="lazy" /></Link>
             <p className="us-footer-tagline">Better Teeth. Lower Costs</p>
-            <p>U.S.: DentaSmart Benefits Plan pairs Personal AI Dentist + Nationwide Discounted Dental Network. Globally: Personal AI Dentist is available on its own, without the network.</p>
+            <p>U.S.: DentaSmart Benefits Plan pairs Personal AI Dentist + Nationwide Discounted Dental Network with 90,000+ dentists. Globally: Personal AI Dentist is available on its own, without the network.</p>
           </div>
           <nav aria-label="U.S. membership pages">
             <h2>Explore U.S. options</h2>

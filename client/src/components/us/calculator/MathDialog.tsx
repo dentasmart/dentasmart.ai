@@ -128,7 +128,7 @@ function YearMath({
           tiers. Billing:{" "}
           {scenario.benefitBilling === "annual"
             ? "annual payment"
-            : "12 monthly installments; full 12-month commitment included"}
+            : "monthly billing; 12 months of use modeled, with no 12-month commitment"}
           .{" "}
           {scenario.audience === "employer"
             ? `Employer membership share: ${scenario.workforce.membershipContributionPercent}%. Premium support mode: ${scenario.workforce.insuranceSupportMode === "percent" ? `${scenario.workforce.insuranceContributionIndividualPercent}% individual / ${scenario.workforce.insuranceContributionFamilyPercent}% family` : `${money(scenario.workforce.insuranceIndividualMonthlyHelp, true)} individual / ${money(scenario.workforce.insuranceFamilyMonthlyHelp, true)} family per month`}. ASO input: ${money(scenario.workforce.asoMonthlyPerLife, true)} per covered life per month.`

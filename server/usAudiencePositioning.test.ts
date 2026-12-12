@@ -41,7 +41,7 @@ describe("U.S. audience positioning", () => {
     expect(`${intro} ${answer}`).toMatch(/understand|understanding|findings|explains/i);
     expect(JSON.stringify({ intro, answer, steps, faqs })).toMatch(/estimate|quote/i);
     expect(answer).toContain("DentaSmart Benefits Plan");
-    expect(`${intro} ${answer}`).toContain("Nationwide Discounted Dental Network");
+    expect(`${intro} ${answer}`).toContain("Nationwide Discounted Dental Network with 90,000+ dentists");
     expect(answer).toMatch(/(?:pay|paid).*(?:office|dentist)/i);
   });
 

@@ -3,16 +3,23 @@ import { US_CUSTOMER_PAGES, US_PARTNER_PAGES } from "./usPartnerPages";
 export const US_BENEFIT_RELEASE_STATUS = "live" as const;
 export const US_BENEFIT_NAME = "DentaSmart Benefits Plan";
 export const US_BENEFITS_LOGIN_URL = "https://subscription.dentasmart.ai/login";
-export const US_NETWORK_NAME = "Nationwide Discounted Dental Network";
+export const US_NETWORK_NAME = "Nationwide Discounted Dental Network with 90,000+ dentists";
+// Owner-confirmed December 12, 2026 terms; base prices and checkout stay unchanged.
+export const US_HOLIDAY_OFFER = {
+  deadline: "December 31, 2026",
+  deadlineDate: "2026-12-31",
+  code: "HOLIDAYDS025",
+  discount: "25%",
+} as const;
 export const US_PLAN_DISCLOSURE = "Discount plan, this is not insurance";
 export const US_PLAN_ELIGIBILITY = "Available in the U.S., except Vermont, Utah and Washington.";
-export const US_PLAN_SAVINGS = "Save 20% to 50% on most dental procedures through the Nationwide Discounted Dental Network.";
+export const US_PLAN_SAVINGS = "Save 20% to 50% on most dental procedures through the Nationwide Discounted Dental Network with 90,000+ dentists.";
 export const US_PLAN_SAVINGS_QUALIFIER = "Participation, fees and savings vary by provider, location and procedure. Members pay participating dentists directly. This is a discount plan, not insurance.";
 export const US_EXCLUDED_STATES = ["UT", "WA", "VT"] as const;
 export const US_BENEFIT_OFFERS = [
-  { id: "individual-monthly", label: "Individual", price: "$15", cadence: "/month", commitment: "Annual plan: 12 monthly payments", total: "$180 over 12 months", members: "One person" },
+  { id: "individual-monthly", label: "Individual", price: "$15", cadence: "/month", commitment: "No 12-month commitment", total: "$180 for 12 months of use", members: "One person" },
   { id: "individual-annual", label: "Individual", price: "$150", cadence: "/year", commitment: "Paid once annually", total: "$30 less than 12 monthly payments", members: "One person" },
-  { id: "family-monthly", label: "Family", price: "$30", cadence: "/month", commitment: "Annual plan: 12 monthly payments", total: "$360 over 12 months", members: "Up to four total people, including the account holder" },
+  { id: "family-monthly", label: "Family", price: "$30", cadence: "/month", commitment: "No 12-month commitment", total: "$360 for 12 months of use", members: "Up to four total people, including the account holder" },
   { id: "family-annual", label: "Family", price: "$300", cadence: "/year", commitment: "Paid once annually", total: "$60 less than 12 monthly payments", members: "Up to four total people, including the account holder" },
 ] as const;
 export const US_APP_ONLY_OFFERS = [
@@ -29,7 +36,7 @@ export const US_INCLUDED_SERVICES = [
   { title: "Unlimited Dr. Din conversations", detail: "Ask Dr. Din about your reports and saved history. Keep dental records together, track scores and use personalized weekly tips and reminders for follow-up." },
 ] as const;
 export const US_NETWORK_PROCEDURES = ["Routine oral exams", "Cleanings", "Crowns", "Root canals", "Dentures"] as const;
-export const US_NETWORK_EXPLANATION = "Membership gives you access to discounted fees at participating dentists through the Nationwide Discounted Dental Network. Examples include routine oral exams, cleanings and major work such as crowns, root canals and dentures. Confirm that your specific procedure qualifies and ask the office for its exact fee.";
+export const US_NETWORK_EXPLANATION = "Membership gives you access to discounted fees at participating dentists through the Nationwide Discounted Dental Network with 90,000+ dentists. Examples include routine oral exams, cleanings and major work such as crowns, root canals and dentures. Confirm that your specific procedure qualifies and ask the office for its exact fee.";
 export const US_DIGITAL_BENEFITS = [
   "Unlimited Quick Checks, Complete Oral Health Checkups and Treatment Plan Reviews during active membership",
   "Oral Health Score and progress tracking based on submitted information",
@@ -43,7 +50,7 @@ export const US_CORE_FAQS = [
   },
   {
     "question": "Can I use DentaSmart without joining the Benefits Plan?",
-    "answer": "Yes. Free Quick Check, Full Quick Check, Treatment Plan Review and Complete Care are separate app-only options. They do not include the Nationwide Discounted Dental Network."
+    "answer": "Yes. Free Quick Check, Full Quick Check, Treatment Plan Review and Complete Care are separate app-only options. They do not include the Nationwide Discounted Dental Network with 90,000+ dentists."
   },
   {
     "question": "Who can join?",
@@ -123,27 +130,27 @@ export const US_CORE_FAQS = [
   },
   {
     "question": "How do I cancel, and can I get a refund?",
-    "answer": "The 30-day cancellation right starts from the effective date or receipt of membership materials, whichever is later. The agreement governs a full refund less any applicable processing fee, stopping fee collection within 30 days of receiving an eligible cancellation request, and applicable Florida/Oklahoma pro-rata refunds. After that initial cancellation period, the 12-month commitment applies, subject to agreement exceptions. Check the agreement's request requirements. The exact request method, fee and state calculations still need the approved operative agreement."
+    "answer": "The 30-day cancellation right starts from the effective date or receipt of membership materials, whichever is later. The agreement governs a full refund less any applicable processing fee, stopping fee collection within 30 days of receiving an eligible cancellation request, and applicable Florida/Oklahoma pro-rata refunds. Monthly billing has no 12-month commitment. Check the agreement's request requirements. The exact request method, fee and state calculations still need the approved operative agreement."
   },
   {
     "question": "How does the Benefits Plan renew?",
-    "answer": "Monthly billing is a 12-month commitment paid in installments, not month to month. Yearly billing is paid once for the year. Renewal timing, authorization, notices and price-change rules have not been verified."
+    "answer": "Monthly billing has no 12-month commitment. The displayed yearly total illustrates 12 months of use. Yearly billing is paid once for the year. Renewal timing, authorization, notices and price-change rules have not been verified."
   }
 ] as const;
 export const US_PAGES = [
   {
     "path": "/us",
     "title": "DentaSmart Benefits Plan | Personal AI Dentist and Dental Discounts",
-    "description": "DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network in the U.S. Compare membership, app-only options and care costs.",
+    "description": "DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network with 90,000+ dentists in the U.S. Compare membership, app-only options and care costs.",
     "heading": "One plan for dental clarity and discounted care.",
-    "intro": "Dental estimates can be unclear when you have no insurance or your coverage falls short. DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network for U.S. adults. Understand care and compare participating-office fees."
+    "intro": "Dental estimates can be unclear when you have no insurance or your coverage falls short. DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network with 90,000+ dentists for U.S. adults. Understand care and compare participating-office fees."
   },
   {
     "path": "/us/benefit-plan",
     "title": "DentaSmart Benefits Plan | U.S. Dental Discount Membership",
-    "description": "Explore dentist-reviewed app reports and the Nationwide Discounted Dental Network for U.S. members. Discount plan, not insurance.",
+    "description": "Explore dentist-reviewed app reports and the Nationwide Discounted Dental Network with 90,000+ dentists for U.S. members. Discount plan, not insurance.",
     "heading": "Understand your care. Compare dental costs.",
-    "intro": "No dental insurance, a policy limit or an unclear estimate can make care hard to plan. DentaSmart Benefits Plan combines Personal AI Dentist and the Nationwide Discounted Dental Network in one U.S. membership."
+    "intro": "No dental insurance, a policy limit or an unclear estimate can make care hard to plan. DentaSmart Benefits Plan combines Personal AI Dentist and the Nationwide Discounted Dental Network with 90,000+ dentists in one U.S. membership."
   },
   {
     "path": "/us/pricing",
@@ -199,7 +206,7 @@ export const US_PAGES = [
     "title": "Join the DentaSmart Benefits Plan Online",
     "description": "Choose an Individual or Family Benefits Plan and review annual or monthly payments. Continue through the existing DentaSmart login.",
     "heading": "Choose your DentaSmart Benefits Plan.",
-    "intro": "Choose Individual or Family and Monthly or Yearly. Review the full commitment, then use the same DentaSmart login to continue on the web."
+    "intro": "Choose Individual or Family and Monthly or Yearly. Review the billing terms, then use the same DentaSmart login to continue on the web."
   },
   {
     "title": "U.S. Broker, Consultant & Clinic Partnerships | DentaSmart",

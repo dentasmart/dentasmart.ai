@@ -16,17 +16,17 @@ describe("compact U.S. desktop hero", () => {
   it("leads with only Benefits Plan and the actual four-choice selector", () => {
     const pricing = source.slice(source.indexOf("function PricingChoices()"), source.indexOf("const appScreens"));
     expect(pricing.match(/<article/g)).toHaveLength(1);
-    for (const value of ["DentaSmart Benefits Plan", "Personal AI Dentist", "Nationwide Discounted Dental Network", "<PriceOffers compact />", "All three digital assessments are unlimited"]) expect(pricing).toContain(value);
+    for (const value of ["DentaSmart Benefits Plan", "Personal AI Dentist", "Nationwide Discounted Dental Network with 90,000+ dentists", "<PriceOffers compact />", "All three digital assessments are unlimited"]) expect(pricing).toContain(value);
     expect(pricing).not.toMatch(/\$19.99|\$29.99|\$74.99|\$149.99|Start with the app|See app-only details/);
     expect(source.indexOf("{isPricing && <StandalonePricing />}" )).toBeLessThan(source.indexOf('<section className="us-answer-section'));
     expect(source).toContain('href="#app-only">Standalone Personal AI Dentist');
   });
-  it("keeps every monthly commitment, total and member count visible in compact selection", () => {
+  it("keeps monthly billing terms, illustrative total and member count visible in compact selection", () => {
     const compact = source.slice(source.indexOf("if (compact) return"), source.indexOf("return <><div className=\"us-offer-heading\""));
     for (const value of ["offer.price", "offer.cadence", "offer.commitment", "offer.total", "offer.members"]) expect(compact).toContain(value);
     expect(US_BENEFIT_OFFERS.filter(x => x.id.endsWith("monthly")).map(x => [x.price, x.commitment, x.total])).toEqual([
-      ["$15", "Annual plan: 12 monthly payments", "$180 over 12 months"],
-      ["$30", "Annual plan: 12 monthly payments", "$360 over 12 months"],
+      ["$15", "No 12-month commitment", "$180 for 12 months of use"],
+      ["$30", "No 12-month commitment", "$360 for 12 months of use"],
     ]);
     expect(source).toContain("Confirm your final selection after sign-in. Treatment is paid separately.");
     expect(US_BENEFITS_LOGIN_URL).toBe("https://subscription.dentasmart.ai/login");

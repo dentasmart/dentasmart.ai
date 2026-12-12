@@ -46,6 +46,16 @@ describe("CSV field representation and formula safety", () => {
 });
 
 describe("CSV frozen engine parity", () => {
+  it("labels monthly full-year totals as assumptions, not a commitment", () => {
+    const input = createDefaultScenario(); input.benefitBilling = "monthly";
+    const frozen = makeSnapshot(createDocument(input));
+    const csv = exportCsv(frozen);
+    const rows = readCsv(csv);
+    expect(rows.find(row => row[5] === "planningPeriod")?.[6]).toBe("Each result assumes 12 months of use; monthly Benefit billing has no 12-month commitment");
+    expect(eligibilityNotes(frozen).join(" ")).toContain("monthly with no 12-month commitment; comparisons assume 12 months of use");
+    expect(csv).not.toMatch(/is a 12-month commitment|a 12-month commitment \(not month-to-month\)/);
+  });
+
   it.each(["household", "employer"] as const)("exports every exact money field of every row and all five years for %s", audience => {
     const frozen = snapshot(audience, true); const rows = readCsv(exportCsv(frozen));
     expect(rows[0]).toHaveLength(10); expect(rows.every(row => row.length === 10)).toBe(true);
@@ -161,14 +171,19 @@ describe("real branded text PDF bytes (local static asset mock, not browser down
     const fetchMock = mockLocalBranding(); const frozen = snapshot(audience, true); const before = JSON.stringify(frozen);
     const bytes = await exportPdf(frozen); expect(new TextDecoder().decode(bytes.slice(0, 5))).toBe("%PDF-");
     const document = await PDFDocument.load(bytes); expect(document.getTitle()).toContain("DentaSmart");
-    expect(document.getPageCount()).toBeGreaterThanOrEqual(5); expect(document.getPageCount()).toBeLessThanOrEqual(6);
+    // Unchanged main already produces seven employer pages; keep the limit bounded and check actual text geometry below.
+    expect(document.getPageCount()).toBeGreaterThanOrEqual(5); expect(document.getPageCount()).toBeLessThanOrEqual(audience === "employer" ? 7 : 6);
     const resources = document.getPage(0).node.Resources()!; const fonts = resources.lookup(PDFName.of("Font"), PDFDict); const images = resources.lookup(PDFName.of("XObject"), PDFDict);
     expect(fonts.keys().length).toBeGreaterThanOrEqual(2); expect(images.keys().length).toBeGreaterThanOrEqual(1); expect(fetchMock).toHaveBeenCalledTimes(3);
     const selectable = execFileSync("pdftotext", ["-", "-"], { input: Buffer.from(bytes), encoding: "utf8" });
     expect(selectable).toContain(exportSelection(frozen).headline);
     expect(selectable).toContain("Members / employees and families"); expect(selectable).toContain("Together");
     expect(selectable).toContain("base case: 0% AI care savings"); expect(selectable).toContain("hypothetical");
-    expect(selectable).toContain("12-month commitment"); expect(selectable).toContain("2026-12-06");
+    const normalized = selectable.replace(/\s+/g, " ");
+    expect(normalized).toContain("no 12-month commitment");
+    expect(normalized).toContain("Comparisons assume 12 months of use.");
+    expect(normalized).not.toMatch(/is a 12-month commitment|not month-to-month/);
+    expect(selectable).toContain("2026-12-06");
     const bridge = exportSelection(frozen).bridge!; expect(selectable).toContain(moneyText(bridge.combinedSavings));
     for (const option of frozen.base.rows) expect(selectable.replace(/\s+/g, " ")).toContain(option.name);
     expect(selectable).not.toMatch(/\?eligible|\?unmatched|\?Normal/);

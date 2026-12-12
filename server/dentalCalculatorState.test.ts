@@ -123,6 +123,8 @@ describe("safe legacy migration", () => {
     const result = normalizeScenario({ family: true, familySize: 6, appIndividualPrice: 75, appFamilyPrice: 150, benefitFamilyUnlimited: true, monthlyEquivalent: 25, benefitFullFamilyQuote: quote });
     expect(result.ok).toBe(true); expect(result.scenario?.household.members).toHaveLength(6); expect(result.scenario?.benefitFullFamilyQuote).toEqual(quote);
     expect(result.migrationNotes.join(" ")).toContain("current product configuration"); expect(result.migrationNotes.join(" ")).toContain("not a verified quote");
+    expect(result.migrationNotes.join(" ")).toContain("Monthly Benefit billing has no 12-month commitment; comparisons assume 12 months of use.");
+    expect(result.migrationNotes.join(" ")).not.toContain("12 actual installments");
   });
   it("never accepts unknown legacy secrets or procedures", () => {
     expect(normalizeScenario({ age: 40, privateKey: "secret" }).ok).toBe(false);

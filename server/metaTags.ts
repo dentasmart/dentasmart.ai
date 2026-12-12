@@ -986,12 +986,12 @@ const staticMeta: Record<string, MetaInfo> = {
   // Values mirror shared/usBenefits.ts US_PAGES; no imported expressions in this object.
   "/us/": {
     title: "DentaSmart Benefits Plan | Personal AI Dentist and Dental Discounts",
-    description: "DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network in the U.S. Compare membership, app-only options and care costs.",
+    description: "DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network with 90,000+ dentists in the U.S. Compare membership, app-only options and care costs.",
     canonical: "https://dentasmart.ai/us/",
   },
   "/us/benefit-plan/": {
     title: "DentaSmart Benefits Plan | U.S. Dental Discount Membership",
-    description: "Explore dentist-reviewed app reports and the Nationwide Discounted Dental Network for U.S. members. Discount plan, not insurance.",
+    description: "Explore dentist-reviewed app reports and the Nationwide Discounted Dental Network with 90,000+ dentists for U.S. members. Discount plan, not insurance.",
     canonical: "https://dentasmart.ai/us/benefit-plan/",
   },
   "/us/pricing/": {

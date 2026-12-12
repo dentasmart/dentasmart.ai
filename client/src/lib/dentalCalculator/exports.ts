@@ -39,7 +39,7 @@ export function eligibilityNotes(snapshot: CalculatorSnapshot): string[] {
     input.country !== "US" ? "US care fees and insurance estimates are not local international estimates. App membership information is in USD; local treatment totals are unknown." : ["UT", "VT", "WA"].includes(input.state) ? "DentaSmart Benefits Plan is unavailable in Utah, Vermont and Washington; this does not block app-only use." : "Benefit availability remains subject to eligible US membership and exact office participation. Utah, Vermont and Washington are excluded.",
     `Benefit network: ${input.benefitNetwork}; insurance network: ${input.insuranceNetwork}. These are independent assumptions.`,
     `Household: ${input.household.members.length} people; ${input.household.family ? "family membership" : "individual membership"}. Employer family size: ${input.workforce.familySize}. Benefit standard family pricing includes up to four total people; additional members need a verified full-family quote.`,
-    `Benefit billing: ${input.benefitBilling === "monthly" ? "12 monthly installments, a 12-month commitment (not month-to-month)" : "annual payment once per full 12-month planning year"}. App-only is annual.`,
+    `Benefit billing: ${input.benefitBilling === "monthly" ? "monthly with no 12-month commitment; comparisons assume 12 months of use" : "annual payment once per full 12-month planning year"}. App-only is annual.`,
     input.audience === "employer" ? `Employer eligibility confirmed: ${input.workforce.eligibilityConfirmed ? "yes (user declaration, not independently verified)" : "no; rollout eligibility must be reviewed"}. ${input.workforce.employees} eligible employees; ${input.workforce.enrollmentPercent}% enrollment; ${input.workforce.familyPercent}% family memberships.` : `Current coverage: ${input.household.coverage}; employer premium help ${input.household.employerPremiumPercent}%; employer membership help ${input.household.employerMembershipPercent}%.`,
     "Loaded insurance rows are sourced/historical examples unless matched to an actual verified quote. Retail examples are not live group offers, enrollment confirmation or a substitute for policy terms.",
     "Planning estimates, not guaranteed prices, medical savings, HSA/FSA eligibility or tax advice. Five years are independently modeled full planning years, not partial-calendar-year benefits.",
@@ -61,7 +61,7 @@ export function exportCsv(snapshot: CalculatorSnapshot): string {
   add("metadata", "engineDataVersion", snapshot.base.dataVersion);
   add("metadata", "createdAt", snapshot.createdAt);
   add("metadata", "currency", "USD");
-  add("metadata", "planningPeriod", "Each result is a full 12-month year; monthly Benefit billing is a 12-month commitment");
+  add("metadata", "planningPeriod", "Each result assumes 12 months of use; monthly Benefit billing has no 12-month commitment");
   add("metadata", "baseAISavingsPercent", 0);
   add("metadata", "whatIfScope", "Hypothetical nonroutine expense reduction before claims; not measured performance, fee discounts or a forecast");
   function flatten(value: unknown, path: string) {

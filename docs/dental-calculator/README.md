@@ -12,7 +12,7 @@ Calculator-path privacy is defined in `shared/privacyRoutes.ts`. The page does n
 
 ## Product facts and source scope
 
-The commercial-price owner is `shared/usBenefits.ts`, not the UI or PDF. The annual Benefits membership is $150 individual or $300 family, with up to four total members. Monthly billing is $15 or $30 with a 12-month commitment. Dentist fees are additional. Benefits network membership excludes Vermont, Utah and Washington. The standalone app's family add-on price must not be applied to the Benefits Plan.
+The commercial-price owner is `shared/usBenefits.ts`, not the UI or PDF. The annual Benefits membership is $150 individual or $300 family, with up to four total members. Monthly billing is $15 or $30 with no 12-month commitment. The $180 or $360 full-year comparison assumes 12 months of use, not a payment obligation. Dentist fees are additional. Benefits network membership excludes Vermont, Utah and Washington. The standalone app's family add-on price must not be applied to the Benefits Plan.
 
 The source register distinguishes dated historical examples, carrier-published state designs, starting prices, user-entered quotes and editable assumptions. Ten priced illustrations are loaded, plus six additional named research candidates that cannot be ranked without matching price/design evidence. None establishes a current local or group offer. California-only illustrations are not treated as nationwide availability. Read [Insurance and fee sources](Insurance_and_Fee_Source_Register.md) before updating a plan.
 

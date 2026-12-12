@@ -47,7 +47,7 @@ describe("U.S. Download clarity and process visuals", () => {
     expect(body).toContain("{d.freeNext}");
     expect(ui).toContain('href={isDownload ? "/us/pricing/" : content.primaryHref}');
     expect(US_DOWNLOAD_DETAILS.freeNext).toContain("unlimited digital assessments and Dr. Din");
-    expect(c.payoff).toContain("Nationwide Discounted Dental Network");
+    expect(c.payoff).toContain("Nationwide Discounted Dental Network with 90,000+ dentists");
   });
   it("uses approved complete screenshots within steps without duplicate member-card context", () => {
     expect(ui).toContain('screenKey={index === 1 ? "quick" : "report"}');

@@ -285,8 +285,8 @@ describe("U.S. price, family and geography boundaries", () => {
       { id: "family-annual", price: "$300", cadence: "/year" },
     ]);
     for (const offer of US_BENEFIT_OFFERS.filter((offer) => offer.cadence === "/month")) {
-      expect(offer.commitment).toBe("Annual plan: 12 monthly payments");
-      expect(offer.total).toBe(`$${Number(offer.price.slice(1)) * 12} over 12 months`);
+      expect(offer.commitment).toBe("No 12-month commitment");
+      expect(offer.total).toBe(`$${Number(offer.price.slice(1)) * 12} for 12 months of use`);
     }
     for (const offer of US_BENEFIT_OFFERS.filter((offer) => offer.label === "Family")) {
       expect(offer.members).toBe("Up to four total people, including the account holder");
@@ -294,7 +294,7 @@ describe("U.S. price, family and geography boundaries", () => {
     expect(JSON.stringify(US_BENEFIT_OFFERS)).not.toMatch(/19\.99|12\.50|\$25|free trial|cancel.anytime|USD|InStock/i);
   });
 
-  it("keeps full price commitments together and links availability once per pricing section", async () => {
+  it("keeps prices and billing notes together and links availability once per pricing section", async () => {
     for (const path of ["/us/benefit-plan/", "/us/pricing/", "/us/join/"]) {
       const html = (await resolveSSRContent(path))!.html;
       for (const offer of US_BENEFIT_OFFERS) {

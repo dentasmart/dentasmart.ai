@@ -11,13 +11,13 @@ export type UsPageContent = {
 export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
   "/us": {
     "heading": "One plan for dental clarity and discounted care.",
-    "intro": "Dental estimates can be unclear when you have no insurance or your coverage falls short. DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network for U.S. adults. Understand care and compare participating-office fees.",
-    "answerTitle": "Your Personal AI Dentist + Nationwide Discounted Dental Network",
+    "intro": "Dental estimates can be unclear when you have no insurance or your coverage falls short. DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network with 90,000+ dentists for U.S. adults. Understand care and compare participating-office fees.",
+    "answerTitle": "Your Personal AI Dentist + Nationwide Discounted Dental Network with 90,000+ dentists",
     "answer": "Use dentist-reviewed reports to understand your mouth photos, supported X-rays and treatment considerations. An active DentaSmart Benefits Plan also gives you access to discounted fees at participating U.S. dentists. You pay the office for treatment. If you only want the app, Personal AI Dentist is available globally without the network.",
     "steps": [
       {
         "title": "Choose your Benefits Plan",
-        "text": "Choose Individual for one person or Family for up to four total people, including you. Select Monthly or Yearly and read the full membership cost. Monthly means a 12-month commitment."
+        "text": "Choose Individual for one person or Family for up to four total people, including you. Select Monthly or Yearly and read the full membership cost. Monthly billing has no 12-month commitment."
       },
       {
         "title": "Continue through DentaSmart login",
@@ -35,7 +35,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "faqs": [
       {
         "question": "What does the Benefits Plan cost?",
-        "answer": "Individual is $15/month with 12 payments totaling $180, or $150 paid once yearly. Family is $30/month with 12 payments totaling $360, or $300 paid once yearly. Monthly billing is an annual commitment. Discount plan, this is not insurance. For eligible U.S. members only; unavailable in Vermont, Utah and Washington."
+        "answer": "Individual is $15/month ($180 for 12 months of use), or $150 paid once yearly. Family is $30/month ($360 for 12 months of use), or $300 paid once yearly. Monthly billing has no 12-month commitment. Discount plan, this is not insurance. For eligible U.S. members only; unavailable in Vermont, Utah and Washington."
       },
       {
         "question": "How many people can join the Family plan?",
@@ -51,7 +51,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "Can I use the app without joining?",
-        "answer": "Yes. Free Quick Check, Full Quick Check, Treatment Plan Review and Complete Care are separate app-only options. They do not include the Nationwide Discounted Dental Network. The Free Plan includes 10 Dr. Din messages once per account."
+        "answer": "Yes. Free Quick Check, Full Quick Check, Treatment Plan Review and Complete Care are separate app-only options. They do not include the Nationwide Discounted Dental Network with 90,000+ dentists. The Free Plan includes 10 Dr. Din messages once per account."
       }
     ],
     "visualRole": "report",
@@ -59,13 +59,13 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
   },
   "/us/benefit-plan": {
     "heading": "Understand your care. Compare dental costs.",
-    "intro": "No dental insurance, a policy limit or an unclear estimate can make care hard to plan. DentaSmart Benefits Plan combines Personal AI Dentist and the Nationwide Discounted Dental Network in one U.S. membership.",
+    "intro": "No dental insurance, a policy limit or an unclear estimate can make care hard to plan. DentaSmart Benefits Plan combines Personal AI Dentist and the Nationwide Discounted Dental Network with 90,000+ dentists in one U.S. membership.",
     "answerTitle": "Two benefits in one U.S. membership",
-    "answer": "DentaSmart Benefits Plan includes Personal AI Dentist and the Nationwide Discounted Dental Network. The app explains submitted dental information through reports reviewed and approved by licensed dentists. The network gives members access to participating dentists’ discounted fees. Treatment is paid separately to the office.",
+    "answer": "DentaSmart Benefits Plan includes Personal AI Dentist and the Nationwide Discounted Dental Network with 90,000+ dentists. The app explains submitted dental information through reports reviewed and approved by licensed dentists. The network gives members access to participating dentists’ discounted fees. Treatment is paid separately to the office.",
     "steps": [
       {
         "title": "Choose your Benefits Plan",
-        "text": "Choose Individual for one person or Family for up to four total people, including you. Select Monthly or Yearly and read the full membership cost. Monthly means a 12-month commitment."
+        "text": "Choose Individual for one person or Family for up to four total people, including you. Select Monthly or Yearly and read the full membership cost. Monthly billing has no 12-month commitment."
       },
       {
         "title": "Continue through DentaSmart login",
@@ -87,7 +87,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "How much does the Benefits Plan cost?",
-        "answer": "Individual is $15/month for 12 payments ($180 total), or $150 paid once annually. Family is $30/month for 12 payments ($360 total), or $300 paid once annually. Family includes up to four total people, including the account holder. Monthly billing is an annual commitment. Discount plan, this is not insurance."
+        "answer": "Individual is $15/month ($180 for 12 months of use), or $150 paid once annually. Family is $30/month ($360 for 12 months of use), or $300 paid once annually. Family includes up to four total people, including the account holder. Monthly billing has no 12-month commitment. Discount plan, this is not insurance."
       },
       {
         "question": "Who is eligible to join?",
@@ -99,7 +99,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "Can I use the app without joining?",
-        "answer": "Yes. Free Quick Check and separate paid app-only services remain available without Benefits Plan membership. They do not include the Nationwide Discounted Dental Network. Free Quick Check has limited access to eligible finding data."
+        "answer": "Yes. Free Quick Check and separate paid app-only services remain available without Benefits Plan membership. They do not include the Nationwide Discounted Dental Network with 90,000+ dentists. Free Quick Check has limited access to eligible finding data."
       }
     ],
     "visualRole": "report",
@@ -109,11 +109,11 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "heading": "Dental clarity and discounted care, in one plan.",
     "intro": "Dental care is hard to plan when the treatment and the bill are unclear. DentaSmart Benefits Plan brings unlimited Personal AI Dentist services and discounted dental network access into one U.S. membership.",
     "answerTitle": "Unlimited Personal AI Dentist services, plus dental discounts",
-    "answer": "An active DentaSmart Benefits Plan includes unlimited Quick Checks, Treatment Plan Reviews and Complete Oral Health Checkups, plus Dr. Din conversations, score tracking and dental history. Every AI-generated report is reviewed and approved by licensed dentists before delivery. The Nationwide Discounted Dental Network adds access to participating dentists’ discounted fees. You pay the dental office separately for care.",
+    "answer": "An active DentaSmart Benefits Plan includes unlimited Quick Checks, Treatment Plan Reviews and Complete Oral Health Checkups, plus Dr. Din conversations, score tracking and dental history. Every AI-generated report is reviewed and approved by licensed dentists before delivery. The Nationwide Discounted Dental Network with 90,000+ dentists adds access to participating dentists’ discounted fees. You pay the dental office separately for care.",
     "steps": [
       {
         "title": "Choose your Benefits Plan",
-        "text": "Choose Individual for one person or Family for up to four total people, including you. Select Monthly or Yearly and read the full membership cost. Monthly means a 12-month commitment."
+        "text": "Choose Individual for one person or Family for up to four total people, including you. Select Monthly or Yearly and read the full membership cost. Monthly billing has no 12-month commitment."
       },
       {
         "title": "Continue through DentaSmart login",
@@ -147,7 +147,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "What should I check about renewal and cancellation?",
-        "answer": "Benefit monthly billing commits to 12 months; cancellation follows the membership agreement and its exceptions. Benefits Plan renewal details are not verified here. Complete Care renews annually unless changed or cancelled under applicable billing rules, at the active plan price. Manage purchases through their original purchase channel."
+        "answer": "Benefits Plan monthly billing has no 12-month commitment; cancellation follows the membership agreement and its exceptions. Benefits Plan renewal details are not verified here. Complete Care renews annually unless changed or cancelled under applicable billing rules, at the active plan price. Manage purchases through their original purchase channel."
       }
     ],
     "visualRole": "report",
@@ -157,7 +157,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "heading": "Confirm your dentist’s participation before booking.",
     "intro": "Participating-dentist search is currently available in the DentaSmart app only. Download it for iOS or Android, then confirm the office’s participation and the fee for your care before booking.",
     "answerTitle": "Check the office and the fee",
-    "answer": "DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network. Use the app’s directory to explore dentists, then ask the office to confirm current participation. Get the exact treatment fee in writing before you book. A clinic listing alone does not confirm network access.",
+    "answer": "DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network with 90,000+ dentists. Use the app’s directory to explore dentists, then ask the office to confirm current participation. Get the exact treatment fee in writing before you book. A clinic listing alone does not confirm network access.",
     "steps": [
       {
         "title": "Download the app",
@@ -179,7 +179,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "faqs": [
       {
         "question": "How do I know a dentist participates?",
-        "answer": "Participating-dentist search is currently available in the app only. Download DentaSmart for iOS or Android, then confirm current network participation with the office before joining or booking. Ask about your exact procedure and fee. A general clinic listing in the app does not confirm participation in the Nationwide Discounted Dental Network."
+        "answer": "Participating-dentist search is currently available in the app only. Download DentaSmart for iOS or Android, then confirm current network participation with the office before joining or booking. Ask about your exact procedure and fee. A general clinic listing in the app does not confirm participation in the Nationwide Discounted Dental Network with 90,000+ dentists."
       },
       {
         "question": "What if there is no participating dentist near me?",
@@ -205,7 +205,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "heading": "Dental care and costs can be confusing.",
     "intro": "Without dental insurance, both the care and the bill can be hard to sort out. Check participating care and fees before choosing a plan on the website. Then use DentaSmart’s app to understand your dentist-reviewed report and discuss your options with your treating dentist.",
     "answerTitle": "How the app and discount plan work together",
-    "answer": "DentaSmart’s app helps you understand findings from your mouth photos or supported X-rays through dentist-reviewed assessment reports. The separate DentaSmart Benefits Plan adds access to discounted fees through the Nationwide Discounted Dental Network. You pay the participating dentist directly. Reports help you ask questions about care; they do not replace an in-person exam.",
+    "answer": "DentaSmart’s app helps you understand findings from your mouth photos or supported X-rays through dentist-reviewed assessment reports. The separate DentaSmart Benefits Plan adds access to discounted fees through the Nationwide Discounted Dental Network with 90,000+ dentists. You pay the participating dentist directly. Reports help you ask questions about care; they do not replace an in-person exam.",
     "steps": [
       {
         "title": "Check care before joining",
@@ -213,7 +213,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "title": "Choose your Benefits Plan on the website",
-        "text": "Choose your plan on the DentaSmart website and review its price, commitment and eligibility. After a successful web purchase, download the iOS or Android app to use your included digital benefits. App installation alone does not enroll you."
+        "text": "Choose your plan on the DentaSmart website and review its price, billing terms and eligibility. After a successful web purchase, download the iOS or Android app to use your included digital benefits. App installation alone does not enroll you."
       },
       {
         "title": "Use your report to discuss care",
@@ -231,7 +231,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "What does membership cost, and how many people can join?",
-        "answer": "Individual is $15/month for 12 months ($180 total) or $150 paid annually. Family is $30/month for 12 months ($360 total) or $300 paid annually, for up to four total people including the account holder. Monthly billing is an annual commitment. Discount plan, this is not insurance. Eligible U.S. members only; unavailable in Vermont, Utah and Washington."
+        "answer": "Individual is $15/month ($180 for 12 months of use) or $150 paid annually. Family is $30/month ($360 for 12 months of use) or $300 paid annually, for up to four total people including the account holder. Monthly billing has no 12-month commitment. Discount plan, this is not insurance. Eligible U.S. members only; unavailable in Vermont, Utah and Washington."
       },
       {
         "question": "What do I need to submit for an assessment?",
@@ -253,7 +253,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "heading": "Questions before you choose a plan?",
     "intro": "When you're paying for dental care yourself, plan details can be hard to sort out. Get answers about dentist-reviewed app reports, membership costs and participating dentists before you choose the DentaSmart Benefits Plan.",
     "answerTitle": "App guidance plus separate dental discounts",
-    "answer": "DentaSmart helps you understand submitted mouth photos or supported X-rays through dentist-reviewed assessment reports. The DentaSmart Benefits Plan includes Complete Care app benefits and access to the separate Nationwide Discounted Dental Network. You pay participating dentists directly for care. Reports are informational and do not replace an in-person dental exam.",
+    "answer": "DentaSmart helps you understand submitted mouth photos or supported X-rays through dentist-reviewed assessment reports. The DentaSmart Benefits Plan includes Complete Care app benefits and access to the separate Nationwide Discounted Dental Network with 90,000+ dentists. You pay participating dentists directly for care. Reports are informational and do not replace an in-person dental exam.",
     "steps": [
       {
         "title": "Find the answer you need",
@@ -265,7 +265,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "title": "Review your Benefits Plan on the web",
-        "text": "Choose your plan on the website and review the price, commitment and terms. After a successful web purchase, download DentaSmart on iOS or Android to use the included digital benefits."
+        "text": "Choose your plan on the website and review the price and billing terms. After a successful web purchase, download DentaSmart on iOS or Android to use the included digital benefits."
       }
     ],
     "payoffTitle": "Know what to confirm before you join",
@@ -290,8 +290,8 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
         "answer": "Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din gives AI-generated replies that are not individually dentist-reviewed. A licensed dentist reviews and approves assessment findings, scores, risk assessments and reports before delivery."
       },
       {
-        "question": "What does monthly billing commit me to?",
-        "answer": "Monthly billing means 12 payments: Individual is $15/month, totaling $180; Family is $30/month, totaling $360. Annual payment is $150 for Individual or $300 for Family, paid once per year. Discount plan, this is not insurance. Benefits Plan renewal details still need confirmation."
+        "question": "How does monthly billing work?",
+        "answer": "Monthly billing has no 12-month commitment. Individual is $15/month and Family is $30/month. The $180 Individual and $360 Family totals illustrate 12 months of use. Annual payment is $150 for Individual or $300 for Family, paid once per year. Discount plan, this is not insurance. Benefits Plan renewal details still need confirmation."
       }
     ],
     "visualRole": "report",
@@ -317,7 +317,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       }
     ],
     "payoffTitle": "Continue with DentaSmart Benefits Plan",
-    "payoff": "Use your report to understand the submitted findings and compare future reports over time. Continue with DentaSmart Benefits Plan for unlimited Personal AI Dentist services and the Nationwide Discounted Dental Network. Check participating dentists and written fees, then choose Individual or Family on the website.",
+    "payoff": "Use your report to understand the submitted findings and compare future reports over time. Continue with DentaSmart Benefits Plan for unlimited Personal AI Dentist services and the Nationwide Discounted Dental Network with 90,000+ dentists. Check participating dentists and written fees, then choose Individual or Family on the website.",
     "primaryCta": "Download the app",
     "primaryHref": "#app-stores",
     "faqs": [
@@ -349,7 +349,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "heading": "Compare dental benefits with dental insurance.",
     "intro": "If you have no dental insurance or your coverage falls short, compare payment routes for the same care. Check actual insurance terms against DentaSmart Benefits Plan membership plus a participating dentist’s confirmed fee.",
     "answerTitle": "How a dental discount plan differs from insurance",
-    "answer": "DentaSmart’s dentist-reviewed app reports help you understand findings from submitted mouth photos or supported X-rays. The DentaSmart Benefits Plan adds a separate Nationwide Discounted Dental Network. You pay participating dentists directly at applicable discounted fees; membership does not pay claims or reimburse treatment. Compare those fees with your insurance estimate. Reports do not replace an in-person exam.",
+    "answer": "DentaSmart’s dentist-reviewed app reports help you understand findings from submitted mouth photos or supported X-rays. The DentaSmart Benefits Plan adds a separate Nationwide Discounted Dental Network with 90,000+ dentists. You pay participating dentists directly at applicable discounted fees; membership does not pay claims or reimburse treatment. Compare those fees with your insurance estimate. Reports do not replace an in-person exam.",
     "steps": [
       {
         "title": "Compare the care and your share",
@@ -374,8 +374,8 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
         "answer": "Compare your insured estimate and the participating dentist’s discount-plan fee separately. Discounts may not combine. Ask the office and your insurer which payment route applies. Do not cancel insurance based on this comparison alone."
       },
       {
-        "question": "What does membership cost, and what is the commitment?",
-        "answer": "Individual is $15/month for 12 payments ($180 total), or $150 paid once annually. Family is $30/month for 12 payments ($360 total), or $300 paid once annually. Monthly billing is a 12-month commitment, not month-to-month. Dental treatment is paid separately. Discount plan, this is not insurance."
+        "question": "What does membership cost, and how is it billed?",
+        "answer": "Individual is $15/month ($180 for 12 months of use), or $150 paid once annually. Family is $30/month ($360 for 12 months of use), or $300 paid once annually. Monthly billing has no 12-month commitment. Dental treatment is paid separately. Discount plan, this is not insurance."
       },
       {
         "question": "Who is eligible for the Benefits Plan?",
@@ -397,7 +397,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "heading": "Dental costs are hard to plan",
     "intro": "Dental care can strain your budget when you have no insurance or your policy leaves costs unpaid. A clear estimate and a better understanding of the proposed care can help you compare options before you commit.",
     "answerTitle": "Understand the care and compare the costs",
-    "answer": "DentaSmart's app provides dentist-reviewed assessment reports to help you understand submitted mouth photos or supported X-rays and discuss proposed care. The separate DentaSmart Benefits Plan includes app benefits plus access to discounted fees through the Nationwide Discounted Dental Network. You pay participating dentists directly for treatment.",
+    "answer": "DentaSmart's app provides dentist-reviewed assessment reports to help you understand submitted mouth photos or supported X-rays and discuss proposed care. The separate DentaSmart Benefits Plan includes app benefits plus access to discounted fees through the Nationwide Discounted Dental Network with 90,000+ dentists. You pay participating dentists directly for treatment.",
     "steps": [
       {
         "title": "Check the care and fees",
@@ -423,11 +423,11 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "What does the membership cost?",
-        "answer": "Individual is $15/month for 12 months ($180 total) or $150 paid annually. Family is $30/month for 12 months ($360 total) or $300 paid annually, for up to four total people including the account holder. Monthly billing is an annual commitment. Discount plan, this is not insurance."
+        "answer": "Individual is $15/month ($180 for 12 months of use) or $150 paid annually. Family is $30/month ($360 for 12 months of use) or $300 paid annually, for up to four total people including the account holder. Monthly billing has no 12-month commitment. Discount plan, this is not insurance."
       },
       {
         "question": "Can I use the app without joining?",
-        "answer": "Yes. Free Quick Check and paid app-only options remain separate. They do not include the Nationwide Discounted Dental Network. Free access has limits, including 10 Dr. Din messages once per account."
+        "answer": "Yes. Free Quick Check and paid app-only options remain separate. They do not include the Nationwide Discounted Dental Network with 90,000+ dentists. Free access has limits, including 10 Dr. Din messages once per account."
       },
       {
         "question": "Can an app report replace a dental exam?",
@@ -443,13 +443,13 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
   },
   "/us/join": {
     "heading": "Choose your DentaSmart Benefits Plan.",
-    "intro": "Choose Individual or Family and Monthly or Yearly. Review the full commitment, then use the same DentaSmart login to continue on the web.",
+    "intro": "Choose Individual or Family and Monthly or Yearly. Review the billing terms, then use the same DentaSmart login to continue on the web.",
     "answerTitle": "Your U.S. app-and-network bundle",
-    "answer": "DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network. Active membership includes unlimited assessments and Dr. Din AI guidance. Licensed dentists review and approve each AI-generated report before delivery. You pay participating offices separately for treatment.",
+    "answer": "DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network with 90,000+ dentists. Active membership includes unlimited assessments and Dr. Din AI guidance. Licensed dentists review and approve each AI-generated report before delivery. You pay participating offices separately for treatment.",
     "steps": [
       {
         "title": "Choose your Benefits Plan",
-        "text": "Choose Individual for one person or Family for up to four total people, including you. Select Monthly or Yearly and read the full membership cost. Monthly means a 12-month commitment."
+        "text": "Choose Individual for one person or Family for up to four total people, including you. Select Monthly or Yearly and read the full membership cost. Monthly billing has no 12-month commitment."
       },
       {
         "title": "Continue through DentaSmart login",
@@ -467,7 +467,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "faqs": [
       {
         "question": "What does each plan cost?",
-        "answer": "Individual is $15/month for 12 payments ($180 total), or $150 paid once yearly. Family is $30/month for 12 payments ($360 total), or $300 paid once yearly. Monthly billing is an annual commitment. Discount plan, this is not insurance. Dental treatment is paid separately. For eligible U.S. members only; unavailable in Vermont, Utah and Washington."
+        "answer": "Individual is $15/month ($180 for 12 months of use), or $150 paid once yearly. Family is $30/month ($360 for 12 months of use), or $300 paid once yearly. Monthly billing has no 12-month commitment. Discount plan, this is not insurance. Dental treatment is paid separately. For eligible U.S. members only; unavailable in Vermont, Utah and Washington."
       },
       {
         "question": "Who can join?",
@@ -479,7 +479,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "What should I ask the dentist before joining?",
-        "answer": "Confirm the office participates in the Nationwide Discounted Dental Network, offers your proposed care and gives you its exact fee. Participation, fees and savings vary by provider, location and procedure. A nearby clinic listing does not confirm participation."
+        "answer": "Confirm the office participates in the Nationwide Discounted Dental Network with 90,000+ dentists, offers your proposed care and gives you its exact fee. Participation, fees and savings vary by provider, location and procedure. A nearby clinic listing does not confirm participation."
       },
       {
         "question": "What should I read before paying?",
@@ -523,7 +523,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "Does a clinic partnership include discount-network enrollment?",
-        "answer": "No. Software partnership and dentist participation in the Nationwide Discounted Dental Network are separate arrangements. Clinic-specific review, routing, co-branding and sharing options need scoping. No connection to clinic systems is assumed."
+        "answer": "No. Software partnership and dentist participation in the Nationwide Discounted Dental Network with 90,000+ dentists are separate arrangements. Clinic-specific review, routing, co-branding and sharing options need scoping. No connection to clinic systems is assumed."
       },
       {
         "question": "Where can members use the Benefits Plan?",
@@ -541,7 +541,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "heading": "Choose dental support that fits your group",
     "intro": "We focus on businesses with 1–19 or 20–200 employees. Explore a first dental benefit, app support alongside insurance or a member offering for your association or union.",
     "answerTitle": "App support and a separate dental discount route",
-    "answer": "The DentaSmart Benefits Plan is a discount plan, not insurance. Active membership includes unlimited Quick Checks, Complete Oral Health Checkups and Treatment Plan Reviews. Members submit mouth photos or supported X-rays. A licensed dentist reviews and approves assessment findings and reports before release. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din offers AI chat answers that are not individually dentist-reviewed. The separate Nationwide Discounted Dental Network gives eligible members access to participating dentists’ discounted fees. Members pay dentists directly for treatment. The app does not replace an exam or emergency care. Members and their treating dentists decide care.",
+    "answer": "The DentaSmart Benefits Plan is a discount plan, not insurance. Active membership includes unlimited Quick Checks, Complete Oral Health Checkups and Treatment Plan Reviews. Members submit mouth photos or supported X-rays. A licensed dentist reviews and approves assessment findings and reports before release. Dr. Din is your Personal AI Dentist, available 24/7. It uses dentistry knowledge and your available dental history, analysis and reports to help explain your oral health. Dr. Din offers AI chat answers that are not individually dentist-reviewed. The separate Nationwide Discounted Dental Network with 90,000+ dentists gives eligible members access to participating dentists’ discounted fees. Members pay dentists directly for treatment. The app does not replace an exam or emergency care. Members and their treating dentists decide care.",
     "sections": [
       {
         "title": "If you do not offer dental benefits",
@@ -603,7 +603,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
     "heading": "Help clients compare dental benefits",
     "intro": "Help clients understand app support, separate dental discount fees and what members pay. Compare DentaSmart Benefits Plan with their actual insurance terms, then agree on duties before any rollout.",
     "answerTitle": "Compare app support, discount fees and insurance separately",
-    "answer": "The app helps members understand submitted dental images and records through dentist-reviewed reports. The DentaSmart Benefits Plan includes paid app features and access to the separate Nationwide Discounted Dental Network. It is a discount membership, not insurance. Members pay participating dental offices directly for care. Compare that payment model with the client's actual insurance benefits and terms.",
+    "answer": "The app helps members understand submitted dental images and records through dentist-reviewed reports. The DentaSmart Benefits Plan includes paid app features and access to the separate Nationwide Discounted Dental Network with 90,000+ dentists. It is a discount membership, not insurance. Members pay participating dental offices directly for care. Compare that payment model with the client's actual insurance benefits and terms.",
     "sections": [
       {
         "title": "Start with the client's needs",
@@ -713,7 +713,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "Does a software partnership make us a discount-network dentist?",
-        "answer": "No. A software partnership and participation in the separate Nationwide Discounted Dental Network are different arrangements. Each dentist's network participation needs separate verification. The DentaSmart Benefits Plan is a U.S.-only dental discount membership, not insurance, for eligible members excluding Vermont, Utah and Washington. Those exclusions still apply if partner clinics operate in those states. Any network access outside a partner's clinic area remains subject to those eligibility rules and confirmed participation. Members pay participating dentists directly at service; fees, participation and savings vary."
+        "answer": "No. A software partnership and participation in the separate Nationwide Discounted Dental Network with 90,000+ dentists are different arrangements. Each dentist's network participation needs separate verification. The DentaSmart Benefits Plan is a U.S.-only dental discount membership, not insurance, for eligible members excluding Vermont, Utah and Washington. Those exclusions still apply if partner clinics operate in those states. Any network access outside a partner's clinic area remains subject to those eligibility rules and confirmed participation. Members pay participating dentists directly at service; fees, participation and savings vary."
       },
       {
         "question": "What can patients use between visits?",
@@ -753,7 +753,7 @@ export const US_PAGE_CONTENT: Record<string, UsPageContent> = {
       },
       {
         "question": "What DentaSmart prices does the calculator use?",
-        "answer": "Benefits Plan Individual is $150 paid annually or $15/month for 12 payments, totaling $180. Family is $300 paid annually or $30/month for 12 payments, totaling $360, for up to four total people. More than four needs a verified quote. App-only is $74.99/year Individual or $149.99/year Family, with $19.99/year for each additional family member beyond four. Dentist bills are separate. The Benefits Plan is a discount membership, not insurance."
+        "answer": "Benefits Plan Individual is $150 paid annually or $15/month ($180 for 12 months of use). Family is $300 paid annually or $30/month ($360 for 12 months of use), for up to four total people. More than four needs a verified quote. App-only is $74.99/year Individual or $149.99/year Family, with $19.99/year for each additional family member beyond four. Dentist bills are separate. The Benefits Plan is a discount membership, not insurance."
       },
       {
         "question": "Does the app automatically reduce the estimated dentist bill?",
@@ -805,7 +805,7 @@ export const US_DOWNLOAD_DETAILS = {
   "freeLimits": "Free X-ray reports show about 25% of eligible finding data. Free accounts include 10 Dr. Din messages once per account, not each month.",
   "freeNext": "For unlimited digital assessments and Dr. Din, plus access to discounted dentist fees, explore DentaSmart Benefits Plan.",
   "membershipTitle": "Continue with DentaSmart Benefits Plan",
-  "membershipIntro": "DentaSmart Benefits Plan combines unlimited Personal AI Dentist services with the Nationwide Discounted Dental Network. It is a discount membership, not insurance.",
+  "membershipIntro": "DentaSmart Benefits Plan combines unlimited Personal AI Dentist services with the Nationwide Discounted Dental Network with 90,000+ dentists. It is a discount membership, not insurance.",
   "membershipPayment": "You pay participating dentists directly for treatment. Membership does not pay claims or reimburse bills. Check the dentist’s participation and written fees before joining.",
   "treatmentTitle": "Have a treatment estimate you want to understand?",
   "treatmentIntro": "Treatment Plan Review is unlimited during active DentaSmart Benefits Plan membership. It can help you understand submitted findings and proposed care. Include at least one valid mouth photo or supported dental X-ray. Add the estimate if you have it; an estimate alone is not enough."

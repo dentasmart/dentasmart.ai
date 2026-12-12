@@ -155,7 +155,7 @@ export function calculateScenario(i:ScenarioInputs,caseType:ScenarioCase="base",
       if(policy?.referenceState&&policy.referenceState!==i.state&&!policy.byState?.[i.state]) aggregate.notes.push(`Uses a labeled ${policy.referenceState} price reference, not a ${i.state} quote.`);
       if(route.benefit) aggregate.notes.push("Discount plan, not insurance. Members pay dentists directly. No annual cap on using applicable discounts; dentist bills are additional.");
       if(route.benefit && i.benefitNetwork==="nonparticipating") aggregate.notes.push("Dentist is nonparticipating: no network discount is applied.");
-      if(route.benefit && i.benefitBilling==="monthly") aggregate.notes.push("Monthly billing is a 12-month commitment, not month-to-month.");
+      if(route.benefit && i.benefitBilling==="monthly") aggregate.notes.push("Monthly billing has no 12-month commitment. Comparisons assume 12 months of use.");
       if(route.current&&employer&&i.funding==="selfInsured") aggregate.notes.push("Self-insured: no retail premium. ASO uses covered lives. Employee contributions are capped at modeled claims plus ASO per membership; no reserves/stop-loss modeled.");
       if(policy) {
         aggregate.notes.push(`Year ${route.current?i.currentPolicyYear+y:y+1} modeled insurer cap: ${policy.noAnnualCap?"no annual dollar cap":`$${cents(policy.cap*(1+i.growth.capPercent/100)**y)} per person`}; preventive payments ${policy.preventiveCounts?"count toward":"do not count toward"} the cap.`);

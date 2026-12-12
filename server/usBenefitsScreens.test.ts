@@ -4,15 +4,17 @@ const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.ur
 const source = read("client/src/pages/us/UsExperience.tsx");
 const css = read("client/src/pages/us/us-experience.css");
 
-describe("December 7 approved Benefits Plan screenshots", () => {
-  it("uses four distinct permanent, complete supplied Benefits Plan screens", () => {
+describe("Approved Benefits Plan screenshots with December 12 Individual monthly selection", () => {
+  it("uses four complete supplied screens with the genuine Individual monthly selector", () => {
     for (const path of [
-      "dentasmart-benefits-family-yearly_b2339186.webp",
+      "dentasmart-benefits-individual-monthly-20261212_1dd4c02b.jpeg",
       "dentasmart-benefits-agreements_c6379c28.webp",
       "dentasmart-benefits-provider-search_4122e5d0.webp",
       "dentasmart-benefits-member-details_c5a48b72.webp",
     ]) expect(source).toContain(`/manus-storage/public/${path}`);
-    expect(source.match(/src: "\/manus-storage\/public\/dentasmart-benefits-/g)).toHaveLength(4);
+    expect(source).not.toContain("dentasmart-benefits-family-yearly_b2339186.webp");
+    expect(source).toContain("Individual is $15/month. $180 illustrates 12 months of use, not a 12-month commitment.");
+    expect(source).toContain("width: 738, height: 1600");
     expect(source).toContain("width: 1170, height: 2532");
     expect(source).toContain("width: 739, height: 1600");
   });

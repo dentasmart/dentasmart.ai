@@ -74,7 +74,7 @@ describe("local one-year entered-input cost comparison", () => {
     expect(value).not.toHaveProperty("savings");
   });
 
-  it("annualizes all 12 Individual monthly installments to $180", () => {
+  it("models 12 months of Individual monthly use as $180 without a commitment", () => {
     expect(result(household({ membershipBilling: "monthly" })).membership.annualFixedCents).toBe(18_000);
   });
 

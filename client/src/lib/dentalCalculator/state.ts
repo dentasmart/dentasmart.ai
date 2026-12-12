@@ -147,7 +147,7 @@ function migrate(raw: Record<string, unknown>): { value: Record<string, unknown>
   if (household.family === true || raw.benefitFamilyUnlimited === true || raw.unlimitedFamily === true) notes.push("REVIEW REQUIRED: Benefit family pricing covers up to four total people. Old all-family pricing is not a verified quote; a larger family needs a current full-family quote with provenance.");
   if (["appIndividualPrice", "appFamilyPrice", "benefitIndividualPrice", "benefitFamilyPrice", "monthlyEquivalent"].some(key => Object.hasOwn(raw, key))) {
     for (const key of ["appIndividualPrice", "appFamilyPrice", "benefitIndividualPrice", "benefitFamilyPrice", "monthlyEquivalent"]) if (Object.hasOwn(raw, key) && (typeof raw[key] !== "number" || !Number.isFinite(raw[key]) || (raw[key] as number) < 0)) errors.push(`Invalid legacy ${key}`);
-    notes.push("Legacy standard retail prices/monthly equivalents were replaced by current product configuration. Monthly Benefit billing is 12 actual installments, not an annual-price equivalent. Explicit verified full-family quotes retain their source and date.");
+    notes.push("Legacy standard retail prices/monthly equivalents were replaced by current product configuration. Monthly Benefit billing has no 12-month commitment; comparisons assume 12 months of use. Explicit verified full-family quotes retain their source and date.");
   }
   if (object(raw.benefitFullFamilyQuote)) notes.push("Preserved the explicitly supplied full-family quote with its source URL and date; confirm it remains valid.");
   if (Object.hasOwn(raw, "premiumSupportMode") && !["percent", "dollars"].includes(String(raw.premiumSupportMode))) errors.push("Invalid legacy premiumSupportMode");
