@@ -82,8 +82,8 @@ function PriceOffers({ compact = false }: { compact?: boolean }) {
 
 function HolidayOffer() {
   return <aside className="us-holiday-offer" aria-label="Holiday enrollment offer">
-    <span className="us-holiday-label">Holiday offer</span>
-    <p>For enrollments by <time dateTime={US_HOLIDAY_OFFER.deadlineDate}>{US_HOLIDAY_OFFER.deadline}</time>, use <strong className="us-holiday-code">{US_HOLIDAY_OFFER.code}</strong> for <strong>{US_HOLIDAY_OFFER.discount}</strong> off the first year on all plans.</p>
+    <strong className="us-holiday-label">Holiday Offer:</strong>
+    <p>For enrollments by <time dateTime={US_HOLIDAY_OFFER.deadlineDate}>{US_HOLIDAY_OFFER.deadline}</time>, use <strong className="us-holiday-code">{US_HOLIDAY_OFFER.code}</strong> for <strong>{US_HOLIDAY_OFFER.discount}</strong> off the first year.</p>
   </aside>;
 }
 
@@ -386,7 +386,7 @@ export default function UsExperience() {
     <UsNavigation />
     <main id="us-main" tabIndex={-1}>
       {isPricing ? <section className="us-hero us-pricing-hero"><div className="us-wrap"><HolidayOffer /><h1>{content.heading}</h1><p className="us-hero-intro">{content.intro}</p><PricingChoices /></div></section> : <section className="us-hero"><div className="us-wrap us-hero-grid"><div className="us-hero-copy">
-        {isHome && <HolidayOffer />}
+        {(isHome || page.path === "/us/benefit-plan") && <HolidayOffer />}
         {!isHome && <nav className="us-breadcrumb" aria-label="Breadcrumb"><Link href="/us/">United States</Link><span aria-hidden="true">/</span>{isPartner && page.path !== "/us/partners" && <><Link href="/us/partners/">Partners</Link><span aria-hidden="true">/</span></>}{audienceGroup && <><Link href={audienceGroup.href}>{isCustomer ? "For businesses" : audienceGroup.title}</Link><span aria-hidden="true">/</span></>}<span>{audienceTitle}</span></nav>}
         <p className="us-eyebrow">{eyebrowByPath[page.path] || (isCustomer ? "For businesses and organizations" : isPartner ? "DentaSmart partnerships" : "Compare dental insurance and membership")}</p><h1>{content.heading}</h1><p className="us-hero-intro">{content.intro}</p>
         <div className="us-actions"><Action href={content.primaryHref}>{content.primaryCta}</Action>{!isAudience && !isCalculator && !isJoin && !isDownload && <Action href={US_GLOBAL_APP_HREF} secondary>Explore Personal AI Dentist</Action>}</div>

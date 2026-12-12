@@ -674,7 +674,7 @@
 /* Dated owner-supplied holiday offer; no automatic discount or price substitution. */
 .us-experience .us-holiday-offer { display: flex; align-items: center; gap: 18px; padding: 18px 22px; margin-bottom: 28px; border: 1px solid #21b9c6; border-radius: 18px; background: linear-gradient(115deg, #21b9c6, #a2ebeb); color: #232020; }
 .us-experience .us-holiday-offer p { color: #232020; font-size: .9rem; line-height: 1.85; }
-.us-experience .us-holiday-label { flex: 0 0 auto; font-size: .72rem; line-height: 1.5; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.us-experience .us-holiday-offer .us-holiday-label { flex: 0 0 auto; font-size: .9rem; line-height: 1.5; font-weight: 700; }
 .us-experience .us-holiday-offer strong, .us-experience .us-holiday-offer time { font-weight: 600; }
 .us-experience .us-holiday-code { display: inline-block; padding: 1px 8px; border-radius: 6px; background: #ffffff; color: #232020; letter-spacing: .035em; white-space: nowrap; }
 .us-experience .us-hero-copy .us-holiday-offer { display: block; padding: 16px 20px; margin-bottom: 22px; }

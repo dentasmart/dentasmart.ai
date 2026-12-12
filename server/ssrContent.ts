@@ -70,7 +70,7 @@ function generateUsPageContent(path: string): string | null {
   const content = US_PAGE_CONTENT[page.path];
   if (!content) return null;
 
-  const holidayOffer = ["/us", "/us/pricing"].includes(page.path) ? `<aside aria-label="Holiday enrollment offer"><p>Holiday offer</p><p>For enrollments by <time datetime="${US_HOLIDAY_OFFER.deadlineDate}">${escapeHtmlText(US_HOLIDAY_OFFER.deadline)}</time>, use <strong>${escapeHtmlText(US_HOLIDAY_OFFER.code)}</strong> for <strong>${escapeHtmlText(US_HOLIDAY_OFFER.discount)}</strong> off the first year on all plans.</p></aside>` : "";
+  const holidayOffer = ["/us", "/us/pricing", "/us/benefit-plan"].includes(page.path) ? `<aside aria-label="Holiday enrollment offer"><p><strong>Holiday Offer:</strong></p><p>For enrollments by <time datetime="${US_HOLIDAY_OFFER.deadlineDate}">${escapeHtmlText(US_HOLIDAY_OFFER.deadline)}</time>, use <strong>${escapeHtmlText(US_HOLIDAY_OFFER.code)}</strong> for <strong>${escapeHtmlText(US_HOLIDAY_OFFER.discount)}</strong> off the first year.</p></aside>` : "";
   const isJoin = page.path === "/us/join";
   const isCustomer = isUsCustomerPath(page.path);
   const isPartner = !isCustomer && (page.path === "/us/partners" || page.path.startsWith("/us/partners/"));

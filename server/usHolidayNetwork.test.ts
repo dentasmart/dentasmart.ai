@@ -21,7 +21,7 @@ const render = (path: string) => {
   return renderToStaticMarkup(React.createElement(UsExperience));
 };
 const bareNetworkName = /Nationwide Discounted Dental Network(?! with 90,000\+ dentists)/g;
-const offerPaths = ["/us", "/us/pricing"];
+const offerPaths = ["/us", "/us/pricing", "/us/benefit-plan"];
 
 describe("December 12 owner-confirmed network and holiday offer", () => {
   it("uses the complete plan-specific name without changing access or payment boundaries", () => {
@@ -44,7 +44,9 @@ describe("December 12 owner-confirmed network and holiday offer", () => {
         expect(html).toContain("December 31, 2026");
         expect(html).toContain("2026-12-31");
         expect(html).toContain("25%");
-        expect(html).toContain("off the first year on all plans.");
+        expect(html).toContain("off the first year.");
+        expect(html).not.toContain("off the first year on all plans.");
+        expect(html).toMatch(/<strong[^>]*>Holiday Offer:<\/strong>/);
         expect(html).toContain('aria-label="Holiday enrollment offer"');
       }
     }
