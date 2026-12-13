@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getUsRedesignPage, US_REDESIGN_PAGES } from "../shared/usRedesign";
 
 const page = (path: string) => getUsRedesignPage(path)!.html;
-const names = ["Review Plan", "Enroll", "Download the App"];
+const names = ["Select Plan", "Sign in and Enroll", "Download the App"];
 const benefits = [
   "Unlimited Quick Checks, Complete Oral Health Checkups and Treatment Plan Reviews",
   "Mouth-image and supported X-ray analysis",
@@ -46,12 +46,20 @@ describe("Benefits Plan review, enrollment and app access", () => {
     expect(html).toContain('data-choose-prompt');
   });
 
-  it.each(["/us", "/us/join"])("keeps the existing review current on %s without implying completed enrollment", path => {
+  it.each(["/us", "/us/pricing", "/us/join"])("shows the three-step guide on %s without implying completed enrollment", path => {
     const progress = page(path).match(/<ol class="step-progress"[\s\S]*?<\/ol>/)![0];
-    for (const name of names) expect(progress).toContain(name);
+    const labels = Array.from(progress.matchAll(/<li[^>]*><span[^>]*>\d<\/span>([^<]+)<\/li>/g), match => match[1]);
+    expect(labels).toEqual(names);
     expect(progress.match(/<li(?:\s|>)/g)).toHaveLength(3);
-    expect(progress).toContain('<li aria-current="step"><span aria-hidden="true">1</span>Review Plan');
+    expect(progress).toContain('<li aria-current="step"><span aria-hidden="true">1</span>Select Plan');
+    expect(progress).not.toContain("Review Plan");
     expect(progress).not.toContain("✓");
+  });
+
+  it.each(["/us", "/us/pricing"])("places the process above the plan cards on %s", path => {
+    const html = page(path);
+    expect(html.indexOf('class="step-progress"')).toBeLessThan(html.indexOf('data-plan-card="individual"'));
+    expect(html.indexOf('class="step-progress"')).toBeLessThan(html.indexOf('data-plan-card="family"'));
   });
 
   it("lets both pricing cards sign in and enroll without the review detour", () => {
@@ -62,7 +70,7 @@ describe("Benefits Plan review, enrollment and app access", () => {
       expect(card).not.toContain('href="/us/join/');
       expect(card).not.toMatch(/>Choose (Individual|Family)</);
     }
-    expect(html).not.toContain('class="step-progress"');
+    expect(html).not.toContain("Review Plan");
   });
 
   it.each(["/us", "/us/benefit-plan", "/us/how-it-works"])("synchronizes the illustrated journey on %s", path => {
