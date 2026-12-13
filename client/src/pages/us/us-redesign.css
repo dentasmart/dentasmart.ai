@@ -1167,3 +1167,21 @@
 
 body.ds-us-active { margin: 0; background: white; }
 .ds-us-redesign .ds-region-mount { padding: 1.5rem 0; }
+
+/* Personal AI Dentist feature walkthrough: scoped to this page only. */
+.ds-us-redesign .personal-ai-feature .personal-ai-screen { padding: 1.3rem; }
+.ds-us-redesign .personal-ai-feature .personal-ai-screen .screen { width: min(100%, 15rem); max-width: none; margin-inline: auto; }
+.ds-us-redesign .personal-ai-feature .split-copy > p + p { margin-top: 1rem; }
+.ds-us-redesign .personal-ai-overview { padding-top: 1.5rem; }
+.ds-us-redesign .personal-ai-jumps { gap: .8rem 1.5rem; }
+.ds-us-redesign .personal-ai-feature .score-visual .screen { max-width: 15rem; }
+@media (max-width: 760px) {
+  .ds-us-redesign .personal-ai-feature .personal-ai-screen { padding: 1rem; }
+  .ds-us-redesign .personal-ai-feature .personal-ai-screen .screen { width: min(100%, 16rem); }
+  .ds-us-redesign .personal-ai-feature .personal-ai-screen { order: 2; }
+  .ds-us-redesign .personal-ai-feature .split-copy { order: 1; }
+}
+
+.ds-us-redesign .personal-ai-history { margin-top: 1rem; }
+.ds-us-redesign .personal-ai-history summary { cursor: pointer; color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: .2rem; }
+.ds-us-redesign .personal-ai-history .screen { max-width: 16rem; margin-top: 1rem; }
