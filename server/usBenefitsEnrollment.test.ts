@@ -46,12 +46,23 @@ describe("Benefits Plan review, enrollment and app access", () => {
     expect(html).toContain('data-choose-prompt');
   });
 
-  it.each(["/us", "/us/pricing", "/us/join"])("keeps review current on %s without implying completed enrollment", path => {
+  it.each(["/us", "/us/join"])("keeps the existing review current on %s without implying completed enrollment", path => {
     const progress = page(path).match(/<ol class="step-progress"[\s\S]*?<\/ol>/)![0];
     for (const name of names) expect(progress).toContain(name);
     expect(progress.match(/<li(?:\s|>)/g)).toHaveLength(3);
     expect(progress).toContain('<li aria-current="step"><span aria-hidden="true">1</span>Review Plan');
     expect(progress).not.toContain("✓");
+  });
+
+  it("lets both pricing cards sign in and enroll without the review detour", () => {
+    const html = page("/us/pricing");
+    const cards = html.match(/<article class="plan-card"[\s\S]*?<\/article>/g)!;
+    for (const card of cards) {
+      expect(card).toContain('href="https://subscription.dentasmart.ai/login" data-plan-link data-direct-enrollment>Sign in and Enroll');
+      expect(card).not.toContain('href="/us/join/');
+      expect(card).not.toMatch(/>Choose (Individual|Family)</);
+    }
+    expect(html).not.toContain('class="step-progress"');
   });
 
   it.each(["/us", "/us/benefit-plan", "/us/how-it-works"])("synchronizes the illustrated journey on %s", path => {

@@ -20,6 +20,7 @@ export function initializeRedesign(root) {
   const __requestSignals = [];
   const __objectURLs = new Set();
   const __dialogs = new Set();
+  const __videoResets = [];
   const __targets = new WeakMap();
   const __nativeTimeout = __window.setTimeout.bind(__window);
   const __nativeClearTimeout = __window.clearTimeout.bind(__window);
@@ -205,6 +206,8 @@ export function initializeRedesign(root) {
   function __cleanup() {
     if (__disposed) return;
     __disposed = true;
+    for (const reset of __videoResets) reset();
+    __videoResets.length = 0;
     for (const item of __listeners) {
       if (item.legacy) item.target.removeListener(item.wrapped);
       else item.target.removeEventListener(item.type, item.wrapped, item.capture);
@@ -236,6 +239,40 @@ export function initializeRedesign(root) {
   }
 
   try {
+    // No YouTube request is made until the visitor explicitly plays the video.
+    for (const video of root.querySelectorAll("[data-home-video]")) {
+      const play = video.querySelector("[data-video-load]");
+      const close = video.querySelector("[data-video-close]");
+      const poster = video.querySelector("[data-video-poster]");
+      const player = video.querySelector("[data-video-player]");
+      if (!play || !close || !poster || !player) continue;
+      const reset = () => {
+        player.replaceChildren();
+        player.hidden = true;
+        poster.hidden = false;
+        close.hidden = true;
+      };
+      __videoResets.push(reset);
+      play.hidden = false;
+      __listen(play, "click", () => {
+        if (player.firstChild) return;
+        const frame = __document.createElement("iframe");
+        frame.title = "The Bill Keeps Care Waiting | DentaSmart Benefit Plan";
+        frame.src = "https://www.youtube-nocookie.com/embed/r3hr3qm84gQ?playsinline=1";
+        frame.allow = "encrypted-media; picture-in-picture; fullscreen";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        poster.hidden = true;
+        player.hidden = false;
+        player.append(frame);
+        close.hidden = false;
+        close.focus();
+      });
+      __listen(close, "click", () => {
+        reset();
+        play.focus();
+      });
+    }
 // BEGIN PACKAGE SCRIPTS
 // Owner package: production/us/assets/site.js
 "use strict";
@@ -378,10 +415,12 @@ function showBilling(pricing, billing) {
       : "Monthly price with the code";
 
     const link = card.querySelector("[data-plan-link]");
-    const target = new URL(link.href);
-    target.searchParams.set("plan", planCard);
-    target.searchParams.set("billing", billing);
-    link.href = target.pathname + target.search;
+    if (!link.hasAttribute("data-direct-enrollment")) {
+      const target = new URL(link.href);
+      target.searchParams.set("plan", planCard);
+      target.searchParams.set("billing", billing);
+      link.href = target.pathname + target.search;
+    }
   }
 
   pricing.querySelector("[data-billing-note]").textContent = yearly

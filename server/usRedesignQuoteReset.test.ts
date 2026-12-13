@@ -110,6 +110,7 @@ function pricingHarness(search: string) {
   const cardFields = new Map<string, any>();
   let destination = "https://dentasmart.ai/us/join/?plan=family&billing=monthly";
   const anchor = {
+    hasAttribute() { return false; },
     get href() { return destination; },
     set href(value: string) { destination = new URL(value, "https://dentasmart.ai/").href; },
   };
