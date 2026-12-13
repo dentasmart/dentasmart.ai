@@ -1185,3 +1185,17 @@ body.ds-us-active { margin: 0; background: white; }
 .ds-us-redesign .personal-ai-history { margin-top: 1rem; }
 .ds-us-redesign .personal-ai-history summary { cursor: pointer; color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: .2rem; }
 .ds-us-redesign .personal-ai-history .screen { max-width: 16rem; margin-top: 1rem; }
+
+/* The enrollment journey has one review stage, then payment and app access. */
+.ds-us-redesign .membership-inclusions { margin: .4rem 0 1.5rem; }
+.ds-us-redesign .membership-inclusions h4 { font-size: 1rem; line-height: 1.45; margin: 1rem 0 .55rem; }
+.ds-us-redesign .membership-inclusions .check-list { margin-top: .5rem; font-size: .94rem; line-height: 1.55; }
+.ds-us-redesign .membership-inclusions p { font-size: .94rem; line-height: 1.55; }
+.ds-us-redesign .membership-inclusions .fine-print { font-size: .84rem; margin-top: .75rem; }
+.ds-us-redesign .step-progress { width: min(100%, 40rem); }
+.ds-us-redesign .enrollment-download p { max-width: 48rem; margin-top: .75rem; }
+@media (max-width: 600px) {
+  .ds-us-redesign .step-progress { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .ds-us-redesign .step-progress li { flex-direction: column; text-align: center; line-height: 1.35; min-width: 0; }
+  .ds-us-redesign .step-progress li + li::before { display: none; }
+}
