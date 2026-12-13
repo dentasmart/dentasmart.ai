@@ -1,0 +1,883 @@
+{
+  "routes": [
+    {
+      "path": "/"
+    },
+    {
+      "path": "/404"
+    },
+    {
+      "path": "/account-deletion"
+    },
+    {
+      "path": "/account/delete/:token"
+    },
+    {
+      "path": "/affordability"
+    },
+    {
+      "path": "/ai-use-disclosure"
+    },
+    {
+      "path": "/answers"
+    },
+    {
+      "path": "/best-ai-dental-apps"
+    },
+    {
+      "path": "/compare/:slug"
+    },
+    {
+      "path": "/compare/dentasmart-vs-chatgpt-dental"
+    },
+    {
+      "path": "/compare/dentasmart-vs-dental-insurance"
+    },
+    {
+      "path": "/compare/dentasmart-vs-teledentistry"
+    },
+    {
+      "path": "/comparisons"
+    },
+    {
+      "path": "/comparisons/braces-vs-invisalign"
+    },
+    {
+      "path": "/comparisons/crown-vs-veneer"
+    },
+    {
+      "path": "/comparisons/dental-implants-vs-dentures"
+    },
+    {
+      "path": "/comparisons/electric-vs-manual-toothbrush"
+    },
+    {
+      "path": "/comparisons/fluoride-vs-fluoride-free-toothpaste"
+    },
+    {
+      "path": "/comparisons/invisalign-vs-braces"
+    },
+    {
+      "path": "/conditions"
+    },
+    {
+      "path": "/conditions/:slug"
+    },
+    {
+      "path": "/conditions/cavities"
+    },
+    {
+      "path": "/conditions/cracked-tooth"
+    },
+    {
+      "path": "/conditions/dental-abscess"
+    },
+    {
+      "path": "/conditions/dental-crown"
+    },
+    {
+      "path": "/conditions/dental-implants"
+    },
+    {
+      "path": "/conditions/dry-socket"
+    },
+    {
+      "path": "/conditions/gingivitis-vs-periodontitis"
+    },
+    {
+      "path": "/conditions/gum-disease"
+    },
+    {
+      "path": "/conditions/oral-thrush"
+    },
+    {
+      "path": "/conditions/periodontitis"
+    },
+    {
+      "path": "/conditions/root-canal"
+    },
+    {
+      "path": "/conditions/sensitive-teeth"
+    },
+    {
+      "path": "/conditions/teeth-grinding"
+    },
+    {
+      "path": "/conditions/teeth-whitening"
+    },
+    {
+      "path": "/conditions/tmj-disorder"
+    },
+    {
+      "path": "/conditions/toothache"
+    },
+    {
+      "path": "/conditions/wisdom-teeth-pain"
+    },
+    {
+      "path": "/corrections-policy"
+    },
+    {
+      "path": "/dental-costs"
+    },
+    {
+      "path": "/dental-costs/braces-cost"
+    },
+    {
+      "path": "/dental-costs/dental-cleaning"
+    },
+    {
+      "path": "/dental-costs/dental-cleaning-cost"
+    },
+    {
+      "path": "/dental-costs/dental-crown-cost"
+    },
+    {
+      "path": "/dental-costs/dental-implant-cost"
+    },
+    {
+      "path": "/dental-costs/dental-implants-cost"
+    },
+    {
+      "path": "/dental-costs/dentures-cost"
+    },
+    {
+      "path": "/dental-costs/root-canal-cost"
+    },
+    {
+      "path": "/dental-costs/teeth-whitening-cost"
+    },
+    {
+      "path": "/dental-costs/tooth-extraction-cost"
+    },
+    {
+      "path": "/dental-costs/veneers-cost"
+    },
+    {
+      "path": "/dental-costs/wisdom-teeth-removal-cost"
+    },
+    {
+      "path": "/dental-emergencies"
+    },
+    {
+      "path": "/dental-emergencies/broken-tooth"
+    },
+    {
+      "path": "/dental-emergencies/dental-abscess"
+    },
+    {
+      "path": "/dental-emergencies/dental-emergency-guide"
+    },
+    {
+      "path": "/dental-emergencies/knocked-out-tooth"
+    },
+    {
+      "path": "/dental-emergencies/severe-toothache"
+    },
+    {
+      "path": "/download"
+    },
+    {
+      "path": "/editorial-policy"
+    },
+    {
+      "path": "/email/unsubscribe/:token"
+    },
+    {
+      "path": "/employers"
+    },
+    {
+      "path": "/faqs"
+    },
+    {
+      "path": "/features"
+    },
+    {
+      "path": "/find-a-dentist"
+    },
+    {
+      "path": "/free-ai-teeth-scanner"
+    },
+    {
+      "path": "/guides"
+    },
+    {
+      "path": "/guides/:slug"
+    },
+    {
+      "path": "/guides/affordable-dental-care"
+    },
+    {
+      "path": "/guides/brushing-guide"
+    },
+    {
+      "path": "/guides/complete-oral-health-routine"
+    },
+    {
+      "path": "/guides/crowns-vs-fillings"
+    },
+    {
+      "path": "/guides/dental-emergencies-on-a-budget"
+    },
+    {
+      "path": "/guides/dental-insurance-alternatives"
+    },
+    {
+      "path": "/guides/dental-visit-guide"
+    },
+    {
+      "path": "/guides/diy-dental-care"
+    },
+    {
+      "path": "/guides/do-you-need-root-canal"
+    },
+    {
+      "path": "/guides/flossing-guide"
+    },
+    {
+      "path": "/guides/gum-disease-prevention"
+    },
+    {
+      "path": "/guides/how-to-prevent-cavities"
+    },
+    {
+      "path": "/guides/implants-vs-bridges"
+    },
+    {
+      "path": "/guides/natural-teeth-whitening"
+    },
+    {
+      "path": "/guides/oral-health-life-stages"
+    },
+    {
+      "path": "/guides/preventing-expensive-dental-problems"
+    },
+    {
+      "path": "/guides/teeth-whitening"
+    },
+    {
+      "path": "/guides/when-to-get-dental-second-opinion"
+    },
+    {
+      "path": "/guides/when-to-get-second-opinion"
+    },
+    {
+      "path": "/how-it-works"
+    },
+    {
+      "path": "/hub"
+    },
+    {
+      "path": "/hub/:category"
+    },
+    {
+      "path": "/hub/affordability"
+    },
+    {
+      "path": "/hub/cost-and-insurance"
+    },
+    {
+      "path": "/hub/dental-technology"
+    },
+    {
+      "path": "/hub/prevention"
+    },
+    {
+      "path": "/hub/prevention-tips"
+    },
+    {
+      "path": "/hub/second-opinion"
+    },
+    {
+      "path": "/hub/treatment-guides"
+    },
+    {
+      "path": "/hub/understanding-dental-conditions"
+    },
+    {
+      "path": "/instant-scan"
+    },
+    {
+      "path": "/invite"
+    },
+    {
+      "path": "/invite/success"
+    },
+    {
+      "path": "/life-stages"
+    },
+    {
+      "path": "/life-stages/baby-teething-guide"
+    },
+    {
+      "path": "/life-stages/childrens-dental-health"
+    },
+    {
+      "path": "/life-stages/pregnancy-dental-care"
+    },
+    {
+      "path": "/life-stages/senior-dental-care"
+    },
+    {
+      "path": "/life-stages/teen-braces-guide"
+    },
+    {
+      "path": "/lifestyle"
+    },
+    {
+      "path": "/lifestyle/diabetes-and-dental-care"
+    },
+    {
+      "path": "/lifestyle/diet-and-teeth"
+    },
+    {
+      "path": "/lifestyle/oral-piercing-risks"
+    },
+    {
+      "path": "/lifestyle/smoking-and-oral-health"
+    },
+    {
+      "path": "/lifestyle/sports-mouthguards"
+    },
+    {
+      "path": "/oral-health-hub"
+    },
+    {
+      "path": "/oral-health-hub/10-questions-to-ask-your-dentist-before-any-procedure"
+    },
+    {
+      "path": "/oral-health-hub/:id"
+    },
+    {
+      "path": "/oral-health-hub/affordability"
+    },
+    {
+      "path": "/oral-health-hub/ai-detect-cavity-dental-xray"
+    },
+    {
+      "path": "/oral-health-hub/at-what-age-should-my-child-first-see-a-dentist"
+    },
+    {
+      "path": "/oral-health-hub/bad-breath"
+    },
+    {
+      "path": "/oral-health-hub/bad-breath-halitosis"
+    },
+    {
+      "path": "/oral-health-hub/black-line-on-tooth"
+    },
+    {
+      "path": "/oral-health-hub/bleeding-gums"
+    },
+    {
+      "path": "/oral-health-hub/bone-loss-dental-xray"
+    },
+    {
+      "path": "/oral-health-hub/brushing-teeth-prevent-dementia"
+    },
+    {
+      "path": "/oral-health-hub/canker-sore-vs-cold-sore"
+    },
+    {
+      "path": "/oral-health-hub/cavity-symptoms"
+    },
+    {
+      "path": "/oral-health-hub/cavity-symptoms-tooth-decay"
+    },
+    {
+      "path": "/oral-health-hub/choosing-right-dentist"
+    },
+    {
+      "path": "/oral-health-hub/communication-gap"
+    },
+    {
+      "path": "/oral-health-hub/conditions"
+    },
+    {
+      "path": "/oral-health-hub/cosmetic-vs-necessary"
+    },
+    {
+      "path": "/oral-health-hub/cost-transparency"
+    },
+    {
+      "path": "/oral-health-hub/cracked-tooth"
+    },
+    {
+      "path": "/oral-health-hub/cracked-tooth-symptoms"
+    },
+    {
+      "path": "/oral-health-hub/crown-pain-sensitivity"
+    },
+    {
+      "path": "/oral-health-hub/denied-claims"
+    },
+    {
+      "path": "/oral-health-hub/dental-emergency-what-to-do"
+    },
+    {
+      "path": "/oral-health-hub/electric-vs-manual-toothbrush"
+    },
+    {
+      "path": "/oral-health-hub/employer-dental-plans"
+    },
+    {
+      "path": "/oral-health-hub/enamel-erosion"
+    },
+    {
+      "path": "/oral-health-hub/fear-of-dentist"
+    },
+    {
+      "path": "/oral-health-hub/filling-feels-high-pain-biting"
+    },
+    {
+      "path": "/oral-health-hub/gum-boil"
+    },
+    {
+      "path": "/oral-health-hub/gum-recession"
+    },
+    {
+      "path": "/oral-health-hub/gums-hurt-when-flossing"
+    },
+    {
+      "path": "/oral-health-hub/how-can-ai-detect-a-cavity-in-my-dental-xray"
+    },
+    {
+      "path": "/oral-health-hub/how-do-i-know-its-time-for-dental-implants"
+    },
+    {
+      "path": "/oral-health-hub/how-to-brush-your-teeth"
+    },
+    {
+      "path": "/oral-health-hub/in-network-confusion"
+    },
+    {
+      "path": "/oral-health-hub/insurance-limitations"
+    },
+    {
+      "path": "/oral-health-hub/jaw-pain-tmj"
+    },
+    {
+      "path": "/oral-health-hub/loose-tooth-adults"
+    },
+    {
+      "path": "/oral-health-hub/maximize-benefits"
+    },
+    {
+      "path": "/oral-health-hub/misleading-insurance"
+    },
+    {
+      "path": "/oral-health-hub/missing-teeth"
+    },
+    {
+      "path": "/oral-health-hub/mouth-ulcer-not-healing"
+    },
+    {
+      "path": "/oral-health-hub/no-insurance-options"
+    },
+    {
+      "path": "/oral-health-hub/overtreatment-concerns"
+    },
+    {
+      "path": "/oral-health-hub/pain-when-biting-or-chewing"
+    },
+    {
+      "path": "/oral-health-hub/pre-authorization"
+    },
+    {
+      "path": "/oral-health-hub/pregnancy-dental-health"
+    },
+    {
+      "path": "/oral-health-hub/prevention"
+    },
+    {
+      "path": "/oral-health-hub/preventive-care-gap"
+    },
+    {
+      "path": "/oral-health-hub/questioning-recommendations"
+    },
+    {
+      "path": "/oral-health-hub/root-canal-symptoms"
+    },
+    {
+      "path": "/oral-health-hub/rushed-decisions"
+    },
+    {
+      "path": "/oral-health-hub/second-opinion"
+    },
+    {
+      "path": "/oral-health-hub/second-opinions"
+    },
+    {
+      "path": "/oral-health-hub/silent-gum-disease"
+    },
+    {
+      "path": "/oral-health-hub/stained-teeth"
+    },
+    {
+      "path": "/oral-health-hub/swollen-gums-around-one-tooth"
+    },
+    {
+      "path": "/oral-health-hub/symptoms"
+    },
+    {
+      "path": "/oral-health-hub/teeth-grinding"
+    },
+    {
+      "path": "/oral-health-hub/teeth-grinding-bruxism"
+    },
+    {
+      "path": "/oral-health-hub/the-hidden-cost-of-ignoring-dental-problems"
+    },
+    {
+      "path": "/oral-health-hub/tooth-abscess"
+    },
+    {
+      "path": "/oral-health-hub/tooth-abscess-infection"
+    },
+    {
+      "path": "/oral-health-hub/tooth-hurts-cold-water"
+    },
+    {
+      "path": "/oral-health-hub/tooth-pain"
+    },
+    {
+      "path": "/oral-health-hub/tooth-pain-toothache"
+    },
+    {
+      "path": "/oral-health-hub/tooth-sensitivity"
+    },
+    {
+      "path": "/oral-health-hub/tooth-sensitivity-cold-hot"
+    },
+    {
+      "path": "/oral-health-hub/unclear-diagnoses"
+    },
+    {
+      "path": "/oral-health-hub/undetected-cavities"
+    },
+    {
+      "path": "/oral-health-hub/waiting-periods"
+    },
+    {
+      "path": "/oral-health-hub/what-are-tonsil-stones-how-to-remove"
+    },
+    {
+      "path": "/oral-health-hub/what-to-do-when-your-dentist-recommends-expensive-treatment-you-cant-afford"
+    },
+    {
+      "path": "/oral-health-hub/white-spots-on-teeth"
+    },
+    {
+      "path": "/oral-health-hub/why-your-dentist-might-be-recommending-unnecessary-procedures"
+    },
+    {
+      "path": "/oral-health-hub/wisdom-teeth-confusion"
+    },
+    {
+      "path": "/oral-health-hub/wisdom-tooth-pain"
+    },
+    {
+      "path": "/photo-guide"
+    },
+    {
+      "path": "/prevention"
+    },
+    {
+      "path": "/pricing"
+    },
+    {
+      "path": "/privacy-policy"
+    },
+    {
+      "path": "/product-facts"
+    },
+    {
+      "path": "/second-opinion"
+    },
+    {
+      "path": "/sms-consent"
+    },
+    {
+      "path": "/stories"
+    },
+    {
+      "path": "/symptom-checker"
+    },
+    {
+      "path": "/symptom-quiz"
+    },
+    {
+      "path": "/symptoms"
+    },
+    {
+      "path": "/symptoms/:slug"
+    },
+    {
+      "path": "/symptoms/aphthous-ulcers"
+    },
+    {
+      "path": "/symptoms/bad-breath"
+    },
+    {
+      "path": "/symptoms/bite-changes"
+    },
+    {
+      "path": "/symptoms/bleeding-gums"
+    },
+    {
+      "path": "/symptoms/canker-sores"
+    },
+    {
+      "path": "/symptoms/cheek-biting"
+    },
+    {
+      "path": "/symptoms/dental-caries"
+    },
+    {
+      "path": "/symptoms/dry-mouth"
+    },
+    {
+      "path": "/symptoms/enamel-erosion"
+    },
+    {
+      "path": "/symptoms/enamel-hypersensitivity"
+    },
+    {
+      "path": "/symptoms/facial-swelling"
+    },
+    {
+      "path": "/symptoms/gingivitis"
+    },
+    {
+      "path": "/symptoms/gum-bleeding-after-brushing"
+    },
+    {
+      "path": "/symptoms/gum-inflammation"
+    },
+    {
+      "path": "/symptoms/gum-itching"
+    },
+    {
+      "path": "/symptoms/gum-tenderness"
+    },
+    {
+      "path": "/symptoms/jaw-clicking"
+    },
+    {
+      "path": "/symptoms/jaw-pain"
+    },
+    {
+      "path": "/symptoms/leukoplakia"
+    },
+    {
+      "path": "/symptoms/loose-tooth"
+    },
+    {
+      "path": "/symptoms/mouth-numbness"
+    },
+    {
+      "path": "/symptoms/mouth-sores"
+    },
+    {
+      "path": "/symptoms/mouth-ulcers"
+    },
+    {
+      "path": "/symptoms/oral-lichen-planus"
+    },
+    {
+      "path": "/symptoms/oral-thrush"
+    },
+    {
+      "path": "/symptoms/periodontal-disease"
+    },
+    {
+      "path": "/symptoms/persistent-metallic-taste"
+    },
+    {
+      "path": "/symptoms/root-exposure"
+    },
+    {
+      "path": "/symptoms/swollen-gums"
+    },
+    {
+      "path": "/symptoms/swollen-lymph-nodes-dental"
+    },
+    {
+      "path": "/symptoms/teeth-grinding"
+    },
+    {
+      "path": "/symptoms/tmj-disorder"
+    },
+    {
+      "path": "/symptoms/tongue-pain"
+    },
+    {
+      "path": "/symptoms/tooth-discoloration"
+    },
+    {
+      "path": "/symptoms/tooth-migration"
+    },
+    {
+      "path": "/symptoms/tooth-pain-when-biting"
+    },
+    {
+      "path": "/symptoms/tooth-sensitivity"
+    },
+    {
+      "path": "/symptoms/tooth-staining"
+    },
+    {
+      "path": "/team"
+    },
+    {
+      "path": "/terms-of-service"
+    },
+    {
+      "path": "/treatments"
+    },
+    {
+      "path": "/treatments/bone-grafting"
+    },
+    {
+      "path": "/treatments/braces-treatment"
+    },
+    {
+      "path": "/treatments/dental-cleaning-procedure"
+    },
+    {
+      "path": "/treatments/dental-crown-procedure"
+    },
+    {
+      "path": "/treatments/dental-crowns"
+    },
+    {
+      "path": "/treatments/dental-implant-procedure"
+    },
+    {
+      "path": "/treatments/dentures-treatment"
+    },
+    {
+      "path": "/treatments/full-mouth-dental-implants"
+    },
+    {
+      "path": "/treatments/gingivitis"
+    },
+    {
+      "path": "/treatments/invisalign"
+    },
+    {
+      "path": "/treatments/root-canal-procedure"
+    },
+    {
+      "path": "/treatments/teeth-whitening"
+    },
+    {
+      "path": "/treatments/teeth-whitening-procedure"
+    },
+    {
+      "path": "/treatments/tooth-extraction-procedure"
+    },
+    {
+      "path": "/treatments/veneers"
+    },
+    {
+      "path": "/treatments/veneers-procedure"
+    },
+    {
+      "path": "/treatments/wisdom-teeth-removal"
+    },
+    {
+      "path": "/us"
+    },
+    {
+      "path": "/us/affordable-dental-care"
+    },
+    {
+      "path": "/us/benefit-plan"
+    },
+    {
+      "path": "/us/compare-dental-costs"
+    },
+    {
+      "path": "/us/dental-discount-plan-vs-insurance"
+    },
+    {
+      "path": "/us/download"
+    },
+    {
+      "path": "/us/faqs"
+    },
+    {
+      "path": "/us/find-a-dentist"
+    },
+    {
+      "path": "/us/how-it-works"
+    },
+    {
+      "path": "/us/join"
+    },
+    {
+      "path": "/us/organizations"
+    },
+    {
+      "path": "/us/organizations/associations"
+    },
+    {
+      "path": "/us/organizations/employers"
+    },
+    {
+      "path": "/us/organizations/self-funded-employers"
+    },
+    {
+      "path": "/us/organizations/unions"
+    },
+    {
+      "path": "/us/partners"
+    },
+    {
+      "path": "/us/partners/brokers-consultants"
+    },
+    {
+      "path": "/us/partners/brokers-consultants/brokers"
+    },
+    {
+      "path": "/us/partners/brokers-consultants/consultants"
+    },
+    {
+      "path": "/us/partners/businesses-organizations"
+    },
+    {
+      "path": "/us/partners/businesses-organizations/associations"
+    },
+    {
+      "path": "/us/partners/businesses-organizations/employers"
+    },
+    {
+      "path": "/us/partners/businesses-organizations/self-funded-employers"
+    },
+    {
+      "path": "/us/partners/businesses-organizations/unions"
+    },
+    {
+      "path": "/us/partners/dentists-dsos"
+    },
+    {
+      "path": "/us/partners/dentists-dsos/dental-clinics"
+    },
+    {
+      "path": "/us/partners/dentists-dsos/dsos"
+    },
+    {
+      "path": "/us/personal-ai-dentist"
+    },
+    {
+      "path": "/us/pricing"
+    },
+    {
+      "path": "/vs/dental-com"
+    },
+    {
+      "path": "/vs/dentistry-one"
+    }
+  ]
+}

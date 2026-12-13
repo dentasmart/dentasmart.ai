@@ -45,7 +45,7 @@ describe("Dental calculator local-only privacy boundary", () => {
     expect(html).toMatch(/<template id="dentasmart-visitor-script">[\s\S]*?src="\/_ov\/o\.js"[\s\S]*?<\/template>/);
   });
 
-  it("preserves the existing pending-consent visitor loader outside the calculator", () => {
+  it("preserves the existing pending-consent visitor loader on global pages", () => {
     const bootstrap = source("client/index.html").match(/<script>\s*([\s\S]*?)<\/script>/)![1];
     const attrs = [
       { name: "src", value: "/_ov/o.js" }, { name: "data-consent", value: "pending" },
@@ -53,7 +53,7 @@ describe("Dental calculator local-only privacy boundary", () => {
     ];
     const appended: unknown[] = [];
     const copied: Record<string, string> = {};
-    const window: Record<string, unknown> = { location: { pathname: "/us/pricing/" } };
+    const window: Record<string, unknown> = { location: { pathname: "/pricing/" } };
     vm.runInNewContext(bootstrap, { window, document: {
       getElementById: () => ({ content: { querySelector: () => ({ attributes: attrs }) } }),
       createElement: () => ({ setAttribute: (key: string, value: string) => { copied[key] = value; } }),

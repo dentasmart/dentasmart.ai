@@ -48,7 +48,7 @@ const ComparePage = lazy(() => import("./pages/ComparePage"));
 const FindADentist = lazy(() => import("./pages/FindADentist"));
 const HubCategory = lazy(() => import("./pages/HubCategory"));
 const SymptomQuiz = lazy(() => import("./pages/SymptomQuiz"));
-const UsExperience = lazy(() => import("./pages/us/UsExperience"));
+const UsExperience = lazy(() => import("./pages/us/UsRedesignExperience"));
 
 
 // SEO content pages
@@ -444,6 +444,12 @@ function Router() {
         <Route path="/compare/:slug" component={ComparePage} />
 
         {/* U.S. staging island: exact owners only; unknown /us paths remain 404s. */}
+        <Route path="/us/organizations" component={UsExperience} />
+        <Route path="/us/organizations/associations" component={UsExperience} />
+        <Route path="/us/organizations/employers" component={UsExperience} />
+        <Route path="/us/organizations/self-funded-employers" component={UsExperience} />
+        <Route path="/us/organizations/unions" component={UsExperience} />
+        <Route path="/us/personal-ai-dentist" component={UsExperience} />
         <Route path="/us" component={UsExperience} />
         <Route path="/us/benefit-plan" component={UsExperience} />
         <Route path="/us/pricing" component={UsExperience} />

@@ -45,7 +45,7 @@
     </template>
     <script>
       // Do not load a visitor SDK into the local-only benefits calculator.
-      if (!/^\/us\/compare-dental-costs\/?$/.test(window.location.pathname)) {
+      if (!/^\/us(?:\/|$)/.test(window.location.pathname)) {
         window.origami = window.origami || function () { (origami.q = origami.q || []).push(arguments) };
         var template = document.getElementById("dentasmart-visitor-script");
         var source = template.content.querySelector("script");

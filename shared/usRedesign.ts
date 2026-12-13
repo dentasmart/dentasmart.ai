@@ -1,0 +1,4 @@
+import pages from "./usRedesignPages.json";
+export const US_REDESIGN_PAGES = pages as Record<string, {html: string; attrs: Record<string, string>; title: string; description: string; ogImage: string; canonical: string}>;
+export const US_REDESIGN_REDIRECTS: Record<string,string> = {"/us/partners/businesses-organizations": "/us/organizations/", "/us/partners/businesses-organizations/associations": "/us/organizations/associations/", "/us/partners/businesses-organizations/employers": "/us/organizations/employers/", "/us/partners/businesses-organizations/self-funded-employers": "/us/organizations/self-funded-employers/", "/us/partners/businesses-organizations/unions": "/us/organizations/unions/"};
+export function getUsRedesignPage(path: string) { return US_REDESIGN_PAGES[path.split(/[?#]/)[0].replace(/\/+$/, "")]; }

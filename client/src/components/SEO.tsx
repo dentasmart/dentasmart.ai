@@ -90,7 +90,7 @@ export default function SEO({
   const [location] = useLocation();
   const pageLocalSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   const normalizedCanonical = canonical ? toSchemaUrl(canonical) : undefined;
-  const pageTitle = title ? formatPageTitle(title) : undefined;
+  const pageTitle = title ? (textMetadataOwner === "us" ? title : formatPageTitle(title)) : undefined;
   const robots = noindex ? "noindex, nofollow" : undefined;
   const serverOwnedTypes = new Set([
     "Organization",

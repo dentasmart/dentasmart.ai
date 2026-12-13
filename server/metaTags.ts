@@ -1,3 +1,4 @@
+import { getUsRedesignPage } from "../shared/usRedesign";
 /**
  * Server-side meta tag injection for SEO crawlers.
  *
@@ -984,81 +985,25 @@ const staticMeta: Record<string, MetaInfo> = {
   },
   // Literal trailing-slash keys keep the existing prerender canonical builder correct.
   // Values mirror shared/usBenefits.ts US_PAGES; no imported expressions in this object.
-  "/us/": {
-    title: "DentaSmart Benefits Plan | Personal AI Dentist and Dental Discounts",
-    description: "DentaSmart Benefits Plan pairs Personal AI Dentist with the Nationwide Discounted Dental Network with 90,000+ dentists in the U.S. Compare membership, app-only options and care costs.",
-    canonical: "https://dentasmart.ai/us/",
-  },
-  "/us/benefit-plan/": {
-    title: "DentaSmart Benefits Plan | U.S. Dental Discount Membership",
-    description: "Explore dentist-reviewed app reports and the Nationwide Discounted Dental Network with 90,000+ dentists for U.S. members. Discount plan, not insurance.",
-    canonical: "https://dentasmart.ai/us/benefit-plan/",
-  },
-  "/us/pricing/": {
-    title: "U.S. Pricing | Benefits Plan and App-Only Options",
-    description: "Explore DentaSmart Benefits Plan prices, unlimited Personal AI Dentist services and discounted dental network access. Standalone digital options are shown below.",
-    canonical: "https://dentasmart.ai/us/pricing/",
-  },
-  "/us/find-a-dentist/": {
-    title: "Find a Participating Dentist | U.S. Benefits Plan",
-    description: "Check the Benefits Plan’s participating-dentist route and learn what to confirm about participation, procedures and fees before a visit.",
-    canonical: "https://dentasmart.ai/us/find-a-dentist/",
-  },
-  "/us/how-it-works/": {
-    title: "How the DentaSmart Benefits Plan Works",
-    description: "Check participating care, choose a Benefits Plan on the website, then download the app after purchase. Learn about reports, fees and membership.",
-    canonical: "https://dentasmart.ai/us/how-it-works/",
-  },
-  "/us/faqs/": {
-    title: "DentaSmart Benefits Plan FAQs",
-    description: "Plain-language answers about the U.S. discount plan, app-only services, family membership, dentist fees and report review.",
-    canonical: "https://dentasmart.ai/us/faqs/",
-  },
-  "/us/download/": {
-    title: "Download DentaSmart for iOS and Android | U.S.",
-    description: "Download DentaSmart for iOS or Android. Start Free Quick Check without a Benefits Plan, or sign in to use the digital benefits of your active membership.",
-    canonical: "https://dentasmart.ai/us/download/",
-  },
-  "/us/dental-discount-plan-vs-insurance/": {
-    title: "Dental Discount Plan vs. Dental Insurance | DentaSmart",
-    description: "Understand the different payment models of dental discount membership and insurance. Compare actual fees and benefits, without assuming discounts combine.",
-    canonical: "https://dentasmart.ai/us/dental-discount-plan-vs-insurance/",
-  },
-  "/us/affordable-dental-care/": {
-    title: "Plan an Affordable Dental Visit | U.S. DentaSmart",
-    description: "Prepare useful questions about an estimate, participating dentists and dental fees. Compare care options without assuming a membership guarantees savings.",
-    canonical: "https://dentasmart.ai/us/affordable-dental-care/",
-  },
-  "/us/join/": {
-    title: "Join the DentaSmart Benefits Plan Online",
-    description: "Choose an Individual or Family Benefits Plan and review annual or monthly payments. Continue through the existing DentaSmart login.",
-    canonical: "https://dentasmart.ai/us/join/",
-  },
-  "/us/partners/": {
-    title: "U.S. Broker, Consultant & Clinic Partnerships | DentaSmart",
-    description: "Explore DentaSmart partnerships for brokers, consultants, dental clinics and DSOs. Compare scope, costs and rollout needs.",
-    canonical: "https://dentasmart.ai/us/partners/",
-  },
+  "/us/": {"title": "Dental Benefits Plan | Better Teeth. Lower Costs. | DentaSmart", "description": "Check your teeth at home, get a second opinion and save at 90,000+ dentists nationwide. Plans start at $15 a month with or without dental insurance.", "canonical": "https://dentasmart.ai/us/", "ogImage": "https://dentasmart.ai/us/assets/couple.webp"},
+  "/us/benefit-plan/": {"title": "Dental Benefits Plan | A Better Alternative to Dental Insurance | DentaSmart", "description": "Your Personal AI Dentist and discounted dental care in one U.S. membership.", "canonical": "https://dentasmart.ai/us/benefit-plan/", "ogImage": "https://dentasmart.ai/us/assets/couple.webp"},
+  "/us/pricing/": {"title": "Dental Benefits Plan and Personal AI Dentist pricing | DentaSmart", "description": "Compare Dental Benefits Plans with network discounts and Personal AI Dentist plans available in the app and through your web profile. See sample dental fees.", "canonical": "https://dentasmart.ai/us/pricing/", "ogImage": "https://dentasmart.ai/us/assets/couple.webp"},
+  "/us/find-a-dentist/": {"title": "Find a participating dentist | DentaSmart", "description": "Check participating dentists and confirm fees before joining.", "canonical": "https://dentasmart.ai/us/find-a-dentist/", "ogImage": "https://dentasmart.ai/us/assets/couple.webp"},
+  "/us/how-it-works/": {"title": "How DentaSmart works | DentaSmart", "description": "Choose a Dental Benefits Plan, review the total and enroll. Learn how to use your membership.", "canonical": "https://dentasmart.ai/us/how-it-works/", "ogImage": "https://dentasmart.ai/us/assets/couple.webp"},
+  "/us/faqs/": {"title": "FAQs | DentaSmart", "description": "Find answers about Personal AI Dentist plans, app and web access, dental discounts, membership and billing.", "canonical": "https://dentasmart.ai/us/faqs/", "ogImage": "https://dentasmart.ai/us/assets/couple.webp"},
+  "/us/download/": {"title": "Download the app | DentaSmart", "description": "Get DentaSmart for iOS or Android, or start a Free Quick Check through your web profile.", "canonical": "https://dentasmart.ai/us/download/", "ogImage": "https://dentasmart.ai/us/assets/couple.webp"},
+  "/us/dental-discount-plan-vs-insurance/": {"title": "Dental discount plan vs. insurance | DentaSmart", "description": "Compare how discount membership and dental insurance handle costs.", "canonical": "https://dentasmart.ai/us/dental-discount-plan-vs-insurance/", "ogImage": "https://dentasmart.ai/us/assets/couple.webp"},
+  "/us/affordable-dental-care/": {"title": "Affordable dental care | DentaSmart", "description": "Get a second look at proposed dental treatment and compare confirmed fees.", "canonical": "https://dentasmart.ai/us/affordable-dental-care/", "ogImage": "https://dentasmart.ai/us/assets/couple.webp"},
+  "/us/join/": {"title": "Join the Benefits Plan | DentaSmart", "description": "Review your plan and continue securely to your DentaSmart account.", "canonical": "https://dentasmart.ai/us/join/", "ogImage": "https://dentasmart.ai/us/assets/couple.webp"},
+  "/us/partners/": {"title": "U.S. partnerships | DentaSmart", "description": "Explore DentaSmart partnerships for brokers, consultants, dental practices and DSOs.", "canonical": "https://dentasmart.ai/us/partners/", "ogImage": "https://dentasmart.ai/us/assets/dentist-visit.webp"},
   "/us/partners/businesses-organizations/": {
     title: "Dental Benefits for Businesses & Organizations | DentaSmart",
     description: "Discuss dental benefits for U.S. employers, self-funded groups, associations and unions. Review contribution options and a measured pilot before rollout.",
     canonical: "https://dentasmart.ai/us/partners/businesses-organizations/",
   },
-  "/us/partners/brokers-consultants/": {
-    title: "Dental benefit partnerships for brokers | DentaSmart",
-    description: "Help clients compare DentaSmart app support, a separate dental discount membership and their actual insurance terms. Discuss a proposed partnership.",
-    canonical: "https://dentasmart.ai/us/partners/brokers-consultants/",
-  },
-  "/us/partners/dentists-dsos/": {
-    title: "Dental Clinic & DSO Partnerships | DentaSmart",
-    description: "Discuss a DentaSmart partnership for patient-held dental records, treatment-plan conversations and between-visit app support. Clinic-led options need scoping.",
-    canonical: "https://dentasmart.ai/us/partners/dentists-dsos/",
-  },
-  "/us/compare-dental-costs/": {
-    title: "Dental Insurance vs Benefits Plan Calculator",
-    description: "Compare dental insurance, DentaSmart membership and dentist bills for families or employers. Review dated examples, exact math and five-year estimates.",
-    canonical: "https://dentasmart.ai/us/compare-dental-costs/",
-  },
+  "/us/partners/brokers-consultants/": {"title": "Brokers and consultants | DentaSmart", "description": "Evaluate DentaSmart as a dental benefit for your clients.", "canonical": "https://dentasmart.ai/us/partners/brokers-consultants/", "ogImage": "https://dentasmart.ai/us/assets/team.webp"},
+  "/us/partners/dentists-dsos/": {"title": "Dentists and DSOs | DentaSmart", "description": "Explore DentaSmart partnerships for dental clinics and DSOs.", "canonical": "https://dentasmart.ai/us/partners/dentists-dsos/", "ogImage": "https://dentasmart.ai/us/assets/dentist-visit.webp"},
+  "/us/compare-dental-costs/": {"title": "Compare dental costs | DentaSmart", "description": "Compare household premiums, dental care costs and employer contributions with individual and family DentaSmart plans.", "canonical": "https://dentasmart.ai/us/compare-dental-costs/", "ogImage": "https://dentasmart.ai/us/assets/couple.webp"},
   "/us/partners/businesses-organizations/employers/": {
     title: "Employee Dental Benefits for Employers and Businesses",
     description: "Explore dental support for businesses with 1–19 or 20–200 employees. Discuss a first dental benefit, app support alongside insurance and employer contributions.",
@@ -1079,26 +1024,16 @@ const staticMeta: Record<string, MetaInfo> = {
     description: "Discuss a voluntary union member dental offering, with app support, a U.S. discount network and clear responsibilities alongside existing benefits.",
     canonical: "https://dentasmart.ai/us/partners/businesses-organizations/unions/",
   },
-  "/us/partners/brokers-consultants/brokers/": {
-    title: "Dental Benefit Partnerships for Brokers",
-    description: "Discuss a client offering with DentaSmart. Compare member locations, existing insurance, app benefits and network fees before agreeing on responsibilities.",
-    canonical: "https://dentasmart.ai/us/partners/brokers-consultants/brokers/",
-  },
-  "/us/partners/brokers-consultants/consultants/": {
-    title: "Dental Benefits Partnerships for Consultants",
-    description: "Scope a proposed dental benefit evaluation for your client. Compare member needs, existing insurance, app benefits and the separate network payment model.",
-    canonical: "https://dentasmart.ai/us/partners/brokers-consultants/consultants/",
-  },
-  "/us/partners/dentists-dsos/dental-clinics/": {
-    title: "Partnerships for Independent Dental Clinics",
-    description: "Explore a DentaSmart partnership for an independent dental clinic, with patient-held reports, Treatment Plan Review and a clearly scoped pilot.",
-    canonical: "https://dentasmart.ai/us/partners/dentists-dsos/dental-clinics/",
-  },
-  "/us/partners/dentists-dsos/dsos/": {
-    title: "Dental Support Organization Partnerships",
-    description: "Explore a DentaSmart partnership for your dental support organization. Discuss patient questions, practice responsibilities and a proposed multi-location pilot.",
-    canonical: "https://dentasmart.ai/us/partners/dentists-dsos/dsos/",
-  },
+  "/us/partners/brokers-consultants/brokers/": {"title": "Brokers | DentaSmart", "description": "Compare the group\u2019s current benefits, member locations and dental needs before recommending a membership.", "canonical": "https://dentasmart.ai/us/partners/brokers-consultants/brokers/", "ogImage": "https://dentasmart.ai/us/assets/team.webp"},
+  "/us/partners/brokers-consultants/consultants/": {"title": "Consultants | DentaSmart", "description": "Help clients compare membership costs, provider access and how employees use their benefits.", "canonical": "https://dentasmart.ai/us/partners/brokers-consultants/consultants/", "ogImage": "https://dentasmart.ai/us/assets/team.webp"},
+  "/us/partners/dentists-dsos/dental-clinics/": {"title": "Independent dental clinics | DentaSmart", "description": "Help patients understand their treatment options and compare estimates when insurance leaves a balance.", "canonical": "https://dentasmart.ai/us/partners/dentists-dsos/dental-clinics/", "ogImage": "https://dentasmart.ai/us/assets/dentist-visit.webp"},
+  "/us/partners/dentists-dsos/dsos/": {"title": "Dental support organizations | DentaSmart", "description": "Help teams explain estimates, insurance limits and proposed treatment across participating practices.", "canonical": "https://dentasmart.ai/us/partners/dentists-dsos/dsos/", "ogImage": "https://dentasmart.ai/us/assets/dentist-visit.webp"},
+  "/us/organizations/": {"title": "Dental benefits for organizations | DentaSmart", "description": "Explore group dental benefits for employers, self-funded employers, associations and unions.", "canonical": "https://dentasmart.ai/us/organizations/", "ogImage": "https://dentasmart.ai/us/assets/team.webp"},
+  "/us/organizations/associations/": {"title": "Associations | DentaSmart", "description": "Give members a way to compare prices when they reach an insurance limit.", "canonical": "https://dentasmart.ai/us/organizations/associations/", "ogImage": "https://dentasmart.ai/us/assets/team.webp"},
+  "/us/organizations/employers/": {"title": "Employers | DentaSmart", "description": "Offer a first dental benefit or add at-home checks and second opinions to your current plan.", "canonical": "https://dentasmart.ai/us/organizations/employers/", "ogImage": "https://dentasmart.ai/us/assets/team.webp"},
+  "/us/organizations/self-funded-employers/": {"title": "Self-funded employers | DentaSmart", "description": "Run a pilot and compare participation and claims with your current plan.", "canonical": "https://dentasmart.ai/us/organizations/self-funded-employers/", "ogImage": "https://dentasmart.ai/us/assets/team.webp"},
+  "/us/organizations/unions/": {"title": "Unions | DentaSmart", "description": "Offer members treatment reviews and discounted dental fees through a voluntary or sponsored plan.", "canonical": "https://dentasmart.ai/us/organizations/unions/", "ogImage": "https://dentasmart.ai/us/assets/team.webp"},
+  "/us/personal-ai-dentist/": {"title": "Your Personal AI Dentist | DentaSmart", "description": "Explore Quick Check, Complete Oral Health Checkup and Treatment Plan Review in the DentaSmart app or through your web profile.", "canonical": "https://dentasmart.ai/us/personal-ai-dentist/", "ogImage": "https://dentasmart.ai/us/assets/couple.webp"},
 };
 
 // Runtime/audit registries use the same slashless keys as shared/routes.ts.
@@ -1235,6 +1170,8 @@ export async function resolveMetaTags(urlPath: string): Promise<MetaInfo | null>
   // The isolated U.S. staging island is source-controlled, never CMS/DB-backed.
   // A boundary match alone is not a known page and must not synthesize metadata.
   if (cleanPath === "/us" || cleanPath.startsWith("/us/")) {
+    const redesign = getUsRedesignPage(cleanPath);
+    if (redesign) return {title: redesign.title, description: redesign.description, canonical: redesign.canonical, ogImage: redesign.ogImage};
     const usStaticHit = staticMeta[cleanPath];
     return usStaticHit ? { ...usStaticHit } : null;
   }
@@ -1295,7 +1232,9 @@ export async function resolveMetaTags(urlPath: string): Promise<MetaInfo | null>
  * regex-based replacement that handles both /> and > tag endings.
  */
 export function injectMetaTags(html: string, meta: MetaInfo): string {
-  const title = escapeHtml(formatPageTitle(meta.title));
+  const regionalPage = meta.canonical?.startsWith(`${BASE_URL}/us`)
+    ? getUsRedesignPage(meta.canonical.slice(BASE_URL.length)) : undefined;
+  const title = escapeHtml(regionalPage ? meta.title : formatPageTitle(meta.title));
   const desc = escapeHtml(meta.description);
   const omitCanonical = meta.canonical === null;
   const canonicalUrl = meta.canonical ? escapeHtml(meta.canonical) : "https://dentasmart.ai/";

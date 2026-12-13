@@ -1,3 +1,4 @@
+import { getUsRedesignPage } from "../../shared/usRedesign";
 import express, { type Express } from "express";
 import fs from "fs";
 import { type Server } from "http";
@@ -35,7 +36,11 @@ export function setStaticHeaders(
  * This adds real, visible text content that crawlers can index.
  * When React hydrates, the #ssr-content div is hidden via JS.
  */
-export function injectSSRContent(html: string, ssrHtml: string): string {
+export function injectSSRContent(html: string, ssrHtml: string, regional = false): string {
+  if (regional) {
+    return html.replace('</head>', '<link rel="stylesheet" href="/us/assets/scoped-styles.css" /></head>')
+      .replace('<div id="root"></div>', `<div id="root"><div class="ds-us-redesign">${ssrHtml}</div></div>`);
+  }
   // Insert SSR content BEFORE the <div id="root"></div>
   // The SSR content is visible to crawlers but hidden once JS runs
   const ssrBlock = `<noscript><div id="ssr-content" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">${ssrHtml}</div></noscript>`;
@@ -208,7 +213,7 @@ export async function renderHtmlForRequest(
 
   const ssrContent = await resolveSSRContent(originalUrl);
   if (ssrContent) {
-    html = injectSSRContent(html, ssrContent.html);
+    html = injectSSRContent(html, ssrContent.html, !!getUsRedesignPage(originalUrl));
   }
 
   const schemas = await resolveSchemaMarkup(originalUrl, meta);

@@ -154,13 +154,15 @@ if (!template.includes("__PAGE_TITLE__")) {
 // ─── Step 3: Generate per-route HTML files ────────────────────────────────────
 
 const BASE_URL = "https://dentasmart.ai";
+const usPages = JSON.parse(fs.readFileSync(path.join(ROOT, "shared/usRedesignPages.json"), "utf8"));
 let count = 0;
 
 for (const [routePath, meta] of Object.entries(staticMeta)) {
   // Skip blog posts (dynamic, handled separately)
   if (routePath.startsWith("/oral-health-hub/")) continue;
 
-  const title = escapeHtml(formatPageTitle(meta.title));
+  const regionalPage = usPages[routePath.replace(/\/+$/, "")];
+  const title = escapeHtml(regionalPage ? regionalPage.title : formatPageTitle(meta.title));
   const description = escapeHtml(meta.description);
   const canonical = `${BASE_URL}${routePath}`;
 
@@ -169,6 +171,12 @@ for (const [routePath, meta] of Object.entries(staticMeta)) {
   html = html.split("__PAGE_TITLE__").join(title);
   html = html.split("__PAGE_DESCRIPTION__").join(description);
   html = html.split("__PAGE_CANONICAL__").join(canonical);
+
+  if (regionalPage) {
+    html = html.replace('</head>', '<link rel="stylesheet" href="/us/assets/scoped-styles.css" /></head>')
+      .replace('<div id="root"></div>', `<div id="root"><div class="ds-us-redesign">${regionalPage.html}</div></div>`);
+    html = html.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*("[^>]*>)/g, `$1${escapeHtml(regionalPage.ogImage)}$2`);
+  }
 
   // Determine output path
   let outputPath;

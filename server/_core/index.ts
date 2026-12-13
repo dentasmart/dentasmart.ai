@@ -1,3 +1,4 @@
+import { US_REDESIGN_REDIRECTS } from "../../shared/usRedesign";
 import "dotenv/config";
 import shrinkRay from "shrink-ray-current";
 import express from "express";
@@ -108,6 +109,12 @@ async function startServer() {
   //
   // NOTE: Must be updated whenever App.tsx routes change.
   const serverRedirects: Record<string, string> = {
+    "/us/partners/businesses-organizations": "/us/organizations/",
+    "/us/partners/businesses-organizations/associations": "/us/organizations/associations/",
+    "/us/partners/businesses-organizations/employers": "/us/organizations/employers/",
+    "/us/partners/businesses-organizations/self-funded-employers": "/us/organizations/self-funded-employers/",
+    "/us/partners/businesses-organizations/unions": "/us/organizations/unions/",
+
     // Article URL changes
     "/oral-health-hub/best-ai-dental-apps": "/oral-health-hub/top-10-best-ai-dental-apps/",
     "/oral-health-hub/dental-crown": "/oral-health-hub/what-is-a-dental-crown/",
@@ -179,6 +186,8 @@ async function startServer() {
     }
 
     const path = req.path;
+    const regionalAlias = US_REDESIGN_REDIRECTS[path.replace(/\/+$/, "")];
+    if (regionalAlias) return res.redirect(301, regionalAlias + (req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : ""));
     const appDownloadTarget = getAppDownloadRedirectTarget(
       path,
       req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "",

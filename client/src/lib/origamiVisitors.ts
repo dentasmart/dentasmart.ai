@@ -17,7 +17,7 @@ declare global {
  * existing Marketing consent choice and never receives a path query string.
  */
 export function applyOrigamiConsent(consent: ConsentPreferences = getConsentPreferences()): void {
-  if (typeof window === "undefined" || !canTrackCurrentPath()) return;
+  if (typeof window === "undefined" || !canTrackCurrentPath() || /^\/us(?:\/|$)/.test(window.location.pathname)) return;
   window.origami?.("consent", consent.marketing ? "granted" : "denied");
 }
 
@@ -26,7 +26,7 @@ export function applyOrigamiConsent(consent: ConsentPreferences = getConsentPref
  * rather than a prospective lead. The ID is stable, non-email account data.
  */
 export function identifyOrigamiUser(stableUserId: string | number): void {
-  if (typeof window === "undefined" || !canTrackCurrentPath()) return;
+  if (typeof window === "undefined" || !canTrackCurrentPath() || /^\/us(?:\/|$)/.test(window.location.pathname)) return;
   if (!getConsentPreferences().marketing) return;
 
   const normalizedId = String(stableUserId).trim();

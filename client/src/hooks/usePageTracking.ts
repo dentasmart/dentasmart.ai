@@ -13,6 +13,10 @@ export function usePageTracking() {
     if (lastLocation.current === location) return;
     const previous = lastLocation.current;
     lastLocation.current = location;
+    if (/^\/us(?:\/|$)/.test(location) && document.querySelector("script[data-dentasmart-active-origami]")) {
+      window.location.reload();
+      return;
+    }
     if (isDentalCalculatorPath(location)) {
       // Removing an SDK script does not remove its installed listeners. A fresh
       // document is the boundary when arriving through client-side navigation.

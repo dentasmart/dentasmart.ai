@@ -1,3 +1,4 @@
+import { getUsRedesignPage } from "../shared/usRedesign";
 /**
  * Server-Side Content Injection for SEO
  *
@@ -65,6 +66,8 @@ function escapeHtmlText(value: string): string {
 
 /** U.S. copy comes only from the approved regional contract, never global prices or DB content. */
 function generateUsPageContent(path: string): string | null {
+  const redesign = getUsRedesignPage(path);
+  if (redesign) return redesign.html;
   const page = getUsPage(path);
   if (!page) return null;
   const content = US_PAGE_CONTENT[page.path];
