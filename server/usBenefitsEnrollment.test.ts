@@ -62,8 +62,8 @@ describe("Benefits Plan review, enrollment and app access", () => {
     expect(html.indexOf('class="step-progress"')).toBeLessThan(html.indexOf('data-plan-card="family"'));
   });
 
-  it("lets both pricing cards sign in and enroll without the review detour", () => {
-    const html = page("/us/pricing");
+  it.each(["/us", "/us/pricing"])("lets both cards on %s sign in and enroll without a pricing or review detour", path => {
+    const html = page(path);
     const cards = html.match(/<article class="plan-card"[\s\S]*?<\/article>/g)!;
     for (const card of cards) {
       expect(card).toContain('href="https://subscription.dentasmart.ai/login" data-plan-link data-direct-enrollment>Sign in and Enroll');
@@ -71,6 +71,12 @@ describe("Benefits Plan review, enrollment and app access", () => {
       expect(card).not.toMatch(/>Choose (Individual|Family)</);
     }
     expect(html).not.toContain("Review Plan");
+  });
+
+  it.each(Object.keys(US_REDESIGN_PAGES))("uses Enroll Now in the shared %s header without changing plan-selection destination", path => {
+    const header = page(path).split("</header>")[0];
+    expect(header).toContain('href="/us/pricing/#benefit-membership">Enroll Now</a>');
+    expect(header).not.toMatch(/>Join now<|>Join Now</);
   });
 
   it.each(["/us", "/us/benefit-plan", "/us/how-it-works"])("synchronizes the illustrated journey on %s", path => {
