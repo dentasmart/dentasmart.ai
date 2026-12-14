@@ -19,7 +19,7 @@ const benefits = [
 ];
 
 function assertInclusions(html: string) {
-  for (const benefit of benefits) expect(html).toContain(benefit);
+  for (const benefit of benefits) expect(html.replace(/<[^>]*>/g, "")).toContain(benefit);
   expect(html).toContain("This is a discount plan, not insurance");
   expect(html).toContain("participation, fees and savings vary");
   expect(html).toContain('href="/us/find-a-dentist/"');
