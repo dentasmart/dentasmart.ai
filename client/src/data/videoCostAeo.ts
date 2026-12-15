@@ -1,9 +1,9 @@
 import type { AEOBlock } from "./aeoContent";
+import { quoteTreatmentPlanGuide } from "@shared/existingEstimateGuides";
 
 export const videoCostAeo: Record<string, AEOBlock> = {
   "how-to-read-dental-treatment-plan": {
-    inOneSentence:
-      "A dental treatment plan should connect each proposed service to a tooth or area, explain its purpose and urgency, and show the current cost and coverage assumptions in writing.",
+    inOneSentence: quoteTreatmentPlanGuide.introduction,
     whatToDoToday: [
       "Ask for an itemized copy showing the tooth or area, procedure code, description, and fee for each service.",
       "Mark which recommendations the dentist considers urgent, monitorable, or elective, and ask why.",

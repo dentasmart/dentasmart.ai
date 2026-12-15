@@ -22,6 +22,8 @@ const unregisterTsx = register();
 const { formatPageTitle } = await import(
   pathToFileURL(path.join(ROOT, "shared/pageTitle.ts")).href,
 );
+const { isTrackingRestrictedPath } = await import(pathToFileURL(path.join(ROOT, "shared/privacyRoutes.ts")).href);
+const { getTargetedCostGuide, renderTargetedCostGuideHtml, renderQuoteTreatmentPlanHtml } = await import(pathToFileURL(path.join(ROOT, "shared/existingEstimateGuides.ts")).href);
 unregisterTsx();
 
 // ─── Step 1: Extract staticMeta and escapeHtml from server/metaTags.ts ────────
@@ -163,8 +165,10 @@ for (const [routePath, meta] of Object.entries(staticMeta)) {
 
   const regionalPage = usPages[routePath.replace(/\/+$/, "")];
   const title = escapeHtml(regionalPage ? regionalPage.title : formatPageTitle(meta.title));
-  const description = escapeHtml(meta.description);
-  const canonical = `${BASE_URL}${routePath}`;
+  const description = escapeHtml(regionalPage ? regionalPage.description : meta.description);
+  const costGuide = routePath.startsWith("/dental-costs/") ? getTargetedCostGuide(routePath.split("/").pop()) : undefined;
+  const isQuoteGuide = routePath === "/guides/how-to-read-dental-treatment-plan";
+  const canonical = regionalPage ? regionalPage.canonical : `${BASE_URL}${routePath}${costGuide || isQuoteGuide ? "/" : ""}`;
 
   // Replace ALL occurrences using split/join
   let html = template;
@@ -177,6 +181,13 @@ for (const [routePath, meta] of Object.entries(staticMeta)) {
       .replace('<div id="root"></div>', `<div id="root"><div class="ds-us-redesign">${regionalPage.html}</div></div>`);
     html = html.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*("[^>]*>)/g, `$1${escapeHtml(regionalPage.ogImage)}$2`);
   }
+
+  if (costGuide || isQuoteGuide) {
+    const content = costGuide ? renderTargetedCostGuideHtml(costGuide) : renderQuoteTreatmentPlanHtml();
+    html = html.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
+  }
+
+  if (isTrackingRestrictedPath(routePath)) html = html.replace('</head>', '<meta name="referrer" content="no-referrer" /></head>');
 
   // Determine output path
   let outputPath;

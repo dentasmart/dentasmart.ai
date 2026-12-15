@@ -878,6 +878,14 @@
     },
     {
       "path": "/vs/dentistry-one"
+    },
+    {
+      "path": "/us/resources",
+      "title": "Dental Decision Resources"
+    },
+    {
+      "path": "/us/treatment-plan-review",
+      "title": "Treatment Plan Review"
     }
   ]
 }

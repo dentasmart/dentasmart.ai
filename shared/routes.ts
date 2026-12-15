@@ -294,6 +294,8 @@ const staticOnlyRoutes: RouteEntry[] = [
   { path: "/us/partners/brokers-consultants", label: "Dental benefit partnerships for brokers", type: "Single Page" },
   { path: "/us/partners/dentists-dsos", label: "Dental Clinic & DSO Partnerships", type: "Single Page" },
   { path: "/us/compare-dental-costs", label: "Dental Cost Comparison Calculator", type: "Single Page" },
+  { path: "/us/resources", label: "U.S. Dental Decision Resources", type: "Single Page" },
+  { path: "/us/treatment-plan-review", label: "U.S. Treatment Plan Review", type: "Single Page" },
   { path: "/us/partners/businesses-organizations/employers", label: "Employee Dental Benefits for Employers and Businesses", type: "Single Page", inSitemap: false },
   { path: "/us/partners/businesses-organizations/self-funded-employers", label: "Dental Benefit Pilots for Self-Funded Employers", type: "Single Page", inSitemap: false },
   { path: "/us/partners/businesses-organizations/associations", label: "Voluntary Dental Member Benefits for Associations", type: "Single Page", inSitemap: false },

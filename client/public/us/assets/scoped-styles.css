@@ -1228,3 +1228,48 @@ body.ds-us-active { margin: 0; background: white; }
 @media (min-width: 761px) and (max-height: 820px) {
   .ds-us-redesign .hero-check { margin-top: .4rem; font-size: .88rem; line-height: 1.35; }
 }
+
+/* Patient decision resources reuse the current U.S. brand and shell. */
+.ds-us-redesign .resource-breadcrumb { display:flex; flex-wrap:wrap; gap:.6rem; padding-block:1rem; font-size:.875rem; }
+.ds-us-redesign .resource-hero-image { margin:0; justify-self:center; max-width:17rem; }
+.ds-us-redesign .resource-hero-image img { display:block; width:100%; height:auto; max-height:30rem; object-fit:contain; }
+.ds-us-redesign .resource-hero-image figcaption, .ds-us-redesign .resource-step-grid figcaption { margin-top:.5rem; font-size:.8rem; line-height:1.5; color:#444; }
+.ds-us-redesign .resource-hub-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.5rem; }
+.ds-us-redesign .resource-hub-grid .resource-card { display:flex; flex-direction:column; align-items:flex-start; gap:.75rem; }
+.ds-us-redesign .resource-hub-grid .resource-card h3 { font-size:1.25rem; line-height:1.4; }
+.ds-us-redesign .resource-hub-grid .resource-card p { font-size:1rem; line-height:1.65; margin:0; }
+.ds-us-redesign .resource-hub-grid .resource-card > a { margin-top:auto; }
+.ds-us-redesign .resource-step-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; margin:1.5rem 0 0; list-style:none; padding:0; }
+.ds-us-redesign .resource-step-grid > li { border:1px solid var(--line); border-radius:.8rem; padding:1.25rem; min-width:0; }
+.ds-us-redesign .resource-step-number { display:flex; align-items:center; justify-content:center; width:2.25rem; height:2.25rem; border-radius:50%; background:#087781; color:#fff; font-weight:700; margin-bottom:.75rem; }
+.ds-us-redesign .resource-step-grid h3 { font-size:1.15rem; line-height:1.4; }
+.ds-us-redesign .resource-step-grid p { margin-top:.6rem; font-size:.95rem; line-height:1.65; }
+.ds-us-redesign .resource-step-grid figure { margin:1rem auto 0; max-width:16rem; }
+.ds-us-redesign .resource-step-grid img { width:100%; height:auto; max-height:28rem; object-fit:contain; display:block; }
+.ds-us-redesign .resource-detail p, .ds-us-redesign .resource-decision p, .ds-us-redesign .resource-answer p { max-width:65rem; }
+.ds-us-redesign .resource-checklist { padding-left:1.5rem; margin-top:1rem; }
+.ds-us-redesign .resource-checklist li { margin-block:.6rem; line-height:1.65; }
+.ds-us-redesign .resource-table-wrap { overflow-x:auto; margin-block:1rem; }
+.ds-us-redesign .resource-table-wrap table { width:100%; border-collapse:collapse; text-align:left; }
+.ds-us-redesign .resource-table-wrap caption { text-align:left; font-size:.875rem; padding-bottom:.75rem; }
+.ds-us-redesign .resource-table-wrap th, .ds-us-redesign .resource-table-wrap td { padding:1rem; border:1px solid var(--line); vertical-align:top; line-height:1.6; }
+.ds-us-redesign .resource-table-wrap thead { background:#edf9f8; }
+.ds-us-redesign .resource-answer { margin-top:1.25rem; padding-block:1rem; border-bottom:1px solid var(--line); }
+.ds-us-redesign .resource-answer h3 { font-size:1.2rem; line-height:1.4; }
+.ds-us-redesign .resource-answer p { margin-top:.5rem; line-height:1.65; }
+.ds-us-redesign .resource-notice { max-width:var(--measure); margin:1rem auto; padding:1rem 1.25rem; border-left:4px solid #087781; background:#edf9f8; font-size:.95rem; line-height:1.65; }
+.ds-us-redesign .resource-inline { padding-block:1.5rem; }
+.ds-us-redesign .resource-inline h2 { font-size:1.5rem; }
+.ds-us-redesign .resource-support { border-top:1px solid var(--line); }
+.ds-us-redesign .resource-sources li { margin-block:.65rem; }
+.ds-us-redesign .resource-detail h2, .ds-us-redesign .resource-decision h2, .ds-us-redesign .resource-process h2, .ds-us-redesign .resource-membership h2 { font-size:clamp(1.5rem,3vw,2.3rem); }
+@media(max-width:760px) {
+  .ds-us-redesign .resource-hub-grid, .ds-us-redesign .resource-step-grid { grid-template-columns:1fr; }
+  .ds-us-redesign .resource-hero-image { max-width:15rem; }
+  .ds-us-redesign .resource-table-wrap th, .ds-us-redesign .resource-table-wrap td { padding:.7rem; min-width:8rem; font-size:.9rem; }
+  .ds-us-redesign .resource-notice { margin-inline:1rem; }
+}
+
+.ds-us-redesign .resource-navigator-disclosure { margin-top:1rem; border:1px solid var(--line); border-radius:.6rem; padding:.8rem 1rem; background:#fff; }
+.ds-us-redesign .resource-navigator-disclosure > summary { cursor:pointer; color:#087781; font-weight:600; min-height:1.5rem; }
+.ds-us-redesign .resource-navigator-disclosure .ds-resource-navigator { margin-block:1rem 0; }

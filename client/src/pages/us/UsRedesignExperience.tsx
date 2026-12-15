@@ -7,7 +7,9 @@ import SEO from "@/components/SEO";
 import { openConsentPreferences, trackAppDownload } from "@/lib/analytics";
 import { initializeRedesign } from "./redesignRuntime.js";
 import { installAgeControls } from "./calculatorAgeControls";
+import { installResourceNavigator } from "./resourceNavigator";
 import "./us-redesign.css";
+import "./resource-navigator.css";
 
 export default function UsRedesignExperience() {
   const [location] = useLocation();
@@ -26,6 +28,7 @@ export default function UsRedesignExperience() {
     document.body.classList.add("ds-us-active");
     const disposeAges = installAgeControls(element);
     const dispose = initializeRedesign(element);
+    const disposeNavigator = installResourceNavigator(element);
     const trackStore = (event: MouseEvent) => {
       const link = (event.target as Element)?.closest("a");
       if (link?.href.startsWith("https://apps.apple.com/")) trackAppDownload("ios", "download_section");
@@ -35,6 +38,7 @@ export default function UsRedesignExperience() {
     return () => {
       dispose();
       disposeAges();
+      disposeNavigator();
       element.removeEventListener("click", trackStore);
       document.body.classList.remove("ds-us-active");
     };

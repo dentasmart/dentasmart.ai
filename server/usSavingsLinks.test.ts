@@ -9,6 +9,8 @@ const expected = {
   "/us/find-a-dentist": 1,
   "/us/join": 1,
   "/us/pricing": 4,
+  "/us/resources": 1,
+  "/us/treatment-plan-review": 1,
 };
 const plainText = (html: string) => html.replace(/<[^>]*>/g, "");
 
@@ -27,14 +29,14 @@ describe("Benefits savings links to Pricing sample fees", () => {
     }
   });
 
-  it("covers all 12 active mentions without unlinked savings on other pages", () => {
+  it("covers all 14 active mentions without unlinked savings on other pages", () => {
     let total = 0;
     for (const [path, page] of Object.entries(US_REDESIGN_PAGES)) {
       const count = (plainText(page.html).match(/save 20%–50%/gi) ?? []).length;
       expect(count).toBe(expected[path as keyof typeof expected] ?? 0);
       total += count;
     }
-    expect(total).toBe(12);
+    expect(total).toBe(14);
   });
 
   it("targets the existing fee section and preserves its qualifications", () => {

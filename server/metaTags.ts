@@ -1,3 +1,4 @@
+import { isTrackingRestrictedPath } from "../shared/privacyRoutes";
 import { getUsRedesignPage } from "../shared/usRedesign";
 /**
  * Server-side meta tag injection for SEO crawlers.
@@ -73,6 +74,8 @@ function getUtilityNoindexMeta(cleanPath: string): MetaInfo | null {
 // Every page that has a unique <SEO> component in the React tree should
 // have a matching entry here so crawlers see the same meta in raw HTML.
 const staticMeta: Record<string, MetaInfo> = {
+  "/us/resources": {"title": "Dental treatment, costs and benefits resources | DentaSmart", "description": "Understand proposed dental work, compare written quotes, find uninsured care and explore DentaSmart Treatment Plan Review and Benefits Plans.", "canonical": "https://dentasmart.ai/us/resources/", "ogImage": "https://dentasmart.ai/us/assets/mouth-photo-analysis.webp"},
+  "/us/treatment-plan-review": {"title": "Dental Second Opinion Online | Treatment Plan Review | DentaSmart", "description": "Unsure about proposed dental work? Learn what an online treatment plan review can explain, what to submit, and which questions to ask your dentist.", "canonical": "https://dentasmart.ai/us/treatment-plan-review/", "ogImage": "https://dentasmart.ai/us/assets/review-estimate.webp"},
   "/": {
     title: "DentaSmart | Better Teeth. Lower Costs",
     description:
@@ -564,9 +567,8 @@ const staticMeta: Record<string, MetaInfo> = {
       "Compare dental discount plans, teaching clinics, community health centers, payment plans, and tax-advantaged accounts.",
   },
   "/guides/how-to-read-dental-treatment-plan": {
-    title: "How to Read a Dental Treatment Plan | DentaSmart",
-    description:
-      "Learn how to check dental procedure codes, tooth numbers, treatment phases, alternatives, insurance estimates, and expected costs before care.",
+    title: "How to Read a Dental Treatment Plan and Compare Quotes | DentaSmart",
+    description: "Dental estimate too expensive? Compare itemized quotes, included services, insurance assumptions and membership fees before choosing your next step.",
   },
   "/guides/dental-insurance-annual-maximum": {
     title: "Dental Insurance Annual Maximum Explained | DentaSmart",
@@ -656,14 +658,12 @@ const staticMeta: Record<string, MetaInfo> = {
       "Find out how much common dental procedures cost, from cleanings to implants. Compare prices with and without insurance.",
   },
   "/dental-costs/root-canal-cost": {
-    title: "Root Canal Cost | DentaSmart",
-    description:
-      "How much does a root canal cost? Compare average prices by tooth type, with and without insurance, and learn how to save.",
+    title: "Root Canal Cost Without Insurance | DentaSmart",
+    description: "Understand a root canal estimate without insurance. Check the crown, ask why treatment is recommended, and explore lower-cost care options.",
   },
   "/dental-costs/dental-implant-cost": {
-    title: "Dental Implant Cost | Full Price Breakdown & Financing",
-    description:
-      "How much do dental implants cost? Get a full price breakdown including the implant, abutment, and crown, plus financing options.",
+    title: "Dental Implant Cost Without Insurance: Compare Options",
+    description: "Compare implants, bridges and dentures without insurance. Learn what an itemized estimate should include and where to ask about lower-cost dental care.",
   },
   "/dental-costs/braces-cost": {
     title: "Braces Cost | Average Prices for Metal, Ceramic & Invisalign",
@@ -686,9 +686,8 @@ const staticMeta: Record<string, MetaInfo> = {
       "How much does teeth whitening cost? Compare professional in-office whitening with at-home kits and strips.",
   },
   "/dental-costs/dental-crown-cost": {
-    title: "Dental Crown Cost | Average Prices by Material & Type",
-    description:
-      "How much does a dental crown cost? Compare prices for porcelain, metal, and zirconia crowns with and without insurance.",
+    title: "Dental Crown Cost Without Insurance | DentaSmart",
+    description: "Understand what affects a crown's self-pay cost, what a written estimate should include, and which questions to ask about a crown, filling or onlay.",
   },
   "/dental-costs/tooth-extraction-cost": {
     title: "Tooth Extraction Cost | Simple vs Surgical Prices",
@@ -701,9 +700,8 @@ const staticMeta: Record<string, MetaInfo> = {
       "How much does a dental cleaning cost? Compare regular cleaning and deep cleaning prices with and without insurance.",
   },
   "/dental-costs/dentures-cost": {
-    title: "Dentures Cost | Full & Partial Denture Price Guide",
-    description:
-      "How much do dentures cost? Compare full and partial denture prices, insurance coverage, and affordable alternatives.",
+    title: "Dentures Cost Without Insurance | DentaSmart",
+    description: "Compare written denture estimates without insurance. Check the replacement design, included visits and related services, and ask about lower-cost care.",
   },
 
   // ─── Treatment pages ───────────────────────────────────────────────
@@ -1232,6 +1230,9 @@ export async function resolveMetaTags(urlPath: string): Promise<MetaInfo | null>
  * regex-based replacement that handles both /> and > tag endings.
  */
 export function injectMetaTags(html: string, meta: MetaInfo): string {
+  if (meta.canonical && isTrackingRestrictedPath(new URL(meta.canonical).pathname)) {
+    html = html.replace("</head>", '<meta name="referrer" content="no-referrer" /></head>');
+  }
   const regionalPage = meta.canonical?.startsWith(`${BASE_URL}/us`)
     ? getUsRedesignPage(meta.canonical.slice(BASE_URL.length)) : undefined;
   const title = escapeHtml(regionalPage ? meta.title : formatPageTitle(meta.title));

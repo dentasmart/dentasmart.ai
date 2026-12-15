@@ -44,8 +44,10 @@
       <script async src="/_ov/o.js" data-key="og_pk_u3GLuyr2Hwb_iSKYjq8q4w" data-endpoint="/_ov" data-consent="pending" data-dentasmart-active-origami></script>
     </template>
     <script>
-      // Do not load a visitor SDK into the local-only benefits calculator.
-      if (!/^\/us(?:\/|$)/.test(window.location.pathname)) {
+      // Keep the existing U.S. exclusion and the exact sensitive quote and cost guides SDK-free.
+      if (!/^\/us(?:\/|$)/.test(window.location.pathname)
+          && !/^\/guides\/how-to-read-dental-treatment-plan\/?$/.test(window.location.pathname.split(/[?#]/, 1)[0])
+          && !/^\/dental-costs\/(?:dental-crown-cost|root-canal-cost|dental-implant-cost|dentures-cost)\/?$/.test(window.location.pathname)) {
         window.origami = window.origami || function () { (origami.q = origami.q || []).push(arguments) };
         var template = document.getElementById("dentasmart-visitor-script");
         var source = template.content.querySelector("script");

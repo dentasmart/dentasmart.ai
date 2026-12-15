@@ -21,6 +21,7 @@ import { oralHealthHubResourceGroups } from "../shared/oralHealthHub";
 import { app, brand } from "../shared/facts";
 import { US_PAGE_CONTENT, US_DOWNLOAD_DETAILS } from "../shared/usPageContent";
 import { isUsCustomerPath, US_CUSTOMER_GROUPS, US_PARTNER_GROUPS } from "../shared/usPartnerPages";
+import { getTargetedCostGuide, renderTargetedCostGuideHtml, renderQuoteTreatmentPlanHtml } from "../shared/existingEstimateGuides";
 import {
   getUsPage,
   isUsBenefitsPath,
@@ -287,6 +288,8 @@ function generateSymptomContent(slug: string): string {
 }
 
 function generateCostContent(slug: string): string {
+  const targetedGuide = getTargetedCostGuide(slug);
+  if (targetedGuide) return renderTargetedCostGuideHtml(targetedGuide);
   const readableSlug = slug.replace(/-cost$/, '').replace(/-/g, ' ');
   const title = readableSlug.replace(/\b\w/g, c => c.toUpperCase());
   return `
@@ -352,6 +355,7 @@ function generateComparisonContent(slug: string): string {
 }
 
 function generateGuideContent(slug: string): string {
+  if (slug === "how-to-read-dental-treatment-plan") return renderQuoteTreatmentPlanHtml();
   const readableSlug = slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   return `
 <article>

@@ -1,3 +1,4 @@
+import { installPrivateResourceNavigation } from "./lib/privateResourceNavigation";
 import { trpc } from "@/lib/trpc";
 import { UNAUTHED_ERR_MSG } from '@shared/const';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -8,6 +9,8 @@ import superjson from "superjson";
 import App from "./App";
 import { getLoginUrl } from "./const";
 import "./index.css";
+
+installPrivateResourceNavigation();
 
 const queryClient = new QueryClient();
 

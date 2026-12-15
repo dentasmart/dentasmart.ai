@@ -10,7 +10,7 @@ import {
   isCanonicalAnalyticsEvent,
   normalizeAnalyticsPath,
 } from "@shared/analyticsContract";
-import { isDentalCalculatorPath, isEmailUnsubscribePath } from "@shared/privacyRoutes";
+import { isDentalCalculatorPath, isEmailUnsubscribePath, isPrivateResourcePath } from "@shared/privacyRoutes";
 import { createPageviewDeliveryState } from "@shared/pageviewState";
 import {
   type ConsentPreferences,
@@ -60,6 +60,7 @@ const pageviewDelivery = createPageviewDeliveryState();
 let ga4Configured = false;
 let metaConfigured = false;
 let umamiConfigured = false;
+let consentTrackerLoaded = false;
 let sessionId: string | null = null;
 let pendingUmamiPageviews: string[] = [];
 
@@ -83,7 +84,12 @@ const legacyEventMap: Partial<Record<AnalyticsEvent, AnalyticsEvent>> = {
 };
 
 export function shouldDisableAnalyticsForPath(path: string): boolean {
-  return isEmailUnsubscribePath(path) || isDentalCalculatorPath(path);
+  return isEmailUnsubscribePath(path) || isDentalCalculatorPath(path) || isPrivateResourcePath(path);
+}
+
+/** Revoking consent removes script tags, not listeners installed in this document. */
+export function hasLoadedConsentTrackers(): boolean {
+  return consentTrackerLoaded;
 }
 
 function getEnv(name: string): string | null {
@@ -122,6 +128,7 @@ function addExternalScript(src: string, attributes: Record<string, string> = {},
   script.setAttribute(TRACKER_ATTRIBUTE, "true");
   Object.entries(attributes).forEach(([key, value]) => script.setAttribute(key, value));
   if (onLoad) script.addEventListener("load", onLoad, { once: true });
+  consentTrackerLoaded = true;
   document.head.appendChild(script);
 }
 
@@ -258,7 +265,7 @@ function captureCampaign(): CampaignContext | undefined {
 }
 
 function persistMarketingClickIds(): void {
-  if (!hasMarketingConsent() || typeof window === "undefined") return;
+  if (!hasMarketingConsent() || !canTrackCurrentPath()) return;
   const params = new URLSearchParams(window.location.search);
   const values = ["gclid", "fbclid"].reduce<Record<string, string>>((result, key) => {
     const value = safeCampaignValue(params.get(key));
@@ -287,7 +294,7 @@ function canonicalEvent(event: AnalyticsEvent): Extract<AnalyticsEvent, "page_vi
 }
 
 function sendFirstParty(payload: AnalyticsEventEnvelope): void {
-  if (!hasAnalyticsConsent() || typeof window === "undefined") return;
+  if (!hasAnalyticsConsent() || !canTrackCurrentPath() || shouldDisableAnalyticsForPath(payload.page_path)) return;
   fetch("/api/trpc/analytics.trackEvent", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -310,7 +317,7 @@ function externalPayload(payload: AnalyticsEventEnvelope): Record<string, string
 
 function trackUmamiPageview(pagePath: string): void {
   const websiteId = getEnv("VITE_ANALYTICS_WEBSITE_ID");
-  if (!websiteId || typeof window === "undefined" || !hasAnalyticsConsent()) return;
+  if (!websiteId || !canTrackCurrentPath() || shouldDisableAnalyticsForPath(pagePath) || !hasAnalyticsConsent()) return;
   const send = () => {
     if (!window.umami?.track) return false;
     window.umami.track((properties: Record<string, unknown>) => ({
@@ -324,7 +331,7 @@ function trackUmamiPageview(pagePath: string): void {
 }
 
 function flushPendingUmamiPageviews(): void {
-  if (!hasAnalyticsConsent()) {
+  if (!hasAnalyticsConsent() || !canTrackCurrentPath()) {
     pendingUmamiPageviews = [];
     return;
   }
@@ -334,7 +341,7 @@ function flushPendingUmamiPageviews(): void {
 }
 
 function sendExternal(payload: AnalyticsEventEnvelope, channels: { analytics: boolean; marketing: boolean }): void {
-  if (typeof window === "undefined") return;
+  if (!canTrackCurrentPath() || shouldDisableAnalyticsForPath(payload.page_path)) return;
   if (channels.analytics) {
     if (payload.event_name === "page_view") {
       window.gtag?.("event", "page_view", { page_path: payload.page_path });
@@ -378,14 +385,16 @@ function emit(
 }
 
 export function beginRouteView(path: string): void {
+  if (!canTrackCurrentPath() || shouldDisableAnalyticsForPath(path)) return;
   trackPageView(path, pageviewDelivery.startRouteView());
 }
 
-export function trackPageView(path: string, routeViewId = pageviewDelivery.currentOrStartRouteView()): void {
+export function trackPageView(path: string, routeViewId?: number): void {
   const normalized = normalizeAnalyticsPath(path);
-  if (!normalized || shouldDisableAnalyticsForPath(normalized) || (!hasAnalyticsConsent() && !hasMarketingConsent())) return;
-  const analytics = hasAnalyticsConsent() && pageviewDelivery.claim(routeViewId, "analytics");
-  const marketing = hasMarketingConsent() && pageviewDelivery.claim(routeViewId, "marketing");
+  if (!normalized || !canTrackCurrentPath() || shouldDisableAnalyticsForPath(normalized) || (!hasAnalyticsConsent() && !hasMarketingConsent())) return;
+  const viewId = routeViewId ?? pageviewDelivery.currentOrStartRouteView();
+  const analytics = hasAnalyticsConsent() && pageviewDelivery.claim(viewId, "analytics");
+  const marketing = hasMarketingConsent() && pageviewDelivery.claim(viewId, "marketing");
   if (!analytics && !marketing) return;
   emit("page_view", { page_path: normalized, route_family: getRouteFamily(normalized) }, { analytics, marketing });
 }

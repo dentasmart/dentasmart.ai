@@ -1,3 +1,4 @@
+import ResourceReviewSteps from "@/components/ResourceReviewSteps";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ExternalSources from "@/components/ExternalSources";
@@ -9,6 +10,14 @@ import { motion } from "framer-motion";
 import { ArrowRight, DollarSign, AlertTriangle, CheckCircle, Clock, TrendingDown, Smartphone } from "lucide-react";
 import { Link } from "wouter";
 import type { ContentGovernance } from "@shared/contentGovernance";
+import {
+  type EstimateGuideData,
+  ESTIMATE_COMPARISON_TEXT,
+  ESTIMATE_RESOURCE_LINKS,
+  ESTIMATE_URGENT_SAFETY,
+  TREATMENT_REVIEW_BOUNDARY,
+  BENEFITS_ESTIMATE_BOUNDARY,
+} from "@shared/existingEstimateGuides";
 
 /* ─── Types ─────────────────────────────────────────────── */
 export interface CostRange {
@@ -67,7 +76,14 @@ const fadeUp = {
   transition: { duration: 0.6 },
 };
 
-export default function CostPageTemplate({ data }: { data: CostPageData }) {
+type CostPageTemplateProps = { data: CostPageData; estimateGuide?: never } | { estimateGuide: EstimateGuideData; data?: never };
+
+export default function CostPageTemplate(props: CostPageTemplateProps) {
+  if (props.estimateGuide) return <EstimateCostPage data={props.estimateGuide} />;
+  return <LegacyCostPage data={props.data!} />;
+}
+
+function LegacyCostPage({ data }: { data: CostPageData }) {
   const canonicalUrl = `https://dentasmart.ai/dental-costs/${data.slug}`;
 
   const faqJsonLd = {
@@ -477,6 +493,131 @@ export default function CostPageTemplate({ data }: { data: CostPageData }) {
         </div>
       </section>
 
+      <Footer />
+    </div>
+  );
+}
+
+/** Used only by the four refreshed existing owners; legacy cost pages are unchanged. */
+function EstimateCostPage({ data }: { data: EstimateGuideData }) {
+  const canonical = `https://dentasmart.ai/dental-costs/${data.slug}/`;
+  return (
+    <div className="min-h-screen flex flex-col bg-background font-sans text-black selection:bg-primary/20">
+      <SEO title={data.metaTitle} description={data.metaDescription} canonical={canonical}
+        keywords={[data.primaryQuery, ...data.secondaryQueries].join(", ")}
+        jsonLd={[{
+          "@context": "https://schema.org", "@type": "WebPage",
+          name: data.metaTitle, description: data.metaDescription, url: canonical,
+          citation: data.sources.map(source => source.url), inLanguage: "en-US",
+        }]} />
+      <Navigation />
+      <main>
+        <section className="relative overflow-hidden bg-gradient-to-br from-white via-accent/5 to-primary/5">
+          <div className="container px-4 mx-auto max-w-6xl pt-40 pb-12 md:pt-36 md:pb-14">
+            <motion.div {...fadeUp}>
+              <div className="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full text-primary text-sm font-medium mb-6">
+                <DollarSign className="w-4 h-4" /> Self-pay estimate guide
+              </div>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-normal tracking-tight mb-6 leading-[1.1] max-w-4xl">
+                {data.heroTitle} <span className="italic text-primary">{data.heroHighlight}</span>
+              </h1>
+              <QuickAnswerBlock question={data.primaryQuery} answer={data.answer} />
+              <p className="text-lg text-stone-600 font-light leading-relaxed max-w-3xl mt-6">{data.empathy}</p>
+              <a href="#estimate-comparison" className="inline-flex items-center gap-2 text-action font-medium mt-6 hover:underline">
+                Compare your written estimates <ArrowRight className="w-4 h-4" />
+              </a>
+            </motion.div>
+          </div>
+        </section>
+        <section className="py-6 bg-amber-50 border-y border-amber-100" aria-label="When to seek urgent care">
+          <div className="container px-4 mx-auto max-w-4xl flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-amber-700 mt-1 flex-shrink-0" />
+            <p className="text-stone-700 leading-relaxed">{ESTIMATE_URGENT_SAFETY}</p>
+          </div>
+        </section>
+        <section id="estimate-comparison" className="py-10 bg-stone-50">
+          <div className="container px-4 mx-auto max-w-6xl">
+            <h2 className="text-3xl md:text-4xl font-normal mb-4">Compare your written estimates</h2>
+            <p className="text-stone-600 font-light leading-relaxed mb-6 max-w-4xl">{ESTIMATE_COMPARISON_TEXT}</p>
+            <div className="overflow-x-auto rounded-2xl border border-stone-200">
+              <table className="w-full bg-white min-w-[480px]">
+                <caption className="text-left p-4 text-sm text-stone-600 bg-white">Check what each estimate includes; enter your own quoted amounts in the calculator.</caption>
+                <thead><tr className="bg-stone-900 text-white">
+                  <th scope="col" className="text-left py-3 px-4 font-medium">Service or part of care</th>
+                  <th scope="col" className="text-left py-3 px-4 font-medium">What to confirm in each estimate</th>
+                </tr></thead>
+                <tbody>{data.comparisonRows.map(row => (
+                  <tr key={row.service} className="border-t border-stone-100">
+                    <th scope="row" className="text-left p-4 font-medium">{row.service}</th>
+                    <td className="p-4 text-stone-600 font-light">{row.check}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+            <h3 className="text-xl font-medium mt-8 mb-4">Comparison checklist</h3>
+            <ul className="space-y-3">{data.checklist.map(item => (
+              <li key={item} className="flex items-start gap-3 text-stone-700">
+                <CheckCircle className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" /><span>{item}</span>
+              </li>
+            ))}</ul>
+            <Link href="/us/compare-dental-costs/" className="inline-flex items-center gap-2 text-action font-medium mt-6 hover:underline">
+              Use your estimates in the cost calculator <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </section>
+        {data.sections.map(section => (
+          <section key={section.heading} className="py-8 bg-white border-b border-stone-100">
+            <div className="container px-4 mx-auto max-w-4xl">
+              <h2 className="text-2xl md:text-3xl font-normal mb-4">{section.heading}</h2>
+              <p className="text-stone-600 font-light leading-relaxed text-base md:text-lg">{section.text}</p>
+            </div>
+          </section>
+        ))}
+        <section className="py-10 bg-stone-50">
+          <div className="container px-4 mx-auto max-w-4xl">
+            <h2 className="text-2xl md:text-3xl font-normal mb-4">Prepare for Treatment Plan Review</h2>
+            <p className="text-stone-600 font-light leading-relaxed mb-4">{TREATMENT_REVIEW_BOUNDARY}</p>
+            <p className="text-stone-600 font-light leading-relaxed">{BENEFITS_ESTIMATE_BOUNDARY}</p>
+          </div>
+        </section>
+        <ResourceReviewSteps />
+        <section className="py-10 bg-white">
+          <div className="container px-4 mx-auto max-w-4xl">
+            <h2 className="text-2xl md:text-3xl font-normal mb-6">Frequently asked questions about {data.procedureName.toLowerCase()} costs</h2>
+            <div className="space-y-4">{data.faqs.map(faq => (
+              <details key={faq.question} className="group bg-stone-50 rounded-xl border border-stone-100">
+                <summary className="flex items-start justify-between p-5 cursor-pointer list-none">
+                  <h3 className="font-medium pr-4">{faq.question}</h3><span className="text-primary text-xl group-open:rotate-45">+</span>
+                </summary>
+                <p className="px-5 pb-5 text-stone-600 font-light leading-relaxed">{faq.answer}</p>
+              </details>
+            ))}</div>
+            <ExternalSources governedSources={data.sources} route={`/dental-costs/${data.slug}/`} />
+          </div>
+        </section>
+        <section className="py-8 bg-stone-50">
+          <div className="container px-4 mx-auto max-w-6xl">
+            <h2 className="text-2xl font-medium mb-5">Related dental resources</h2>
+            <nav aria-label="Related dental resources" className="flex flex-wrap gap-3">
+              {[...data.relatedLinks, ...ESTIMATE_RESOURCE_LINKS].map(link => (
+                <Link key={link.href} href={link.href} className="inline-flex items-center gap-2 bg-white px-4 py-3 rounded-xl border border-stone-200 text-action hover:border-primary/40">
+                  {link.title} <ArrowRight className="w-4 h-4" />
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </section>
+        <section className="py-10 bg-stone-900 text-white">
+          <div className="container px-4 mx-auto max-w-4xl text-center">
+            <h2 className="text-3xl md:text-4xl font-normal text-white mb-6">Review your options before treatment</h2>
+            <Link href="/us/treatment-plan-review/">
+              <Button size="lg" className="bg-primary text-white hover:bg-primary/90 rounded-full px-8 py-6 text-base font-medium cursor-pointer">
+                DentaSmart Review options <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
+          </div>
+        </section>
+      </main>
       <Footer />
     </div>
   );

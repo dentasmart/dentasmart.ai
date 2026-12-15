@@ -1,3 +1,4 @@
+import ResourceReviewSteps from "@/components/ResourceReviewSteps";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
@@ -16,6 +17,7 @@ import { breadcrumbSchema, howToSchema, faqPageSchema } from "@/lib/schema";
 import ContentGovernanceMeta from "@/components/ContentGovernanceMeta";
 import QuickAnswerBlock from "@/components/QuickAnswerBlock";
 import type { ContentGovernance } from "@shared/contentGovernance";
+import { ESTIMATE_COMPARISON_TEXT, ESTIMATE_URGENT_SAFETY, TREATMENT_REVIEW_BOUNDARY, quoteTreatmentPlanSources } from "@shared/existingEstimateGuides";
 
 function FAQItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false);
@@ -46,6 +48,7 @@ export default function GuidePage() {
   const guide = slug ? guidesData[slug] : null;
   const aeo = slug ? aeoGuides[slug] : null;
   const hasSourceNotes = Boolean(guide?.sources?.length);
+  const isQuoteGuide = slug === "how-to-read-dental-treatment-plan";
   const governance: ContentGovernance | undefined = guide ? {
     contentId: `guide:${guide.slug}`,
     contentVersion: guide.lastReviewed || "legacy",
@@ -92,7 +95,7 @@ export default function GuidePage() {
       <SEO
         title={guide.metaTitle}
         description={guide.metaDescription}
-        canonical={`https://dentasmart.ai/guides/${guide.slug}`}
+        canonical={`https://dentasmart.ai/guides/${guide.slug}${isQuoteGuide ? "/" : ""}`}
         keywords={[guide.primaryKeyword, ...guide.secondaryKeywords].join(", ")}
         jsonLd={[
           breadcrumbSchema([
@@ -106,7 +109,7 @@ export default function GuidePage() {
             steps: guide.steps.map(s => ({ title: s.title, description: s.content })),
             citations: guide.sources?.map((source) => source.url),
           }),
-          faqPageSchema(guide.faqs),
+          ...(isQuoteGuide ? [] : [faqPageSchema(guide.faqs)]),
         ]}
       />
       <Navigation />
@@ -139,7 +142,7 @@ export default function GuidePage() {
       </section>
 
       {/* In One Sentence - GEO citable micro-block */}
-      {aeo && (
+      {aeo && !isQuoteGuide && (
         <section className="py-4 bg-stone-50 border-b border-stone-200">
           <div className="container px-4 mx-auto max-w-3xl">
             <p className="text-stone-700 font-light leading-relaxed italic">
@@ -153,12 +156,20 @@ export default function GuidePage() {
       <section className="py-6 bg-primary/5 border-b border-primary/10">
         <div className="container px-4 mx-auto max-w-3xl">
           <QuickAnswerBlock
-            question={governance?.directAnswer?.question || `What is the key point of ${guide.title}?`}
+            question={isQuoteGuide ? "What should I do if my dental estimate is too expensive?" : governance?.directAnswer?.question || `What is the key point of ${guide.title}?`}
             answer={guide.introduction}
-            governance={governance?.directAnswer}
+            governance={isQuoteGuide ? undefined : governance?.directAnswer}
           />
         </div>
       </section>
+
+      {isQuoteGuide && (
+        <section className="py-6 bg-amber-50 border-b border-amber-100" aria-label="When to seek urgent care">
+          <div className="container px-4 mx-auto max-w-3xl">
+            <p className="text-stone-700 leading-relaxed">{ESTIMATE_URGENT_SAFETY}</p>
+          </div>
+        </section>
+      )}
 
       {aeo && hasSourceNotes && (
         <section className="py-8 bg-white border-b border-stone-100">
@@ -182,11 +193,11 @@ export default function GuidePage() {
       )}
 
       {/* Introduction */}
-      <section className="py-8 bg-white">
+      {!isQuoteGuide && <section className="py-8 bg-white">
         <div className="container px-4 mx-auto max-w-3xl">
           <p className="text-lg text-stone-700 font-light leading-relaxed">{guide.introduction}</p>
         </div>
-      </section>
+      </section>}
 
       {/* Steps */}
       <section className="py-8 bg-stone-50">
@@ -226,6 +237,8 @@ export default function GuidePage() {
           </div>
         </div>
       </section>
+
+      {isQuoteGuide && <ResourceReviewSteps />}
 
       {/* Common Mistakes */}
       <section className="py-8 bg-white">
@@ -269,7 +282,7 @@ export default function GuidePage() {
       )}
 
       {/* Mid-Content CTA */}
-      <section className="py-4 bg-white">
+      {!isQuoteGuide && <section className="py-4 bg-white">
         <div className="container px-4 mx-auto max-w-3xl">
           <MidContentCTA
             variant="interactive"
@@ -277,12 +290,12 @@ export default function GuidePage() {
           />
           <NextStepsBox forceContentType="guide" />
         </div>
-      </section>
+      </section>}
 
       {/* Key Takeaways */}
       <section className="py-8 bg-stone-50">
         <div className="container px-4 mx-auto max-w-3xl">
-          <h2 className="text-2xl font-medium text-black mb-6">Key Takeaways</h2>
+          <h2 className="text-2xl font-medium text-black mb-6">{isQuoteGuide ? "Comparison checklist" : "Key Takeaways"}</h2>
           <div className="space-y-3">
             {guide.keyTakeaways.map((takeaway, idx) => (
               <div key={idx} className="flex items-start gap-3">
@@ -291,6 +304,7 @@ export default function GuidePage() {
               </div>
             ))}
           </div>
+          {isQuoteGuide && <p className="text-stone-600 font-light leading-relaxed mt-6">{ESTIMATE_COMPARISON_TEXT}</p>}
         </div>
       </section>
 
@@ -300,10 +314,10 @@ export default function GuidePage() {
           <h2 className="text-2xl font-medium text-black mb-6">Frequently Asked Questions</h2>
           <div className="space-y-3">
             {guide.faqs.map((faq, idx) => (
-              <FAQItem key={idx} question={faq.question} answer={faq.answer} />
+              isQuoteGuide ? <details key={idx} className="border border-stone-200 rounded-xl p-5"><summary className="cursor-pointer font-medium">{faq.question}</summary><p className="mt-4 text-stone-700 leading-relaxed">{faq.answer}</p></details> : <FAQItem key={idx} question={faq.question} answer={faq.answer} />
             ))}
           </div>
-          <ExternalSources route={`/guides/${guide.slug}/`} />
+          {!isQuoteGuide && <ExternalSources route={`/guides/${guide.slug}/`} />}
         </div>
       </section>
 
@@ -374,9 +388,11 @@ export default function GuidePage() {
           <div className="container px-4 mx-auto max-w-3xl">
             <h2 className="text-2xl font-medium text-black mb-3">Sources and Further Reading</h2>
             <p className="text-stone-600 font-light leading-relaxed mb-6">
-              These references explain the billing, benefit, and financing terms used in this guide. Your dental plan documents and written agreements control your specific coverage and payment terms.
+              {isQuoteGuide
+                ? "These sources explain plan-cost comparison and pre-treatment estimates. Your own policy and eligibility at treatment govern your benefits. They do not determine which treatment your tooth needs."
+                : "These references explain the billing, benefit, and financing terms used in this guide. Your dental plan documents and written agreements control your specific coverage and payment terms."}
             </p>
-            <ul className="space-y-4">
+            {isQuoteGuide ? <ExternalSources governedSources={quoteTreatmentPlanSources} route="/guides/how-to-read-dental-treatment-plan/" /> : <ul className="space-y-4">
               {guide.sources.map((source) => (
                 <li key={source.url} className="rounded-xl border border-stone-200 p-5">
                   <a
@@ -391,7 +407,7 @@ export default function GuidePage() {
                   <p className="text-sm text-stone-600 font-light leading-relaxed mt-2">{source.note}</p>
                 </li>
               ))}
-            </ul>
+            </ul>}
           </div>
         </section>
       )}
@@ -403,26 +419,26 @@ export default function GuidePage() {
             {hasSourceNotes ? guide.ctaHeading : "Ready to take control of your oral health?"}
           </h2>
           <p className="text-action-foreground font-light mb-6">
-            {hasSourceNotes
+            {isQuoteGuide ? TREATMENT_REVIEW_BOUNDARY : hasSourceNotes
               ? "DentaSmart analyzes submitted mouth photos and supported X-rays and explains findings for assessed areas. Licensed dentists review and approve reports before delivery. Use the report to prepare questions; the app does not replace an in-person examination."
               : "Review submitted mouth-photo and supported X-ray findings, compare scores and reports for assessed areas, and keep your dental history together between visits. Licensed dentists review and approve reports before delivery."}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/instant-scan/">
+            <Link href={isQuoteGuide ? "/us/treatment-plan-review/" : "/instant-scan/"}>
               <Button size="lg" className="bg-white text-action hover:bg-white/90 rounded-full px-8 py-6 text-base font-medium cursor-pointer">
-                {hasSourceNotes ? "Review My Oral Health" : "Try Instant Scan"}
+                {isQuoteGuide ? "DentaSmart Review options" : hasSourceNotes ? "Review My Oral Health" : "Try Instant Scan"}
               </Button>
             </Link>
-            <Link href="/download/">
+            {!isQuoteGuide && <Link href="/download/">
               <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 rounded-full px-8 py-6 text-base font-medium cursor-pointer">
                 Download the App
               </Button>
-            </Link>
+            </Link>}
           </div>
         </div>
       </section>
 
-      <DownloadSection />
+      {!isQuoteGuide && <DownloadSection />}
       <Footer />
 
 

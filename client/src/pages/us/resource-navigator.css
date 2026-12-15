@@ -1,0 +1,80 @@
+.ds-us-redesign .ds-resource-navigator {
+  max-width: 48rem;
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--line, #d2d9d9);
+  border-radius: 1rem;
+  background: var(--pale, #f2fbfb);
+  color: var(--ink, #232020);
+  text-align: left;
+}
+.ds-us-redesign .ds-resource-navigator h2 { font-size: 1.5rem; }
+.ds-us-redesign .ds-resource-navigator h3 { margin-block: .75rem; font-size: 1.2rem; }
+.ds-us-redesign .ds-resource-navigator p { margin-top: .75rem; max-width: none; }
+.ds-us-redesign .ds-resource-navigator .ds-rn-note { font-size: .9rem; }
+.ds-us-redesign .ds-resource-navigator .ds-rn-status { font-weight: 700; color: var(--teal, #086d74); }
+.ds-us-redesign .ds-resource-navigator fieldset {
+  min-width: 0;
+  margin-block: 1rem;
+  padding: .75rem;
+  border: 1px solid var(--line, #d2d9d9);
+  border-radius: .5rem;
+}
+.ds-us-redesign .ds-resource-navigator legend { padding-inline: .25rem; font-weight: 700; }
+.ds-us-redesign .ds-resource-navigator .ds-rn-choice {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  padding-block: .5rem;
+  cursor: pointer;
+}
+.ds-us-redesign .ds-resource-navigator input[type="radio"] {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--teal, #086d74);
+}
+.ds-us-redesign .ds-resource-navigator .ds-rn-select-label { display: block; }
+.ds-us-redesign .ds-resource-navigator select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: .5rem;
+  padding: .5rem;
+  border: 1px solid var(--muted, #526366);
+  border-radius: .35rem;
+  background: #fff;
+  color: var(--ink, #232020);
+  font: inherit;
+}
+.ds-us-redesign .ds-resource-navigator .ds-rn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+.ds-us-redesign .ds-resource-navigator button {
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 1px solid var(--teal, #086d74);
+  border-radius: .5rem;
+  background: #fff;
+  color: var(--teal, #086d74);
+  font: inherit;
+}
+.ds-us-redesign .ds-resource-navigator button:hover { background: var(--mint, #e5f7f8); }
+.ds-us-redesign .ds-resource-navigator .ds-rn-links { padding-left: 1.5rem; margin-block: .75rem; }
+.ds-us-redesign .ds-resource-navigator .ds-rn-links a {
+  display: inline-block;
+  padding-block: .5rem;
+  color: var(--teal, #086d74);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+.ds-us-redesign .ds-resource-navigator :focus {
+  outline: 3px solid var(--teal, #086d74);
+  outline-offset: 3px;
+}

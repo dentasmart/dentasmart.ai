@@ -10,8 +10,8 @@ import { injectMetaTags } from "./metaTags";
 const root = process.env.QA_ROOT || process.cwd();
 const source = (path: string) => readFileSync(resolve(root, path), "utf8");
 describe("supplied U.S. redesign integration", () => {
-  it("owns exactly 24 content routes and five permanent aliases", () => {
-    expect(Object.keys(US_REDESIGN_PAGES)).toHaveLength(24);
+  it("owns the 24 supplied routes plus two resources and five permanent aliases", () => {
+    expect(Object.keys(US_REDESIGN_PAGES)).toHaveLength(26);
     expect(Object.keys(US_REDESIGN_REDIRECTS)).toHaveLength(5);
     for (const path of Object.keys(US_REDESIGN_PAGES)) {
       expect(staticRoutes.some(route => route.path === path)).toBe(true);
