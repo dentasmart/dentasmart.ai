@@ -3,10 +3,27 @@ import { TRPCError } from "@trpc/server";
 import { router } from "./_core/trpc";
 import { adminProcedure } from "./adminAuth";
 import { getLeads, getLeadsStats, getAllLeadsForExport, deleteLeads } from "./leadsDb";
+import { listCalculatorSignups, exportConfirmedCalculatorSignups, reconcileCalculatorSignup, calculatorReconciliationInputSchema } from "./calculatorOptIn";
 
 const leadSourceEnum = z.enum(["quiz", "android-waitlist", "benefits-waitlist"]);
 
 export const leadsRouter = router({
+  calculatorList: adminProcedure
+    .input(z.object({
+      status: z.enum(["pending", "confirmed", "suppressed"]).optional(),
+      search: z.string().max(100).optional(),
+      page: z.number().int().min(1).max(10000).default(1),
+      limit: z.number().int().min(1).max(100).default(50),
+    }))
+    // Read via POST so admin email filters do not enter request URLs.
+    .mutation(({ input }) => listCalculatorSignups(input)),
+
+  calculatorExport: adminProcedure.query(() => exportConfirmedCalculatorSignups()),
+
+  calculatorReconcile: adminProcedure
+    .input(calculatorReconciliationInputSchema)
+    .mutation(({ input, ctx }) => reconcileCalculatorSignup(input, { actorAdminId: ctx.admin.adminId })),
+
   /**
    * Get paginated leads with filtering.
    */

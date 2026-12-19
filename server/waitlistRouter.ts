@@ -5,6 +5,7 @@ import { getDb } from "./db";
 import { androidWaitlist, benefitsWaitlist } from "../drizzle/schema";
 import { notifyOwner } from "./_core/notification";
 import { eq } from "drizzle-orm";
+import { isCalculatorConsentMessage } from "./calculatorOptIn";
 
 export const waitlistRouter = router({
   /**
@@ -65,7 +66,7 @@ export const waitlistRouter = router({
         name: z.string().min(1, "Name is required"),
         email: z.string().email("Valid email is required"),
         phone: z.string().optional(),
-        message: z.string().optional(),
+        message: z.string().refine(value => !isCalculatorConsentMessage(value.trim()), "Invalid message").optional(),
       }),
     )
     .mutation(async ({ input }) => {
@@ -85,7 +86,7 @@ export const waitlistRouter = router({
         .limit(1);
 
       if (existing.length > 0) {
-        return { success: true, alreadyExists: true };
+        return { success: true, alreadyExists: undefined as boolean | undefined };
       }
 
       // Save to database
@@ -106,6 +107,6 @@ export const waitlistRouter = router({
         console.warn("[Waitlist] Failed to notify owner");
       }
 
-      return { success: true, alreadyExists: false };
+      return { success: true, alreadyExists: undefined as boolean | undefined };
     }),
 });

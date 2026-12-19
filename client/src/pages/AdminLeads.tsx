@@ -54,6 +54,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import AdminLayout from "@/components/AdminLayout";
+import CalculatorSignups from "@/components/CalculatorSignups";
 
 type LeadSource = "quiz" | "android-waitlist" | "benefits-waitlist";
 
@@ -83,7 +84,7 @@ export default function AdminLeads() {
   // Stable query inputs
   const queryInput = useMemo(
     () => ({
-      source: source !== "all" ? (source as LeadSource) : undefined,
+      source: source !== "all" && source !== "calculator-opt-in" ? (source as LeadSource) : undefined,
       riskLevel: riskLevel !== "all" ? (riskLevel as "low" | "moderate" | "high") : undefined,
       search: search || undefined,
       page,
@@ -102,7 +103,7 @@ export default function AdminLeads() {
   );
 
   // Leads data
-  const { data, isLoading, refetch } = trpc.leads.list.useQuery(queryInput);
+  const { data, isLoading, refetch } = trpc.leads.list.useQuery(queryInput, { enabled: source !== "calculator-opt-in" });
 
   // Stats
   const { data: stats, refetch: refetchStats } = trpc.leads.stats.useQuery();
@@ -267,6 +268,8 @@ export default function AdminLeads() {
     }
   };
 
+  if (source === "calculator-opt-in") return <CalculatorSignups onBack={() => setSource("all")} />;
+
   return (
     <AdminLayout activeId="leads">
       {/* Title & Actions */}
@@ -384,6 +387,7 @@ export default function AdminLeads() {
             <SelectItem value="quiz">Symptom Quiz</SelectItem>
             <SelectItem value="android-waitlist">Android Waitlist</SelectItem>
             <SelectItem value="benefits-waitlist">Benefits Waitlist</SelectItem>
+            <SelectItem value="calculator-opt-in">US dental cost calculator</SelectItem>
           </SelectContent>
         </Select>
         <Select

@@ -8,8 +8,10 @@ import { openConsentPreferences, trackAppDownload } from "@/lib/analytics";
 import { initializeRedesign } from "./redesignRuntime.js";
 import { installAgeControls } from "./calculatorAgeControls";
 import { installResourceNavigator } from "./resourceNavigator";
+import { installCalculatorOptIn } from "./calculatorOptIn";
 import "./us-redesign.css";
 import "./resource-navigator.css";
+import "./calculator-opt-in.css";
 
 export default function UsRedesignExperience() {
   const [location] = useLocation();
@@ -29,6 +31,7 @@ export default function UsRedesignExperience() {
     const disposeAges = installAgeControls(element);
     const dispose = initializeRedesign(element);
     const disposeNavigator = installResourceNavigator(element);
+    const disposeOptIn = installCalculatorOptIn(element);
     const trackStore = (event: MouseEvent) => {
       const link = (event.target as Element)?.closest("a");
       if (link?.href.startsWith("https://apps.apple.com/")) trackAppDownload("ios", "download_section");
@@ -36,6 +39,7 @@ export default function UsRedesignExperience() {
     };
     element.addEventListener("click", trackStore);
     return () => {
+      disposeOptIn();
       dispose();
       disposeAges();
       disposeNavigator();

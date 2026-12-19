@@ -1,0 +1,40 @@
+.ds-us-redesign .ds-calculator-opt-in {
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--pale);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ds-us-redesign .ds-calculator-opt-in h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-offer { margin-top: .65rem; font-size: .94rem; line-height: 1.6; }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-fields { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: .9rem; margin-top: 1rem; }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-fields label { display: block; font-size: .925rem; font-weight: 700; min-width: 0; }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-fields :is(input, select) { display: block; width: 100%; min-width: 0; min-height: 44px; margin-top: .35rem; padding: .6rem .75rem; border: 1px solid #89a8a9; border-radius: .62rem; background-color: var(--white); color: var(--ink); font: 400 1rem/1.4 Poppins, system-ui, sans-serif; }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-fields select { padding-right: 2.2rem; }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-consent { display: flex; align-items: flex-start; gap: .65rem; margin-block: 1rem .6rem; font-size: .89rem; font-weight: 400; line-height: 1.6; }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-consent input { width: 1.2rem; height: 1.2rem; margin: .18rem 0 0; flex-shrink: 0; accent-color: var(--teal); }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-note { margin-top: .65rem; font-size: .875rem; line-height: 1.6; }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1rem; }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-actions button { min-height: 44px; }
+.ds-us-redesign .ds-calculator-opt-in button:disabled { opacity: .65; cursor: default; }
+.ds-us-redesign .ds-calculator-opt-in [aria-invalid="true"] { outline: 2px solid #904313; outline-offset: 2px; }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-error { margin-top: .8rem; color: #904313; font-size: .89rem; font-weight: 700; }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-status:not(:empty) { margin-top: .9rem; font-size: .9rem; line-height: 1.6; }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-checklist { margin-top: 1rem; }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-checklist ol { margin: .8rem 0 0; padding-left: 1.3rem; font-size: .94rem; line-height: 1.6; }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-checklist li + li { margin-top: .6rem; }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-confirmation { display: inline-flex; align-items: center; min-height: 44px; margin-top: .8rem; font-size: .94rem; }
+.ds-us-redesign .ds-calculator-opt-in :focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+.ds-us-redesign .ds-calculator-opt-in .ds-opt-in-honeypot { display: none; }
+
+@media (max-width: 600px) {
+  .ds-us-redesign .ds-calculator-opt-in .ds-opt-in-fields { grid-template-columns: minmax(0, 1fr); }
+  .ds-us-redesign .ds-calculator-opt-in .ds-opt-in-actions button { width: 100%; }
+}
+
+@media print {
+  .ds-us-redesign .ds-calculator-opt-in { display: none !important; }
+}

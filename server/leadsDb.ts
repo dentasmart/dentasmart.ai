@@ -1,6 +1,7 @@
 import { eq, desc, sql, and, like, gte, lte, or, inArray } from "drizzle-orm";
 import { getDb } from "./db";
 import { quizSubmissions, androidWaitlist, benefitsWaitlist } from "../drizzle/schema";
+import { isCalculatorConsentMessage } from "./calculatorOptIn";
 
 export type LeadSource = "quiz" | "android-waitlist" | "benefits-waitlist";
 export type LeadRiskLevel = "low" | "moderate" | "high" | null;
@@ -203,6 +204,11 @@ export async function getAllLeadsForExport(filter: Omit<LeadsFilter, "page" | "l
   const db = await getDb();
   if (!db) return [];
 
+  // Source/date/search filters must not hide consent for a case-equivalent
+  // historical identity in any legacy collection.
+  const calculatorRows = await db.select({ email: benefitsWaitlist.email, message: benefitsWaitlist.message }).from(benefitsWaitlist);
+  const calculatorEmails = new Set(calculatorRows.filter(row => isCalculatorConsentMessage(row.message)).map(row => row.email.trim().toLowerCase()));
+
   const includeQuiz = shouldIncludeSource(filter.source, "quiz", filter.riskLevel);
   const includeAndroid = shouldIncludeSource(filter.source, "android-waitlist", filter.riskLevel);
   const includeBenefits = shouldIncludeSource(filter.source, "benefits-waitlist", filter.riskLevel);
@@ -286,7 +292,9 @@ export async function getAllLeadsForExport(filter: Omit<LeadsFilter, "page" | "l
   }
 
   allLeads.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-  return allLeads;
+  // Calculator consent is available only through its confirmed-only export.
+  // Generic lead exports must never bypass confirmation or suppression.
+  return allLeads.filter(lead => !calculatorEmails.has(lead.email?.trim().toLowerCase() ?? ""));
 }
 
 /**
@@ -312,8 +320,14 @@ export async function deleteLeads(items: { source: LeadSource; id: number }[]): 
     deleted += (result as any)[0]?.affectedRows || androidIds.length;
   }
   if (benefitsIds.length > 0) {
-    const result = await db.delete(benefitsWaitlist).where(inArray(benefitsWaitlist.id, benefitsIds));
-    deleted += (result as any)[0]?.affectedRows || benefitsIds.length;
+    const rows = await db.select().from(benefitsWaitlist).where(inArray(benefitsWaitlist.id, benefitsIds));
+    // Keep consent and suppression history; legacy bulk deletion is not a
+    // consent-withdrawal or privacy-erasure implementation.
+    const deletable = rows.filter(row => !isCalculatorConsentMessage(row.message)).map(row => row.id);
+    if (deletable.length) {
+      const result = await db.delete(benefitsWaitlist).where(inArray(benefitsWaitlist.id, deletable));
+      deleted += (result as any)[0]?.affectedRows || deletable.length;
+    }
   }
 
   return deleted;

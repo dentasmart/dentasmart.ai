@@ -18,6 +18,7 @@ import { isKnownRoute } from "../knownRoutes";
 import { upsertNotFoundHit } from "../notFoundDb";
 import { getAppDownloadRedirectTarget } from "../appRedirect";
 import { registerUsRegionEndpoint } from "../usRegion";
+import { calculatorOptInHandler } from "../calculatorOptIn";
 
 export interface NotFoundMiddlewareDependencies {
   isKnownRoute?: typeof isKnownRoute;
@@ -88,6 +89,19 @@ async function startServer() {
   // Keep Origami event payloads opaque while forwarding the browser's raw body.
   // This route must precede body parsers and only exposes three fixed paths.
   registerOrigamiVisitorsProxy(app);
+  // This form accepts contact consent only, never calculator or health data.
+  app.post("/api/calculator-opt-in", (_req: express.Request, res: express.Response, next: express.NextFunction) => {
+    res.setHeader("Cache-Control", "no-store");
+    next();
+  }, express.json({ limit: "2kb" }), calculatorOptInHandler,
+  (_error: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+    res.status(400).json({ success: false, message: "Please use the calculator signup form with valid contact details." });
+  });
+  app.all("/api/calculator-opt-in", (_req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("Allow", "POST");
+    res.status(405).json({ success: false, message: "Use the calculator signup form." });
+  });
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
