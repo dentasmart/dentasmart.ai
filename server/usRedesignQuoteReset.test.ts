@@ -2,6 +2,7 @@ import vm from "node:vm";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { getBenefitsCheckoutLink } from "../shared/checkoutLinks";
 
 const runtime = readFileSync(resolve(process.env.QA_ROOT || process.cwd(), "client/src/pages/us/redesignRuntime.js"), "utf8");
 function section(start: string, end: string) {
@@ -43,6 +44,7 @@ function quoteHarness(pending = false) {
     geography: () => record("geography"), load: () => record("load"), update: () => record("update"),
     people: () => ["Adult 1", "Adult 2", "Child 1", "Child 2"],
     options() {}, choose() {}, usePlan: () => record("usePlan"), addService() {}, fees: [], mode: "quotes", customRate: false, rulesEdited: false,
+    rememberCheckoutSelection: () => record("rememberCheckoutSelection"),
   });
   vm.runInContext(section(" function clearCareQuotes()", ' __setHandler($("print")'), context);
   return { field, buttons: buttons as any[], listeners, calls, context };
@@ -110,6 +112,8 @@ function pricingHarness(search: string) {
   const cardFields = new Map<string, any>();
   let destination = "https://dentasmart.ai/us/join/?plan=family&billing=monthly";
   const anchor = {
+    attributes: new Map<string, string>(),
+    setAttribute(name: string, value: string) { this.attributes.set(name, value); },
     hasAttribute() { return false; },
     get href() { return destination; },
     set href(value: string) { destination = new URL(value, "https://dentasmart.ai/").href; },
@@ -132,8 +136,13 @@ function pricingHarness(search: string) {
   };
   const initial: string[] = [];
   const listeners = new Map<string, (event: any) => void>();
+  const location = { search, href: "https://dentasmart.ai/us/pricing/" + search };
   const context = vm.createContext({
-    location: { search }, URL, URLSearchParams, window: {},
+    location, URL, URLSearchParams, getBenefitsCheckoutLink,
+    window: { history: { pushState(_state: unknown, _title: string, url: string) {
+      location.href = new URL(url, location.href).href;
+      location.search = new URL(location.href).search;
+    } } },
     money: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2, minimumFractionDigits: 0 }),
     offerMoney: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }), offerMultiplier: 0.75,
     document: { querySelectorAll: () => [pricing] },
@@ -142,6 +151,7 @@ function pricingHarness(search: string) {
       listeners.set(event, callback);
     },
   });
+  vm.runInContext(section("function bindCheckout(", "function __cleanup("), context);
   vm.runInContext(section("function showBilling(", "const joinSummary ="), context);
   return { radio, card, note, initial, listeners };
 }
@@ -157,7 +167,9 @@ describe("redesign billing query and Change plan adapter", () => {
     expect(h.radio[billing].checked).toBe(true);
     expect(h.initial).toEqual([price]);
     expect(h.card.querySelector("[data-plan-price]").textContent).toBe(price);
-    expect(h.card.querySelector("[data-plan-link]").href).toBe(`https://dentasmart.ai/us/join/?plan=family&billing=${billing}`);
+    expect(h.card.querySelector("[data-plan-link]").href).toBe(getBenefitsCheckoutLink("family", billing));
+    expect(h.card.querySelector("[data-plan-link]").attributes.get("referrerpolicy")).toBe("no-referrer");
+    expect(h.card.querySelector("[data-plan-link]").attributes.get("rel")).toBe("noreferrer");
     h.listeners.get("pageshow")!({});
     expect(h.card.querySelector("[data-plan-price]").textContent).toBe(price);
   });

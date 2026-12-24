@@ -116,17 +116,16 @@ describe("Phase 10 privacy-conscious analytics foundation", () => {
     expect(analytics).toContain("flushPendingUmamiPageviews");
   });
 
-  it("keeps Meta structurally gated by Marketing consent with truthful standard events", () => {
+  it("fails closed for all public Meta initialization and events regardless of consent or configured ID", () => {
     const analytics = readFileSync(path.join(projectRoot, "client/src/lib/analytics.ts"), "utf8");
-    expect(analytics).toContain("if (consent.marketing) {");
-    expect(analytics).toContain("initMetaPixel()");
-    expect(analytics).toContain('window.fbq("track", "PageView")');
-    expect(analytics).toContain('payload.event_name === "checkout_started"');
-    expect(analytics).toContain('window.fbq("track", "InitiateCheckout"');
-    expect(analytics).toContain('payload.event_name === "employer_demo_submitted"');
-    expect(analytics).toContain('window.fbq("track", "Lead"');
-    expect(analytics).not.toContain('window.fbq("track", "CompleteRegistration"');
-    expect(analytics).not.toContain('window.fbq("track", "AddToCart"');
+    expect(analytics).toContain("No public Meta events are approved");
+    expect(analytics).toContain("disablePublicMetaTracking()");
+    expect(analytics).toContain('pixel("consent", "revoke")');
+    expect(analytics).toContain("getMetaPixelId");
+    expect(analytics).not.toContain("initMetaPixel");
+    expect(analytics).not.toContain("persistMarketingClickIds");
+    expect(analytics).not.toContain("fbevents.js");
+    expect(analytics).not.toMatch(/(?:fbq|pixel)\(["'](?:init|track|trackCustom)["']/);
   });
 
   it("keeps migrated high-fan-out CTAs on canonical conversion events", () => {

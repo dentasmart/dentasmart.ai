@@ -26,6 +26,7 @@ declare global {
     gtag?: (...args: unknown[]) => void;
     dataLayer?: unknown[];
     fbq?: (...args: unknown[]) => void;
+    _fbq?: (...args: unknown[]) => void;
     umami?: {
       track?: (
         event?: string | Record<string, unknown> | ((properties: Record<string, unknown>) => Record<string, unknown>),
@@ -58,7 +59,6 @@ const SESSION_STORAGE_KEY = "dentasmart_analytics_session_v1";
 const TRACKER_ATTRIBUTE = "data-dentasmart-consent-tracker";
 const pageviewDelivery = createPageviewDeliveryState();
 let ga4Configured = false;
-let metaConfigured = false;
 let umamiConfigured = false;
 let consentTrackerLoaded = false;
 let sessionId: string | null = null;
@@ -106,6 +106,7 @@ export function getGA4MeasurementId(): string | null {
   return value?.startsWith("G-") ? value : null;
 }
 
+/** Diagnostic only: a configured ID does not authorize public Meta sharing. */
 export function getMetaPixelId(): string | null {
   const value = getEnv("VITE_META_PIXEL_ID");
   return value && /^\d+$/.test(value) ? value : null;
@@ -145,17 +146,33 @@ function initGA4(): void {
   ga4Configured = true;
 }
 
-function initMetaPixel(): void {
-  const id = getMetaPixelId();
-  if (!id || typeof window === "undefined" || metaConfigured) return;
-  const queued: { queue: unknown[][]; callMethod?: (...args: unknown[]) => void } & ((...args: unknown[]) => void) = Object.assign(
-    (...args: unknown[]) => queued.callMethod ? queued.callMethod(...args) : queued.queue.push(args),
-    { queue: [] as unknown[][] },
-  );
-  window.fbq = queued;
-  window.fbq("init", id);
-  addExternalScript("https://connect.facebook.net/en_US/fbevents.js");
-  metaConfigured = true;
+/**
+ * No public Meta events are approved: automatic URL/referrer metadata and
+ * account permissions are unverified, regardless of consent or configured ID.
+ * Only the separate payment backend may send a permitted Purchase after
+ * authoritative confirmed payment and permission; public actions are not one.
+ */
+function disablePublicMetaTracking(): void {
+  if (typeof window === "undefined") return;
+  const existingPixels = new Set([window.fbq, window._fbq]);
+  existingPixels.forEach(pixel => {
+    if (typeof pixel !== "function") return;
+    consentTrackerLoaded = true;
+    try { pixel("consent", "revoke"); } catch { /* cleanup must still proceed */ }
+  });
+  window.fbq = undefined;
+  window._fbq = undefined;
+  if (typeof document !== "undefined") {
+    document.querySelectorAll<HTMLScriptElement>("script[src]").forEach(script => {
+      if (/^https?:\/\/connect\.facebook\.net\//i.test(script.src)) {
+        consentTrackerLoaded = true;
+        script.remove();
+      }
+    });
+  }
+  try { window.sessionStorage.removeItem(MARKETING_STORAGE_KEY); } catch { /* storage is optional */ }
+  // Globals/script removal does not prove installed SDK listeners are gone.
+  // Keep consentTrackerLoaded true for the existing fresh-document boundary.
 }
 
 function initUmami(): void {
@@ -170,42 +187,30 @@ function initUmami(): void {
   umamiConfigured = true;
 }
 
-function removeTrackers(category: "analytics" | "marketing"): void {
+function removeTrackers(): void {
   if (typeof document === "undefined") return;
-  const matcher = category === "analytics" ? /googletagmanager|umami/ : /facebook\.net/;
+  const matcher = /googletagmanager|umami/;
   document.querySelectorAll<HTMLScriptElement>(`script[${TRACKER_ATTRIBUTE}]`).forEach(script => {
     if (matcher.test(script.src)) script.remove();
   });
-  if (category === "analytics") {
-    ga4Configured = false;
-    umamiConfigured = false;
-    pendingUmamiPageviews = [];
-    window.gtag = undefined;
-  } else {
-    metaConfigured = false;
-    window.fbq = undefined;
-  }
+  ga4Configured = false;
+  umamiConfigured = false;
+  pendingUmamiPageviews = [];
+  window.gtag = undefined;
 }
 
 export function applyConsentState(consent: ConsentPreferences = getConsentPreferences()): void {
+  disablePublicMetaTracking();
   if (typeof window === "undefined" || !canTrackCurrentPath()) return;
   applyOrigamiConsent(consent);
   if (consent.analytics) {
     initGA4();
     initUmami();
   } else {
-    removeTrackers("analytics");
+    removeTrackers();
     pageviewDelivery.resetChannel("analytics");
     try { window.sessionStorage.removeItem(CAMPAIGN_STORAGE_KEY); window.sessionStorage.removeItem(SESSION_STORAGE_KEY); } catch { /* storage is optional */ }
     sessionId = null;
-  }
-  if (consent.marketing) {
-    initMetaPixel();
-    persistMarketingClickIds();
-  } else {
-    removeTrackers("marketing");
-    pageviewDelivery.resetChannel("marketing");
-    try { window.sessionStorage.removeItem(MARKETING_STORAGE_KEY); } catch { /* storage is optional */ }
   }
 }
 
@@ -261,19 +266,6 @@ function captureCampaign(): CampaignContext | undefined {
     return next;
   } catch {
     return undefined;
-  }
-}
-
-function persistMarketingClickIds(): void {
-  if (!hasMarketingConsent() || !canTrackCurrentPath()) return;
-  const params = new URLSearchParams(window.location.search);
-  const values = ["gclid", "fbclid"].reduce<Record<string, string>>((result, key) => {
-    const value = safeCampaignValue(params.get(key));
-    if (value) result[key] = value;
-    return result;
-  }, {});
-  if (Object.keys(values).length) {
-    try { window.sessionStorage.setItem(MARKETING_STORAGE_KEY, JSON.stringify(values)); } catch { /* storage is optional */ }
   }
 }
 
@@ -340,7 +332,7 @@ function flushPendingUmamiPageviews(): void {
   queued.forEach(trackUmamiPageview);
 }
 
-function sendExternal(payload: AnalyticsEventEnvelope, channels: { analytics: boolean; marketing: boolean }): void {
+function sendExternal(payload: AnalyticsEventEnvelope, channels: { analytics: boolean }): void {
   if (!canTrackCurrentPath() || shouldDisableAnalyticsForPath(payload.page_path)) return;
   if (channels.analytics) {
     if (payload.event_name === "page_view") {
@@ -351,22 +343,17 @@ function sendExternal(payload: AnalyticsEventEnvelope, channels: { analytics: bo
       window.umami?.track?.(payload.event_name, externalPayload(payload));
     }
   }
-  if (!channels.marketing || !window.fbq) return;
-  if (payload.event_name === "page_view") window.fbq("track", "PageView");
-  else if (payload.event_name === "checkout_started") window.fbq("track", "InitiateCheckout", externalPayload(payload));
-  else if (payload.event_name === "employer_demo_submitted") window.fbq("track", "Lead", externalPayload(payload));
-  else window.fbq("trackCustom", payload.event_name, externalPayload(payload));
 }
 
 function emit(
   event: AnalyticsEvent,
   details: Partial<AnalyticsEventEnvelope> = {},
-  channels = { analytics: hasAnalyticsConsent(), marketing: hasMarketingConsent() },
+  channels = { analytics: hasAnalyticsConsent() },
 ): void {
+  disablePublicMetaTracking();
   if (typeof window === "undefined" || !canTrackCurrentPath()) return;
   const analyticsAllowed = channels.analytics && hasAnalyticsConsent();
-  const marketingAllowed = channels.marketing && hasMarketingConsent();
-  if (!analyticsAllowed && !marketingAllowed) return;
+  if (!analyticsAllowed) return;
   const pagePath = normalizeAnalyticsPath(window.location.pathname) ?? "/";
   const payload: AnalyticsEventEnvelope = {
     event_name: canonicalEvent(event),
@@ -380,23 +367,24 @@ function emit(
     ...details,
   };
   if (analyticsAllowed) payload.campaign = captureCampaign();
-  sendExternal(payload, { analytics: analyticsAllowed, marketing: marketingAllowed });
+  sendExternal(payload, { analytics: analyticsAllowed });
   if (analyticsAllowed) sendFirstParty(payload);
 }
 
 export function beginRouteView(path: string): void {
+  disablePublicMetaTracking();
   if (!canTrackCurrentPath() || shouldDisableAnalyticsForPath(path)) return;
   trackPageView(path, pageviewDelivery.startRouteView());
 }
 
 export function trackPageView(path: string, routeViewId?: number): void {
+  disablePublicMetaTracking();
   const normalized = normalizeAnalyticsPath(path);
-  if (!normalized || !canTrackCurrentPath() || shouldDisableAnalyticsForPath(normalized) || (!hasAnalyticsConsent() && !hasMarketingConsent())) return;
+  if (!normalized || !canTrackCurrentPath() || shouldDisableAnalyticsForPath(normalized) || !hasAnalyticsConsent()) return;
   const viewId = routeViewId ?? pageviewDelivery.currentOrStartRouteView();
   const analytics = hasAnalyticsConsent() && pageviewDelivery.claim(viewId, "analytics");
-  const marketing = hasMarketingConsent() && pageviewDelivery.claim(viewId, "marketing");
-  if (!analytics && !marketing) return;
-  emit("page_view", { page_path: normalized, route_family: getRouteFamily(normalized) }, { analytics, marketing });
+  if (!analytics) return;
+  emit("page_view", { page_path: normalized, route_family: getRouteFamily(normalized) }, { analytics });
 }
 
 export function trackConversionEvent(event: AnalyticsEvent, details: Pick<AnalyticsEventEnvelope, "cta_id" | "surface" | "intent" | "destination_type" | "destination_path" | "platform">): void {

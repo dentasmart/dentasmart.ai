@@ -66,18 +66,23 @@ describe("pricing exploration order and Complete Care selection", () => {
     expect(html).toContain("up to 4 total members");
     expect(html).toContain("Choose Family Plan");
     expect(html).not.toContain("Choose Individual Plan");
+    expect(html).toMatch(/<a[^>]*href="https:\/\/subscription\.dentasmart\.ai\/checkout\?plan=insights_family_yearly"[^>]*rel="noreferrer"[^>]*referrerPolicy="no-referrer"/);
   });
   it.each(["", "plan=individual", "plan=unknown"])("preserves Individual as the default for %s", search => {
     route.search = search;
     const html = renderToStaticMarkup(createElement(Pricing));
     expect(html).toContain("Choose Individual Plan");
     expect(html).not.toContain("Choose Family Plan");
+    for (const plan of ["quick_checkup", "second_review", "insights_individual_yearly"]) {
+      expect(html).toContain(`href="https://subscription.dentasmart.ai/checkout?plan=${plan}" rel="noreferrer" referrerPolicy="no-referrer"`);
+    }
   });
   it("observes query changes for SPA and browser history without changing checkout mapping", () => {
     const ui = source("client/src/pages/Pricing.tsx");
     expect(ui).toContain("const search = useSearch();");
     expect(ui).toContain("}, [search]);");
-    expect(ui).toContain('beginCheckout("complete_care_family", "https://subscription.dentasmart.ai/create-saas-account?plan=insights_family_yearly")');
-    expect(ui).toContain('beginCheckout("complete_care_individual", "https://subscription.dentasmart.ai/create-saas-account?plan=insights_individual_yearly")');
+    expect(ui).toContain('href={planType === "individual" ? CHECKOUT_LINKS.insights_individual_yearly : CHECKOUT_LINKS.insights_family_yearly}');
+    expect(ui).toContain('beginCheckout(planType === "individual" ? "complete_care_individual" : "complete_care_family")');
+    expect(ui).toContain('referrerPolicy="no-referrer"');
   });
 });

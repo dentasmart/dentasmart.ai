@@ -116,7 +116,7 @@ function harness() {
   const restore = doc.createElement("button"); restore.setAttribute("data-restore", "");
   const results = doc.createElement("div"); results.setAttribute("data-final", ""); results.textContent = "Full result";
   const exports = doc.createElement("button"); exports.setAttribute("data-csv", "");
-  const buy = doc.createElement("a"); buy.setAttribute("href", "/us/join/?plan=individual&billing=yearly");
+  const buy = doc.createElement("a"); buy.setAttribute("href", "https://subscription.dentasmart.ai/checkout?plan=benefits_individual_yearly");
   const mount = parse(doc, fragment);
   calculator.append(calculatorState, restore, results, exports, mount, buy); root.append(calculator);
   // Simulate the existing runtime reset that selects the first option for every descendant select.
@@ -135,11 +135,11 @@ afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe("optional calculator opt-in server-rendered placement and accessibility", () => {
   it("follows the full comparison and both export controls and precedes the unchanged plan CTA", () => {
-    const order = ["<div data-final>", "<div data-math>", "data-csv>", "data-print>", "data-calculator-opt-in aria", "<div data-buy>", "data-continue>"];
+    const order = ["<div data-final>", "<div data-math>", "data-csv>", "data-print>", "data-calculator-opt-in aria", "<div data-buy>", "data-continue"];
     const positions = order.map(marker => html.indexOf(marker));
     expect(positions.every(position => position >= 0)).toBe(true);
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
-    expect(html).toContain('href="/us/join/?plan=individual&amp;billing=yearly" data-continue');
+    expect(html).toContain('href="https://subscription.dentasmart.ai/checkout?plan=benefits_individual_yearly" rel="noreferrer" referrerpolicy="no-referrer" data-continue');
     expect(fragment).toContain("Want to lower your dental bills?");
     expect(fragment).toContain("Get five questions to ask your dentist before agreeing to treatment, plus occasional dental savings tips and DentaSmart Benefits Plan offers.");
     expect(fragment).toContain("Email me the checklist");
@@ -307,7 +307,7 @@ describe("minimal private request and generic pending checklist", () => {
     expect(h.field("error").textContent).toBe("We couldn’t complete your request. Please try again later. Your comparison and exports are still available.");
     expect(h.field("checklist").hidden).toBe(true); expect(h.field("submit").disabled).toBe(false);
     expect(h.mount.querySelector("[data-calculator-opt-in-confirmation]")).toBeNull();
-    expect(h.results.textContent).toBe("Full result"); expect(h.exports.disabled).toBe(false); expect(h.buy.getAttribute("href")).toContain("/us/join/"); h.dispose();
+    expect(h.results.textContent).toBe("Full result"); expect(h.exports.disabled).toBe(false); expect(h.buy.getAttribute("href")).toBe("https://subscription.dentasmart.ai/checkout?plan=benefits_individual_yearly"); h.dispose();
   });
   it("allows retry after network failure without leaking error messages", async () => {
     const h = harness(); h.fill(); h.doc.defaultView.fetch.mockRejectedValueOnce(new Error("Private address exists")); h.submit(); await tick();

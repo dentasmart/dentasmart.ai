@@ -1,3 +1,5 @@
+import { getCheckoutLink, getBenefitsCheckoutLink } from "@shared/checkoutLinks";
+
 /**
  * Run the owner-provided US scripts after their markup has mounted.
  * Only lifecycle/DOM integration adapters surround the package source below.
@@ -203,6 +205,14 @@ export function initializeRedesign(root) {
   // The package's optional CommonJS export must not touch a host global.
   const module = undefined;
 
+  // Native anchors own navigation; never forward the current URL or private inputs.
+  function bindCheckout(link, destination) {
+    if (!link) return;
+    link.href = destination || "https://subscription.dentasmart.ai/login";
+    link.setAttribute("rel", "noreferrer");
+    link.setAttribute("referrerpolicy", "no-referrer");
+  }
+
   function __cleanup() {
     if (__disposed) return;
     __disposed = true;
@@ -276,6 +286,14 @@ export function initializeRedesign(root) {
 // BEGIN PACKAGE SCRIPTS
 // Owner package: production/us/assets/site.js
 "use strict";
+
+for (const link of document.querySelectorAll("[data-checkout-plan]")) {
+  const syncCheckout = () => bindCheckout(link, getCheckoutLink(link.dataset.checkoutPlan));
+  syncCheckout();
+  __listen(link, "click", syncCheckout, true);
+  __listen(window, "pageshow", syncCheckout);
+  __listen(window, "popstate", syncCheckout);
+}
 
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".site-nav");
@@ -415,12 +433,7 @@ function showBilling(pricing, billing) {
       : "Monthly price with the code";
 
     const link = card.querySelector("[data-plan-link]");
-    if (!link.hasAttribute("data-direct-enrollment")) {
-      const target = new URL(link.href);
-      target.searchParams.set("plan", planCard);
-      target.searchParams.set("billing", billing);
-      link.href = target.pathname + target.search;
-    }
+    bindCheckout(link, getBenefitsCheckoutLink(planCard, billing));
   }
 
   pricing.querySelector("[data-billing-note]").textContent = yearly
@@ -437,36 +450,72 @@ for (const pricing of document.querySelectorAll("[data-pricing]")) {
     billingPicker.querySelector('[name="billing"][value="' + previousBilling + '"]').checked = true;
   }
   const syncBilling = () => showBilling(pricing, billingPicker.querySelector(":checked").value);
+  const syncHistoryBilling = () => {
+    const billing = new URLSearchParams(location.search).get("billing");
+    billingPicker.querySelector('[name="billing"][value="' +
+      (billing === "yearly" ? "yearly" : "monthly") + '"]').checked = true;
+    syncBilling();
+  };
   syncBilling();
-  __listen(window, "pageshow", syncBilling);
-  __listen(billingPicker, "change", (event) => showBilling(pricing, event.target.value));
+  __listen(window, "pageshow", syncHistoryBilling);
+  __listen(window, "popstate", syncHistoryBilling);
+  __listen(pricing, "click", (event) => {
+    if (event.target.closest("[data-plan-link]")) syncBilling();
+  }, true);
+  __listen(billingPicker, "change", () => {
+    const billing = billingPicker.querySelector(":checked").value;
+    if (billing !== "monthly" && billing !== "yearly") return;
+    const target = new URL(location.href);
+    target.searchParams.set("billing", billing);
+    window.history.pushState(null, "", target.pathname + target.search + target.hash);
+    syncBilling();
+  });
 }
 
 const joinSummary = document.querySelector("[data-join-summary]");
 
 if (joinSummary) {
-  const params = new URLSearchParams(location.search);
-  const plans = JSON.parse(joinSummary.dataset.planOptions);
-  const plan = plans.find((option) => option.key === params.get("plan"));
-  const billing = params.get("billing");
-  const validBilling = billing === "monthly" || billing === "yearly";
+  const joinLink = document.querySelector("[data-join-checkout]");
+  const special = document.querySelector("[data-join-special]");
+  const prompt = document.querySelector("[data-choose-prompt]");
+  const edit = joinSummary.querySelector(".join-heading a");
+  const editHref = edit?.getAttribute("href");
+  function syncJoinSelection() {
+    const params = new URLSearchParams(location.search);
+    const plans = JSON.parse(joinSummary.dataset.planOptions);
+    const plan = plans.find((option) => option.key === params.get("plan"));
+    const billing = params.get("billing");
+    const destination = getBenefitsCheckoutLink(plan?.key, billing);
+    bindCheckout(joinLink, destination);
+    joinSummary.hidden = !destination;
+    special.hidden = !destination;
+    prompt.hidden = !!destination;
+    if (edit) edit.setAttribute("href", editHref);
 
-  if (plan && validBilling) {
-    const yearly = billing === "yearly";
-    const amount = yearly ? plan.yearly : plan.monthly;
-    const unit = yearly ? " / year" : " / month";
-    joinSummary.querySelector("[data-join-title]").textContent = plan.name;
-    joinSummary.querySelector("[data-join-price]").textContent = money.format(amount) + unit;
-    joinSummary.querySelector("[data-join-billing]").textContent = yearly
-      ? "Regular price, paid once a year."
-      : "Regular monthly price.";
-    const special = document.querySelector("[data-join-special]");
-    special.textContent = offerMoney.format(amount * offerMultiplier) + unit
-      + " with the code";
-    special.hidden = false;
-    document.querySelector("[data-choose-prompt]").hidden = true;
-    joinSummary.hidden = false;
+    if (plan && destination) {
+      const yearly = billing === "yearly";
+      const amount = yearly ? plan.yearly : plan.monthly;
+      const unit = yearly ? " / year" : " / month";
+      joinSummary.querySelector("[data-join-title]").textContent = plan.name;
+      joinSummary.querySelector("[data-join-price]").textContent = money.format(amount) + unit;
+      joinSummary.querySelector("[data-join-billing]").textContent = yearly
+        ? "Regular price, paid once a year."
+        : "Regular monthly price.";
+      special.textContent = offerMoney.format(amount * offerMultiplier) + unit
+        + " with the code";
+      if (edit) {
+        const target = new URL(edit.href);
+        target.search = "";
+        target.searchParams.set("plan", plan.key);
+        target.searchParams.set("billing", billing);
+        edit.href = target.pathname + target.search + target.hash;
+      }
+    }
   }
+  syncJoinSelection();
+  __listen(window, "pageshow", syncJoinSelection);
+  __listen(window, "popstate", syncJoinSelection);
+  if (joinLink) __listen(joinLink, "click", syncJoinSelection, true);
 }
 
 // Switch screenshots and their plain-language questions together. Without JS
@@ -726,6 +775,17 @@ if(typeof document!=="undefined") (()=>{
  const unavail=()=>["UT","VT","WA"].includes($v("state"));
  let printing=false;
  let step=1,maxStep=1,family=false,mode="items",catalog=[],local=[],cache=new Map(),pins=new Map(),available=[],selected=null;
+ function selectedCheckoutState(){
+   const params=new URLSearchParams(location.search),plan=params.get("plan"),billing=params.get("billing");
+   return getBenefitsCheckoutLink(plan,billing)?{plan,billing}:null;
+ }
+ function rememberCheckoutSelection(){
+   const plan=family?"family":"individual",billing=$v("payment");
+   if(!getBenefitsCheckoutLink(plan,billing))return;
+   const target=new URL(location.href);
+   target.searchParams.set("plan",plan);target.searchParams.set("billing",billing);
+   window.history.pushState(null,"",target.pathname+target.search+target.hash);
+ }
  let serial=0,pending=false,fail=false,customRate=false,rulesEdited=false,report=[],invalid=null,metadata="",loadedPlan="";
  const preview=root.querySelector(".cost-preview");
  const compact=matchMedia("(max-width:960px)");
@@ -1175,7 +1235,7 @@ if(typeof document!=="undefined") (()=>{
    const message=unavail()?"DentaSmart’s Dental Benefits Plan is unavailable in this state.":baseline===ds?"Both standalone options cost the same.":(ds<baseline?"DentaSmart":primary)+" costs "+moneyOf(Math.abs(baseline-ds))+" less over "+years+(years===1?" year.":" years.");
    set("outcome",message);
    set("method",(by?"Uses sample fees unless edited. ":"Uses your annual quotes. ")+(unavail()?"":cash?"Includes membership dues.":"Keeping both uses the lower separate care quote each year.")+(promo?" First-year offer applied.":""));
-   const next=$("continue");next.href="/us/join/?plan="+plan.key+"&billing="+form;next.textContent="Review "+plan.name+" plan";
+   const next=$("continue");bindCheckout(next,getBenefitsCheckoutLink(plan.key,form));next.textContent="Review "+plan.name+" plan";
    if(unavail())return;
    $("final").append(txt("Cost breakdown","h3"));
    if(!cash&&!unavail())$("final").append(txt(both===baseline?"Keeping both leaves your total unchanged.":"Keeping both costs "+moneyOf(Math.abs(both-baseline))+(both<baseline?" less":" more")+" than your current plan.","p","hint"));
@@ -1216,6 +1276,7 @@ if(typeof document!=="undefined") (()=>{
  all("person").forEach((b,i)=>__setHandler(b, "onclick", ()=>{
    if(family===!!i)return;
    family=!!i;refreshHome(true);
+   rememberCheckoutSelection();
  }));
  __setHandler($("family"), "onchange", ()=>refreshHome(true));
  __setHandler($("age"), "onchange", ()=>refreshHome(false));
@@ -1257,6 +1318,7 @@ if(typeof document!=="undefined") (()=>{
      $("share",parent).value=["share","flat"].includes(v.value)?"":"0";
      $("apply",parent).checked=false;
    }
+   if(v===$("payment"))rememberCheckoutSelection();
    update();
  });
  __setHandler($("print"), "onclick", ()=>{if(!invalid)window.print();});
@@ -1267,17 +1329,29 @@ if(typeof document!=="undefined") (()=>{
    const a=document.createElement("a");a.href=url;a.download="DentaSmart-comparison.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
  });
  function reset(initial){
-   family=false;mode="items";pins.clear();loadedPlan="";selected=null;
+   const selection=initial?selectedCheckoutState():null;
+   family=selection?.plan==="family";mode="items";pins.clear();loadedPlan="";selected=null;
    for(const s of root.querySelectorAll("select"))s.selectedIndex=0;
-   write("family","22");write("type","PPO");write("needs","filling");write("payment","yearly");
+   write("family","22");write("type","PPO");write("needs","filling");write("payment",selection?.billing||"yearly");
    write("sponsor",0);write("quote","");write("member","");write("ai",25);$("promo").checked=false;
    resetFilter();root.querySelectorAll("details").forEach(d=>d.open=false);
    demographics();write("age","40");makeRules(null,0);preset();maxStep=1;
    root.hidden=false;jump(1,!initial);load(initial);
+   if(!initial)rememberCheckoutSelection();
  }
  __setHandler($("restore"), "onclick", ()=>reset(false));
  new MutationObserver(()=>update()).observe($("promo").closest("[data-holiday]"),{attributes:true,attributeFilter:["hidden"]});
  __listen(window, "pageshow", ()=>{if(!root.hidden)update();});
+ __listen(window, "popstate", ()=>{
+   if(root.hidden)return;
+   const selection=selectedCheckoutState(),nextFamily=selection?.plan==="family";
+   write("payment",selection?.billing||"yearly");
+   if(family!==nextFamily){family=nextFamily;refreshHome(true);}
+   else update();
+ });
+ __listen($("continue"), "click", ()=>{
+   bindCheckout($("continue"), getBenefitsCheckoutLink(plans[family?1:0]?.key,$v("payment")));
+ }, true);
  reset(true);
 })();
 // END PACKAGE SCRIPTS

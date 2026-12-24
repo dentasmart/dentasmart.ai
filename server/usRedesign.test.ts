@@ -24,7 +24,7 @@ describe("supplied U.S. redesign integration", () => {
   });
   it("retains supplied exact tagline and plan/billing destinations", () => {
     expect(getUsRedesignPage("/us/")?.html).toContain("Better Teeth. Lower Costs.");
-    expect(getUsRedesignPage("/us/pricing/")?.html).toContain("https://dentasmart.ai/pricing/?plan=family#complete-care");
+    expect(getUsRedesignPage("/us/pricing/")?.html).toContain("https://subscription.dentasmart.ai/checkout?plan=insights_family_yearly");
     expect(getUsRedesignPage("/us/join/")?.html).toContain("https://subscription.dentasmart.ai/login");
   });
   it("retains every supplied title in initial title and social metadata", () => {

@@ -13,6 +13,7 @@ import { getTreatmentPlanReviewTargetId } from "@/lib/treatmentPlanReviewHash";
 import QuickAnswerBlock from "@/components/QuickAnswerBlock";
 import FAQSchema from "@/components/FAQSchema";
 import { pricing } from "@shared/facts";
+import { CHECKOUT_LINKS } from "@shared/checkoutLinks";
 
 const pricingFaqs = [
   { question: "Can I use DentaSmart before paying?", answer: "Yes. Free Quick Check is unlimited. Submit at least one valid mouth photo or supported X-ray, or both. Mouth photos do not require an X-ray. If you add X-rays, the free report shows a reduced subset of eligible finding data." },
@@ -32,7 +33,26 @@ export default function Pricing() {
   useLayoutEffect(() => {
     setPlanType(new URLSearchParams(search).get("plan") === "family" ? "family" : "individual");
   }, [search]);
-  const [location] = useLocation();
+  const [location, navigate] = useLocation();
+
+  const selectPlanType = (selected: "individual" | "family") => {
+    setPlanType(selected);
+    const params = new URLSearchParams(window.location.search);
+    params.set("plan", selected);
+    navigate(`${window.location.pathname}?${params}${window.location.hash}`);
+  };
+
+  useLayoutEffect(() => {
+    const syncSelection = () => {
+      setPlanType(new URLSearchParams(window.location.search).get("plan") === "family" ? "family" : "individual");
+    };
+    window.addEventListener("pageshow", syncSelection);
+    window.addEventListener("popstate", syncSelection);
+    return () => {
+      window.removeEventListener("pageshow", syncSelection);
+      window.removeEventListener("popstate", syncSelection);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const scrollToTreatmentPlanReview = () => {
@@ -52,7 +72,7 @@ export default function Pricing() {
     };
   }, [location]);
 
-  const beginCheckout = (planId: string, destination: string) => {
+  const beginCheckout = (planId: string) => {
     trackConversionEvent("pricing_plan_selected", {
       cta_id: `pricing_${planId}_selected`,
       surface: "pricing_card",
@@ -65,7 +85,6 @@ export default function Pricing() {
       intent: "checkout",
       destination_type: "external_checkout",
     });
-    window.location.href = destination;
   };
 
   return (
@@ -177,7 +196,7 @@ export default function Pricing() {
             {/* Individual / Family Toggle */}
             <div className="inline-flex items-center bg-stone-100 rounded-full p-1 border border-stone-200">
               <button
-                onClick={() => setPlanType("individual")}
+                onClick={() => selectPlanType("individual")}
                 className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer ${
                   planType === "individual"
                     ? "bg-action text-action-foreground shadow-md"
@@ -187,7 +206,7 @@ export default function Pricing() {
                 Individual
               </button>
               <button
-                onClick={() => setPlanType("family")}
+                onClick={() => selectPlanType("family")}
                 className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer ${
                   planType === "family"
                     ? "bg-action text-action-foreground shadow-md"
@@ -248,13 +267,13 @@ export default function Pricing() {
               </div>
 
               <Button
+                asChild
                 variant="outline"
                 className="w-full border-stone-300 text-stone-700 hover:bg-stone-50 hover:border-primary hover:text-primary rounded-full py-5 text-base font-medium transition-all duration-300 cursor-pointer"
-                onClick={() => {
-                  beginCheckout("full_quick_check", "https://subscription.dentasmart.ai/create-saas-account?plan=quick_check");
-                }}
               >
-                Get Full Quick Check
+                <a href={CHECKOUT_LINKS.quick_checkup} rel="noreferrer" referrerPolicy="no-referrer" onClick={() => beginCheckout("full_quick_check")}>
+                  Get Full Quick Check
+                </a>
               </Button>
             </motion.div>
 
@@ -306,13 +325,13 @@ export default function Pricing() {
               </div>
 
               <Button
+                asChild
                 variant="outline"
                 className="w-full border-stone-300 text-stone-700 hover:bg-stone-50 hover:border-primary hover:text-primary rounded-full py-5 text-base font-medium transition-all duration-300 cursor-pointer"
-                onClick={() => {
-                  beginCheckout("treatment_plan_review", "https://subscription.dentasmart.ai/create-saas-account?plan=second_review");
-                }}
               >
-                Get Treatment Plan Review
+                <a href={CHECKOUT_LINKS.second_review} rel="noreferrer" referrerPolicy="no-referrer" onClick={() => beginCheckout("treatment_plan_review")}>
+                  Get Treatment Plan Review
+                </a>
               </Button>
             </motion.div>
 
@@ -419,16 +438,17 @@ export default function Pricing() {
               </div>
 
               <Button
+                asChild
                 className="w-full bg-action hover:bg-action-hover text-action-foreground rounded-full py-5 text-base font-medium transition-all duration-300 shadow-lg cursor-pointer"
-                onClick={() => {
-                  if (planType === "individual") {
-                    beginCheckout("complete_care_individual", "https://subscription.dentasmart.ai/create-saas-account?plan=insights_individual_yearly");
-                  } else {
-                    beginCheckout("complete_care_family", "https://subscription.dentasmart.ai/create-saas-account?plan=insights_family_yearly");
-                  }
-                }}
               >
-                {planType === "individual" ? "Choose Individual Plan" : "Choose Family Plan"}
+                <a
+                  href={planType === "individual" ? CHECKOUT_LINKS.insights_individual_yearly : CHECKOUT_LINKS.insights_family_yearly}
+                  rel="noreferrer"
+                  referrerPolicy="no-referrer"
+                  onClick={() => beginCheckout(planType === "individual" ? "complete_care_individual" : "complete_care_family")}
+                >
+                  {planType === "individual" ? "Choose Individual Plan" : "Choose Family Plan"}
+                </a>
               </Button>
               <p className="text-xs text-stone-400 text-center mt-2">Subscriptions managed through dentasmart.ai</p>
             </motion.div>

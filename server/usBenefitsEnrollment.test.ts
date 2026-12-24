@@ -65,8 +65,9 @@ describe("Benefits Plan review, enrollment and app access", () => {
   it.each(["/us", "/us/pricing"])("lets both cards on %s sign in and enroll without a pricing or review detour", path => {
     const html = page(path);
     const cards = html.match(/<article class="plan-card"[\s\S]*?<\/article>/g)!;
-    for (const card of cards) {
-      expect(card).toContain('href="https://subscription.dentasmart.ai/login" data-plan-link data-direct-enrollment>Sign in and Enroll');
+    for (const [index, card] of cards.entries()) {
+      const plan = index === 0 ? "individual" : "family";
+      expect(card).toContain(`href="https://subscription.dentasmart.ai/checkout?plan=benefits_${plan}_monthly" rel="noreferrer" referrerpolicy="no-referrer" data-plan-link data-direct-enrollment>Sign in and Enroll`);
       expect(card).not.toContain('href="/us/join/');
       expect(card).not.toMatch(/>Choose (Individual|Family)</);
     }
@@ -94,7 +95,7 @@ describe("Benefits Plan review, enrollment and app access", () => {
 
   it("retains the existing login handoff, agreement links, exclusions and conditional app step", () => {
     const html = page("/us/join");
-    expect(html).toContain('href="https://subscription.dentasmart.ai/login">Sign in and enroll');
+    expect(html).toContain('href="https://subscription.dentasmart.ai/login" rel="noreferrer" referrerpolicy="no-referrer" data-join-checkout>Sign in and enroll');
     expect(html).toContain("confirm your plan, total and Benefits Agreement");
     expect(html).toContain("U.S. only, excluding Utah, Vermont and Washington");
     expect(html).toContain('href="https://dentasmart.ai/terms-of-service/"');
@@ -107,6 +108,6 @@ describe("Benefits Plan review, enrollment and app access", () => {
   it("preserves 24 original routes plus two resource routes, the four-step calculator and international Family destination", () => {
     expect(Object.keys(US_REDESIGN_PAGES)).toHaveLength(26);
     expect(page("/us/compare-dental-costs").match(/data-step="/g)).toHaveLength(4);
-    expect(page("/us/pricing")).toContain("https://dentasmart.ai/pricing/?plan=family#complete-care");
+    expect(page("/us/personal-ai-dentist")).toContain("https://dentasmart.ai/pricing/?plan=family#complete-care");
   });
 });

@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { getUsRedesignPage } from "../shared/usRedesign";
+import { getBenefitsCheckoutLink } from "../shared/checkoutLinks";
 
 const root = process.env.QA_ROOT || process.cwd();
 const runtime = readFileSync(resolve(root, "client/src/pages/us/redesignRuntime.js"), "utf8");
@@ -89,9 +90,10 @@ describe("explicit player activation and lifecycle", () => {
   });
 });
 
-describe("pricing login is not rewritten by billing changes", () => {
-  it.each(["monthly", "yearly"])("preserves absolute direct login on %s while updating prices", billing => {
-    const link = { href: "https://subscription.dentasmart.ai/login", hasAttribute: (name: string) => name === "data-direct-enrollment" };
+describe("pricing checkout matches billing changes", () => {
+  it.each(["monthly", "yearly"])("binds the selected direct checkout on %s while updating prices", billing => {
+    const attributes = new Map<string, string>();
+    const link = { href: "https://subscription.dentasmart.ai/login", setAttribute: (name: string, value: string) => attributes.set(name, value) };
     const values = new Map<string, any>();
     const card = { dataset: { planCard: "individual", monthly: "15", yearly: "150" }, querySelector: (selector: string) => {
       if (selector === "[data-plan-link]") return link;
@@ -100,8 +102,11 @@ describe("pricing login is not rewritten by billing changes", () => {
     const pricing = { dataset: { monthlyNote: "Monthly" }, querySelectorAll: () => [card], querySelector: () => ({ textContent: "" }) };
     const from = runtime.indexOf("function showBilling(pricing, billing)");
     const to = runtime.indexOf("const previousBilling", from);
-    vm.runInNewContext(runtime.slice(from, to) + "showBilling(pricing, billing);", { pricing, billing, URL, money: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }), offerMoney: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }), offerMultiplier: 0.75 });
-    expect(link.href).toBe("https://subscription.dentasmart.ai/login");
+    const binder = runtime.slice(runtime.indexOf("function bindCheckout("), runtime.indexOf("function __cleanup("));
+    vm.runInNewContext(binder + runtime.slice(from, to) + "showBilling(pricing, billing);", { pricing, billing, getBenefitsCheckoutLink, URL, money: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }), offerMoney: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }), offerMultiplier: 0.75 });
+    expect(link.href).toBe(getBenefitsCheckoutLink("individual", billing));
+    expect(attributes.get("rel")).toBe("noreferrer");
+    expect(attributes.get("referrerpolicy")).toBe("no-referrer");
     expect(values.get("[data-plan-price]").textContent).toBe(billing === "yearly" ? "$150" : "$15");
   });
 });

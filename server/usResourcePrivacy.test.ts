@@ -169,6 +169,7 @@ describe("SDK-free private documents and emissions", () => {
 
   it.each(resources)("never initializes, creates, claims, enqueues or sends an event on %s with accepted consent", async path => {
     const env = browser(path);
+    const existingPixel = env.window.fbq;
     const analytics = await import("../client/src/lib/analytics");
     const { applyOrigamiConsent, identifyOrigamiUser } = await import("../client/src/lib/origamiVisitors");
     analytics.initAllAnalytics();
@@ -192,20 +193,24 @@ describe("SDK-free private documents and emissions", () => {
     expect(env.document.head.appendChild).not.toHaveBeenCalled();
     expect(env.window.dataLayer).toEqual([]);
     expect(env.window.gtag).not.toHaveBeenCalled();
-    expect(env.window.fbq).not.toHaveBeenCalled();
+    expect(existingPixel.mock.calls).toEqual([["consent", "revoke"]]);
+    expect(env.window.fbq).toBeUndefined();
     expect(env.window.umami.track).not.toHaveBeenCalled();
     expect(env.window.origami).not.toHaveBeenCalled();
     expect(env.fetch).not.toHaveBeenCalled();
     expect(env.window.sessionStorage.setItem).not.toHaveBeenCalled();
   });
 
-  it("retains ordinary analytics and marketing initialization and path-only event delivery", async () => {
+  it("retains ordinary analytics and Origami consent with path-only event delivery, but no Meta initialization", async () => {
     const env = browser("/pricing/");
+    const existingPixel = env.window.fbq;
     const analytics = await import("../client/src/lib/analytics");
     analytics.initAllAnalytics();
     // Vite may inline deployment-provided IDs before vi.stubEnv runs.
-    const configuredCount = 1 + Number(Boolean(analytics.getGA4MeasurementId())) + Number(Boolean(analytics.getMetaPixelId()));
+    const configuredCount = 1 + Number(Boolean(analytics.getGA4MeasurementId()));
     expect(env.document.head.appendChild).toHaveBeenCalledTimes(configuredCount);
+    expect(existingPixel.mock.calls).toEqual([["consent", "revoke"]]);
+    expect(env.window.fbq).toBeUndefined();
     expect(env.window.origami).toHaveBeenCalledWith("consent", "granted");
     analytics.trackEvent("cta_click", { answer: "private-form-answer" });
     expect(env.fetch).toHaveBeenCalledOnce();
