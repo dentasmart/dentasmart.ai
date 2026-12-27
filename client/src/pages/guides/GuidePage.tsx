@@ -17,7 +17,7 @@ import { breadcrumbSchema, howToSchema, faqPageSchema } from "@/lib/schema";
 import ContentGovernanceMeta from "@/components/ContentGovernanceMeta";
 import QuickAnswerBlock from "@/components/QuickAnswerBlock";
 import type { ContentGovernance } from "@shared/contentGovernance";
-import { ESTIMATE_COMPARISON_TEXT, ESTIMATE_URGENT_SAFETY, TREATMENT_REVIEW_BOUNDARY, quoteTreatmentPlanSources } from "@shared/existingEstimateGuides";
+import { ESTIMATE_COMPARISON_TEXT, ESTIMATE_URGENT_SAFETY, QUOTE_COMPARISON_WORKSHEET, TREATMENT_REVIEW_BOUNDARY, quoteTreatmentPlanSources } from "@shared/existingEstimateGuides";
 
 function FAQItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false);
@@ -305,6 +305,21 @@ export default function GuidePage() {
             ))}
           </div>
           {isQuoteGuide && <p className="text-stone-600 font-light leading-relaxed mt-6">{ESTIMATE_COMPARISON_TEXT}</p>}
+          {isQuoteGuide && (
+            <section id="compare-quotes" aria-labelledby="compare-quotes-heading" tabIndex={-1} className="scroll-mt-32 mt-6 rounded-2xl border border-stone-200 bg-white p-6">
+              <h3 id="compare-quotes-heading" className="text-xl font-medium text-black mb-3">{QUOTE_COMPARISON_WORKSHEET.heading}</h3>
+              <p className="text-stone-700 font-light leading-relaxed mb-3">{QUOTE_COMPARISON_WORKSHEET.introduction}</p>
+              <p className="text-stone-700 leading-relaxed mb-4">{QUOTE_COMPARISON_WORKSHEET.example}</p>
+              <a href={QUOTE_COMPARISON_WORKSHEET.href} download={QUOTE_COMPARISON_WORKSHEET.filename} className="inline-block text-action font-medium underline underline-offset-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                {QUOTE_COMPARISON_WORKSHEET.linkText}
+              </a>
+              <p className="text-stone-600 text-sm leading-relaxed mt-3">{QUOTE_COMPARISON_WORKSHEET.privacy}</p>
+              <p className="text-stone-700 font-light leading-relaxed mt-5 mb-2">{QUOTE_COMPARISON_WORKSHEET.nextStep}</p>
+              <a href={QUOTE_COMPARISON_WORKSHEET.calculatorHref} className="inline-block text-action font-medium underline underline-offset-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                {QUOTE_COMPARISON_WORKSHEET.calculatorLinkText}
+              </a>
+            </section>
+          )}
         </div>
       </section>
 

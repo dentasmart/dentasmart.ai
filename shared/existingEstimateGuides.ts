@@ -612,6 +612,19 @@ export const quoteTreatmentPlanSources: ContentSourceRef[] = [
   }
 ];
 
+export const QUOTE_COMPARISON_WORKSHEET = {
+  href: "/downloads/DentaSmart_Compare_Two_Dental_Quotes.pdf",
+  filename: "DentaSmart_Compare_Two_Dental_Quotes.pdf",
+  linkText: "Download the free two-quote worksheet (fillable PDF)",
+  heading: "Compare two dental quotes",
+  introduction: "Two totals can be hard to compare when the offices include different work. Use this blank worksheet to list what each quote includes.",
+  example: "Does one quote include the temporary crown? Mark what each office includes before comparing totals.",
+  privacy: "Keep your filled copy private. Save it on your own device or print it; do not send it through this page.",
+  nextStep: "Then use the matching amounts from your estimates in the dental cost calculator.",
+  calculatorHref: "/us/compare-dental-costs/",
+  calculatorLinkText: "Use your estimates in the cost calculator",
+} as const;
+
 export const quoteTreatmentPlanGuide = {
   "slug": "how-to-read-dental-treatment-plan",
   "category": "affordability",
@@ -720,10 +733,6 @@ export const quoteTreatmentPlanGuide = {
     {
       "href": "/us/pricing/#sample-dental-fees",
       "title": "Illustrative sample dental fees"
-    },
-    {
-      "href": "/us/compare-dental-costs/",
-      "title": "Use your estimates in the cost calculator"
     },
     {
       "href": "/dental-costs/dental-crown-cost/",
@@ -835,6 +844,7 @@ export function renderQuoteTreatmentPlanHtml(): string {
     <aside aria-label="When to seek urgent care"><p>${escapeText(ESTIMATE_URGENT_SAFETY)}</p></aside>
     ${guide.steps.map(step => `<section><h2>${escapeText(step.title)}</h2><p>${escapeText(step.content)}</p><p>${escapeText(step.tip)}</p></section>`).join("")}
     <section><h2>Comparison checklist</h2><ul>${guide.keyTakeaways.map(item => `<li>${escapeText(item)}</li>`).join("")}</ul><p>${escapeText(ESTIMATE_COMPARISON_TEXT)}</p></section>
+    <section id="compare-quotes" aria-labelledby="compare-quotes-heading" tabindex="-1" style="scroll-margin-top:8rem"><h2 id="compare-quotes-heading">${escapeText(QUOTE_COMPARISON_WORKSHEET.heading)}</h2><p>${escapeText(QUOTE_COMPARISON_WORKSHEET.introduction)}</p><p>${escapeText(QUOTE_COMPARISON_WORKSHEET.example)}</p><a href="${QUOTE_COMPARISON_WORKSHEET.href}" download="${QUOTE_COMPARISON_WORKSHEET.filename}">${escapeText(QUOTE_COMPARISON_WORKSHEET.linkText)}</a><p>${escapeText(QUOTE_COMPARISON_WORKSHEET.privacy)}</p><p>${escapeText(QUOTE_COMPARISON_WORKSHEET.nextStep)}</p><a href="${QUOTE_COMPARISON_WORKSHEET.calculatorHref}">${escapeText(QUOTE_COMPARISON_WORKSHEET.calculatorLinkText)}</a></section>
     <section><h2>Common mistakes to avoid</h2>${guide.commonMistakes.map(item => `<h3>${escapeText(item.mistake)}</h3><p>${escapeText(item.correction)}</p>`).join("")}</section>
     ${renderResourceReviewStepsHtml()}${renderFaqs(guide.faqs)}${renderSources(quoteTreatmentPlanSources)}
     <nav aria-label="Related dental resources">${renderLinks([...guide.relatedResources, ...guide.relatedGuides.map(item => ({ href: `/guides/${item.slug}/`, title: item.title }))])}</nav>
