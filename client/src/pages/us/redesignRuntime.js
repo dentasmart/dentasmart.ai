@@ -1,4 +1,5 @@
 import { getCheckoutLink, getBenefitsCheckoutLink } from "@shared/checkoutLinks";
+import { createBenefitsCheckoutHandoff } from "../../lib/benefitsCheckoutHandoff";
 
 /**
  * Run the owner-provided US scripts after their markup has mounted.
@@ -205,10 +206,12 @@ export function initializeRedesign(root) {
   // The package's optional CommonJS export must not touch a host global.
   const module = undefined;
 
-  // Native anchors own navigation; never forward the current URL or private inputs.
+  // No permission adapter is installed: production remains fail-closed.
+  const __benefitsHandoff = createBenefitsCheckoutHandoff(__window);
+  // Native anchors own navigation; only the guarded Benefits reference may vary.
   function bindCheckout(link, destination) {
     if (!link) return;
-    link.href = destination || "https://subscription.dentasmart.ai/login";
+    __benefitsHandoff.bind(link, destination || "https://subscription.dentasmart.ai/login");
     link.setAttribute("rel", "noreferrer");
     link.setAttribute("referrerpolicy", "no-referrer");
   }
@@ -216,6 +219,7 @@ export function initializeRedesign(root) {
   function __cleanup() {
     if (__disposed) return;
     __disposed = true;
+    __benefitsHandoff.dispose();
     for (const reset of __videoResets) reset();
     __videoResets.length = 0;
     for (const item of __listeners) {

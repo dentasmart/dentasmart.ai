@@ -4,6 +4,14 @@ import { CHECKOUT_LINKS, getCheckoutLink, getBenefitsCheckoutLink } from "../sha
 import pages from "../shared/usRedesignPages.json";
 import { initializeRedesign } from "../client/src/pages/us/redesignRuntime.js";
 
+// Inject only the missing policy input in this local fixture. The real controller
+// and complete initializer still execute; production supplies no such reader.
+const permissionFixture = vi.hoisted(() => ({ read: undefined as (() => any) | undefined }));
+vi.mock("../client/src/lib/benefitsCheckoutHandoff", async importOriginal => {
+  const actual = await importOriginal<typeof import("../client/src/lib/benefitsCheckoutHandoff")>();
+  return { ...actual, createBenefitsCheckoutHandoff: (view: Window) => actual.createBenefitsCheckoutHandoff(view, permissionFixture.read) };
+});
+
 const login = "https://subscription.dentasmart.ai/login";
 const expected = {
   quick_checkup: "https://subscription.dentasmart.ai/checkout?plan=quick_checkup",
@@ -210,11 +218,12 @@ function parse(doc: DocumentDouble, markup: string) {
   return root;
 }
 const disposals: Array<() => void> = [];
-afterEach(() => { for (const dispose of disposals.splice(0)) dispose(); vi.unstubAllGlobals(); });
-function harness(path: keyof typeof pages, search = "", consent = "rejected") {
+afterEach(() => { for (const dispose of disposals.splice(0)) dispose(); permissionFixture.read = undefined; vi.unstubAllGlobals(); });
+function harness(path: keyof typeof pages, search = "", consent = "rejected", configure?: (doc: DocumentDouble) => void) {
   const doc = new DocumentDouble();
   doc.defaultView.location.href = `https://dentasmart.ai${path}/${search}`;
   doc.defaultView.consent = consent;
+  configure?.(doc);
   const root = parse(doc, pages[path].html);
   for (const [key, value] of Object.entries(pages[path].attrs)) root.setAttribute(key, value);
   const dispose = initializeRedesign(root as unknown as HTMLElement); disposals.push(dispose);
@@ -357,5 +366,70 @@ describe("global pricing checkout source contract", () => {
     expect(source).not.toMatch(/location\.(?:href\s*=\s*destination|assign\()/);
     expect(source).toContain('window.addEventListener("pageshow", syncSelection)');
     expect(source).toContain('window.addEventListener("popstate", syncSelection)');
+  });
+});
+
+
+describe("real initializer with local trusted Benefits policy fixtures only", () => {
+  const clickReference = "synthetic_runtime_reference";
+  function allowed(path: keyof typeof pages, extra = "") {
+    const timestamp = new Date(Date.now() - 1000).toISOString();
+    let marketing = true;
+    permissionFixture.read = () => ({regionalAdvertisingAllowed: true, privacyOptOut: false,
+      consentUpdatedAt: timestamp, consentValidUntil: new Date(Date.now() + 86400000).toISOString()});
+    const h = harness(path, `?fbclid=${clickReference}${extra}`, "accepted", doc => {
+      Object.assign(doc.defaultView, {
+        document: doc,
+        localStorage: { getItem: () => JSON.stringify({ version: 1, analytics: false, marketing,
+          decided_at: timestamp, updated_at: timestamp }) },
+        performance: {now: () => performance.now(), getEntriesByType: () => [{type: "navigate"}]},
+      });
+      vi.stubGlobal("window", doc.defaultView);
+    });
+    return { ...h, withdraw: () => {
+      marketing = false;
+      h.doc.defaultView.dispatchEvent(new Event("dentasmart:consent-changed"));
+    } };
+  }
+  function withReference(original: string) { return `${original}&fbclid=${clickReference}`; }
+  it("all eight runtime routes retain native navigation and no-referrer; only Benefits get the reference", () => {
+    const h = allowed("/us/pricing", "&gclid=synthetic_other&token=synthetic_other");
+    const seen = new Set<string>();
+    for (const billing of ["monthly", "yearly"]) {
+      h.changeBilling(billing);
+      for (const plan of ["individual", "family"]) {
+        const original = getBenefitsCheckoutLink(plan, billing)!;
+        const link = h.root.querySelector(`[data-plan-card="${plan}"] [data-plan-link]`)!;
+        safeAnchor(link, withReference(original));
+        for (let i = 0; i < 3; i++) expect(h.click(link).defaultPrevented).toBe(false);
+        safeAnchor(link, withReference(original));
+        seen.add(new URL(original).searchParams.get("plan")!);
+      }
+    }
+    for (const link of h.root.querySelectorAll("[data-checkout-plan]")) {
+      const original = getCheckoutLink(link.dataset.checkoutPlan)!;
+      safeAnchor(link, original); expect(h.click(link).defaultPrevented).toBe(false);
+      seen.add(link.dataset.checkoutPlan);
+    }
+    expect([...seen].sort()).toEqual(Object.keys(expected).sort());
+    expect(h.root.querySelector(`a[href="${login}"]`)!.href).toBe(login);
+    expect(h.doc.defaultView.fetch).not.toHaveBeenCalled();
+    h.withdraw();
+    for (const plan of ["individual", "family"]) safeAnchor(h.root.querySelector(`[data-plan-card="${plan}"] [data-plan-link]`)!, getBenefitsCheckoutLink(plan, "yearly")!);
+  });
+  it("legacy selected Benefits link rechecks at click and never decorates missing selection/login", () => {
+    const h = allowed("/us/join", "&plan=family&billing=monthly");
+    const link = h.root.querySelector("[data-join-checkout]")!;
+    safeAnchor(link, withReference(expected.benefits_family_monthly));
+    h.doc.defaultView.location.search = "?plan=family&billing=yearly";
+    h.doc.defaultView.dispatchEvent(new Event("popstate"));
+    safeAnchor(link, withReference(expected.benefits_family_yearly));
+    h.doc.defaultView.location.search = "?plan=invalid";
+    h.doc.defaultView.dispatchEvent(new Event("popstate")); safeAnchor(link, login);
+    h.withdraw(); expect(h.click(link).defaultPrevented).toBe(false); safeAnchor(link, login);
+  });
+  it("home/private-route guard remains closed even with synthetic trusted permission", () => {
+    const h = allowed("/us");
+    for (const plan of ["individual", "family"]) safeAnchor(h.root.querySelector(`[data-plan-card="${plan}"] [data-plan-link]`)!, getBenefitsCheckoutLink(plan, "monthly")!);
   });
 });
