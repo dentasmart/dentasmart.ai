@@ -106,7 +106,7 @@ describe("Benefits Plan review, enrollment and app access", () => {
   });
 
   it("preserves 24 original routes plus two resource routes and two city guides, the four-step calculator and international Family destination", () => {
-    expect(Object.keys(US_REDESIGN_PAGES)).toHaveLength(28);
+    expect(Object.keys(US_REDESIGN_PAGES)).toHaveLength(34);
     expect(page("/us/compare-dental-costs").match(/data-step="/g)).toHaveLength(4);
     expect(page("/us/personal-ai-dentist")).toContain("https://dentasmart.ai/pricing/?plan=family#complete-care");
   });

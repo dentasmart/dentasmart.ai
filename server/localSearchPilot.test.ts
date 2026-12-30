@@ -62,7 +62,7 @@ describe("December 30 local patient-resource pilot", () => {
         expect(current[path]).toEqual({ ...(page as any), html: current[path].html });
       } else expect(current[path]).toEqual(page);
     }
-    expect(Object.keys(current).length).toBe(Object.keys(old).length + 2);
+    expect(Object.keys(current).length).toBe(Object.keys(old).length + 8);
   });
   it.each(costs)("gives %s substantive shared method and full raw guide content", async slug => {
     const info = getPilotPriceInfo(slug)!;

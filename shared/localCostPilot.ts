@@ -4,6 +4,7 @@ export function isPilotCostPath(path: string): boolean {
 }
 
 const links = [
+  { href: "/us/dental-care/", title: "Local dental-care guides by state and metro" },
   { href: "/us/dental-care/houston-tx/", title: "Houston dental care without insurance" },
   { href: "/us/dental-care/dallas-tx/", title: "Dallas dental care without insurance" },
 ];

@@ -54,7 +54,7 @@ describe("U.S. high-intent acquisition resources", () => {
     expect(html).toContain("member effective date");
   });
   it("keeps all established pages and exposes hub links through every U.S. shell", () => {
-    expect(Object.keys(US_REDESIGN_PAGES)).toHaveLength(28);
+    expect(Object.keys(US_REDESIGN_PAGES)).toHaveLength(34);
     for (const page of Object.values(US_REDESIGN_PAGES)) {
       expect(page.html).toContain('href="/us/resources/"');
       expect(page.html).toContain('href="/us/treatment-plan-review/"');

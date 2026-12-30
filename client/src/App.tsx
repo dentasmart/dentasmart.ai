@@ -467,6 +467,12 @@ function Router() {
         <Route path="/us/compare-dental-costs" component={UsExperience} />
         <Route path="/us/resources" component={UsExperience} />
         <Route path="/us/treatment-plan-review" component={UsExperience} />
+        <Route path="/us/dental-care" component={UsExperience} />
+        <Route path="/us/dental-care/new-york-ny-nj" component={UsExperience} />
+        <Route path="/us/dental-care/los-angeles-ca" component={UsExperience} />
+        <Route path="/us/dental-care/atlanta-ga" component={UsExperience} />
+        <Route path="/us/dental-care/miami-fl" component={UsExperience} />
+        <Route path="/us/dental-care/philadelphia-pa" component={UsExperience} />
         <Route path="/us/dental-care/houston-tx" component={UsExperience} />
         <Route path="/us/dental-care/dallas-tx" component={UsExperience} />
         <Route path="/us/partners/businesses-organizations/employers" component={UsExperience} />
