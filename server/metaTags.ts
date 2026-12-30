@@ -74,6 +74,8 @@ function getUtilityNoindexMeta(cleanPath: string): MetaInfo | null {
 // Every page that has a unique <SEO> component in the React tree should
 // have a matching entry here so crawlers see the same meta in raw HTML.
 const staticMeta: Record<string, MetaInfo> = {
+  "/us/dental-care/houston-tx": {"title": "Dental care without insurance in Houston, TX: costs and options | DentaSmart", "description": "Check Houston dental-school and community-care intake rules, published initial fees and written-cost questions before arranging uninsured dental care.", "canonical": "https://dentasmart.ai/us/dental-care/houston-tx/", "ogImage": "https://dentasmart.ai/us/assets/dentist-visit.webp"},
+  "/us/dental-care/dallas-tx": {"title": "Dental care without insurance in Dallas, TX: costs and options | DentaSmart", "description": "Check Dallas dental-school and community-care intake rules, published initial fees and written-cost questions before arranging uninsured dental care.", "canonical": "https://dentasmart.ai/us/dental-care/dallas-tx/", "ogImage": "https://dentasmart.ai/us/assets/dentist-visit.webp"},
   "/us/resources": {"title": "Dental treatment, costs and benefits resources | DentaSmart", "description": "Understand proposed dental work, compare written quotes, find uninsured care and explore DentaSmart Treatment Plan Review and Benefits Plans.", "canonical": "https://dentasmart.ai/us/resources/", "ogImage": "https://dentasmart.ai/us/assets/mouth-photo-analysis.webp"},
   "/us/treatment-plan-review": {"title": "Dental Second Opinion Online | Treatment Plan Review | DentaSmart", "description": "Unsure about proposed dental work? Learn what an online treatment plan review can explain, what to submit, and which questions to ask your dentist.", "canonical": "https://dentasmart.ai/us/treatment-plan-review/", "ogImage": "https://dentasmart.ai/us/assets/review-estimate.webp"},
   "/": {
@@ -695,9 +697,8 @@ const staticMeta: Record<string, MetaInfo> = {
       "How much does a tooth extraction cost? Compare prices for simple and surgical extractions with and without insurance.",
   },
   "/dental-costs/dental-cleaning-cost": {
-    title: "Dental Cleaning Cost | Regular vs Deep Cleaning Prices",
-    description:
-      "How much does a dental cleaning cost? Compare regular cleaning and deep cleaning prices with and without insurance.",
+    title: "Dental Cleaning Cost Without Insurance | DentaSmart",
+    description: "Compare routine and deep-cleaning estimates, included services and conditional insurance costs. Check national examples and Houston or Dallas care resources.",
   },
   "/dental-costs/dentures-cost": {
     title: "Dentures Cost Without Insurance | DentaSmart",

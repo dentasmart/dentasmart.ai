@@ -1,4 +1,5 @@
 import type { ContentSourceRef } from "./contentGovernance";
+import { getPilotPriceInfo, renderPilotPriceInfo } from "./localCostPilot";
 
 /** Route-owned public copy based on authoritative sources checked December 15, 2026.
  * Source verification is not clinical publication approval. No dental fee schedule.
@@ -47,6 +48,101 @@ export const ESTIMATE_RESOURCE_LINKS = [
 ];
 
 export const targetedCostGuides: Record<string, EstimateGuideData> = {
+  "dental-cleaning-cost": {
+  "slug": "dental-cleaning-cost",
+  "procedureName": "Dental Cleaning",
+  "heroTitle": "Dental Cleaning Cost",
+  "heroHighlight": "Without Insurance",
+  "metaTitle": "Dental Cleaning Cost Without Insurance | DentaSmart",
+  "metaDescription": "Compare routine and deep-cleaning estimates, included services and conditional insurance costs. Check national examples and Houston or Dallas care resources.",
+  "primaryQuery": "how much does a dental cleaning cost without insurance",
+  "secondaryQueries": [
+    "routine cleaning quote",
+    "deep cleaning estimate",
+    "dental cleaning cash price"
+  ],
+  "answer": "There is no single cash price for a dental cleaning. Ask the office which cleaning service it proposes, the area covered and whether examination, X-rays and follow-up are billed separately. A routine cleaning and scaling and root planing are different services; compare matching written estimates rather than a low advertised starting price.",
+  "empathy": "An appointment advertised as a cleaning can become hard to budget when the quote lists other services. You can ask the office to explain every line and payment option before agreeing to non-urgent care.",
+  "comparisonRows": [
+    {
+      "service": "Type of cleaning",
+      "check": "Confirm the full service name; do not compare routine cleaning with scaling and root planing."
+    },
+    {
+      "service": "Area and visits",
+      "check": "Check whether the amount is for one area, quadrant, visit or a complete proposed course of care."
+    },
+    {
+      "service": "Exam, X-rays and additional care",
+      "check": "Ask which services are included and which are billed separately."
+    },
+    {
+      "service": "Payment and follow-up",
+      "check": "Confirm the self-pay total, any follow-up fee and what may change."
+    }
+  ],
+  "checklist": [
+    "What cleaning service is proposed, and why?",
+    "Which areas and visits does this price cover?",
+    "Are the exam, X-rays or other services separate?",
+    "What is my estimated insurance share, if I have a policy?",
+    "What fees are due now and at later visits?"
+  ],
+  "sections": [
+    {
+      "heading": "Match the cleaning service before comparing prices",
+      "text": "The ADA describes scaling and root planing as a deep cleaning below the gumline used to treat gum disease. A quote for it and a routine-cleaning quote describe different services. Ask your dentist to explain the proposed service and area. This price guide does not decide which treatment you need."
+    },
+    {
+      "heading": "Check the insurance estimate, not a blanket coverage promise",
+      "text": "Ask your insurer about the actual service, network status, frequency limits, deductible and remaining annual benefit. Request your expected share in writing. A pre-treatment estimate does not guarantee the final claim payment."
+    },
+    {
+      "heading": "Ask local clinics about intake and the full bill",
+      "text": "Dental-school and community clinics can have screening, referral or eligibility requirements. An initial appointment fee may leave later care separate. Use the Houston and Dallas guides to check official intake instructions, then request the full written estimate."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is the exam always included in a cleaning price?",
+      "answer": "No. Ask the office to identify the examination, X-rays, cleaning and any other proposed services separately. The written quote should say what each amount includes."
+    },
+    {
+      "question": "Does insurance always pay for a cleaning?",
+      "answer": "No. The policy and actual service control the benefit. Check network requirements, frequency limits and any deductible or annual maximum with the insurer."
+    },
+    {
+      "question": "Can DentaSmart decide whether I need a deep cleaning from a bill?",
+      "answer": "No. A bill alone cannot establish treatment need. Treatment Plan Review requires a valid mouth photo or supported X-ray, with a quote optional. Licensed dentists approve the AI report before delivery; your treating dentist assesses your mouth and appropriate care."
+    }
+  ],
+  "sources": [
+    {
+      "id": "cleaning-ada-20261230",
+      "title": "Scaling and Root Planing | American Dental Association",
+      "publisher": "American Dental Association",
+      "url": "https://www.mouthhealthy.org/all-topics-a-z/scaling-and-root-planing",
+      "sourceType": "professional_dental_organization",
+      "verificationStatus": "verified",
+      "publicDisplayAllowed": true,
+      "accessedOn": "2026-12-30",
+      "appliesTo": [
+        "/dental-costs/dental-cleaning-cost/"
+      ],
+      "notes": "Describes scaling and root planing as a distinct service. Does not provide a local fee schedule or individual treatment recommendation."
+    }
+  ],
+  "relatedLinks": [
+    {
+      "href": "/guides/how-to-read-dental-treatment-plan/",
+      "title": "Read an itemized treatment plan"
+    },
+    {
+      "href": "/guides/dental-insurance-annual-maximum/",
+      "title": "Check your annual benefit limit"
+    }
+  ]
+},
   "dental-crown-cost": {
     "slug": "dental-crown-cost",
     "procedureName": "Dental Crown",
@@ -822,7 +918,7 @@ export function renderTargetedCostGuideHtml(data: EstimateGuideData): string {
     <nav aria-label="breadcrumb"><a href="/">Home</a> &gt; <a href="/dental-costs/">Dental Costs</a></nav>
     <h1>${escapeText(data.heroTitle)} ${escapeText(data.heroHighlight)}</h1>
     <h2>${escapeText(data.primaryQuery)}</h2><p>${escapeText(data.answer)}</p>
-    <p>${escapeText(data.empathy)}</p>
+    <p>${escapeText(data.empathy)}</p>${getPilotPriceInfo(data.slug) ? `\n    ${renderPilotPriceInfo(data.slug)}` : ""}
     <aside aria-label="When to seek urgent care"><p>${escapeText(ESTIMATE_URGENT_SAFETY)}</p></aside>
     <section id="estimate-comparison"><h2>Compare your written estimates</h2><p>${escapeText(ESTIMATE_COMPARISON_TEXT)}</p>
     <table><caption>Check what each estimate includes; enter your own quoted amounts in the calculator.</caption><thead><tr><th scope="col">Service or part of care</th><th scope="col">What to confirm in each estimate</th></tr></thead><tbody>${data.comparisonRows.map(row => `<tr><th scope="row">${escapeText(row.service)}</th><td>${escapeText(row.check)}</td></tr>`).join("")}</tbody></table>
@@ -830,7 +926,7 @@ export function renderTargetedCostGuideHtml(data: EstimateGuideData): string {
     ${data.sections.map(section => `<section><h2>${escapeText(section.heading)}</h2><p>${escapeText(section.text)}</p></section>`).join("")}
     <section><h2>Prepare for Treatment Plan Review</h2><p>${escapeText(TREATMENT_REVIEW_BOUNDARY)}</p><p>${escapeText(BENEFITS_ESTIMATE_BOUNDARY)}</p></section>
     ${renderResourceReviewStepsHtml()}${renderFaqs(data.faqs)}${renderSources(data.sources)}
-    <nav aria-label="Related dental resources">${renderLinks([...data.relatedLinks, ...ESTIMATE_RESOURCE_LINKS])}</nav>
+    <nav aria-label="Related dental resources">${renderLinks([...data.relatedLinks, ...ESTIMATE_RESOURCE_LINKS, ...(getPilotPriceInfo(data.slug)?.links || [])])}</nav>
     <section><h2>Review your options before treatment</h2><a href="/us/treatment-plan-review/">DentaSmart Review options</a></section>
   </article>${renderEstimatePageSchema(data.metaTitle, data.metaDescription, `/dental-costs/${data.slug}/`, "Dental Costs", "/dental-costs/")}`;
 }

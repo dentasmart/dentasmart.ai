@@ -1,3 +1,4 @@
+import { getPilotPriceInfo } from "@shared/localCostPilot";
 import ResourceReviewSteps from "@/components/ResourceReviewSteps";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -501,6 +502,7 @@ function LegacyCostPage({ data }: { data: CostPageData }) {
 /** Used only by the four refreshed existing owners; legacy cost pages are unchanged. */
 function EstimateCostPage({ data }: { data: EstimateGuideData }) {
   const canonical = `https://dentasmart.ai/dental-costs/${data.slug}/`;
+  const priceInfo = getPilotPriceInfo(data.slug);
   return (
     <div className="min-h-screen flex flex-col bg-background font-sans text-black selection:bg-primary/20">
       <SEO title={data.metaTitle} description={data.metaDescription} canonical={canonical}
@@ -529,6 +531,15 @@ function EstimateCostPage({ data }: { data: EstimateGuideData }) {
             </motion.div>
           </div>
         </section>
+        {priceInfo && <section id="price-method" className="py-8 bg-white"><div className="container px-4 mx-auto max-w-4xl">
+          <p className="text-sm text-stone-600 mb-4">Prepared by DentaSmart. Price and resource information checked December 30, 2026. This is not a clinician review date.</p>
+          <h2 className="text-2xl md:text-3xl mb-4">{priceInfo.heading}</h2>
+          <p className="text-stone-700 leading-relaxed mb-4">{priceInfo.method}</p>
+          <div className="overflow-x-auto"><table className="w-full text-left"><caption className="text-left py-3">Conditional payment comparisons, not price predictions</caption><thead><tr><th scope="col" className="p-3">Payment route</th><th scope="col" className="p-3">Amount to obtain and compare</th></tr></thead><tbody>{priceInfo.scenarios.map(row => <tr key={row.route} className="border-t"><th scope="row" className="p-3">{row.route}</th><td className="p-3">{row.check}</td></tr>)}</tbody></table></div>
+          <p className="text-stone-700 leading-relaxed mt-4">{priceInfo.next}</p>
+          <a className="inline-flex text-action underline mt-4" href="/downloads/DentaSmart_Compare_Two_Dental_Quotes.pdf" download="DentaSmart_Compare_Two_Dental_Quotes.pdf">Download the free two-quote worksheet (fillable PDF)</a><p className="text-sm text-stone-600 mt-2">Keep your filled worksheet private.</p>
+          <a className="inline-flex text-action underline mt-4" href="/us/pricing/#sample-dental-fees">See national sample fees and their method</a>
+        </div></section>}
         <section className="py-6 bg-amber-50 border-y border-amber-100" aria-label="When to seek urgent care">
           <div className="container px-4 mx-auto max-w-4xl flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-amber-700 mt-1 flex-shrink-0" />
@@ -599,7 +610,7 @@ function EstimateCostPage({ data }: { data: EstimateGuideData }) {
           <div className="container px-4 mx-auto max-w-6xl">
             <h2 className="text-2xl font-medium mb-5">Related dental resources</h2>
             <nav aria-label="Related dental resources" className="flex flex-wrap gap-3">
-              {[...data.relatedLinks, ...ESTIMATE_RESOURCE_LINKS].map(link => (
+              {[...data.relatedLinks, ...ESTIMATE_RESOURCE_LINKS, ...(priceInfo?.links || [])].map(link => (
                 <Link key={link.href} href={link.href} className="inline-flex items-center gap-2 bg-white px-4 py-3 rounded-xl border border-stone-200 text-action hover:border-primary/40">
                   {link.title} <ArrowRight className="w-4 h-4" />
                 </Link>

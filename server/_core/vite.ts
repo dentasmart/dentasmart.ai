@@ -1,3 +1,4 @@
+import { isPilotCostPath, PILOT_COST_STATIC_STYLE } from "../../shared/localCostPilot";
 import { getUsRedesignPage } from "../../shared/usRedesign";
 import express, { type Express } from "express";
 import fs from "fs";
@@ -36,7 +37,8 @@ export function setStaticHeaders(
  * This adds real, visible text content that crawlers can index.
  * When React hydrates, the #ssr-content div is hidden via JS.
  */
-export function injectSSRContent(html: string, ssrHtml: string, regional = false): string {
+export function injectSSRContent(html: string, ssrHtml: string, regional = false, visibleCost = false): string {
+  if (visibleCost) return html.replace("</head>", PILOT_COST_STATIC_STYLE + "</head>").replace('<div id="root"></div>', `<div id="root"><main class="pilot-cost-static">${ssrHtml}</main></div>`);
   if (regional) {
     return html.replace('</head>', '<link rel="stylesheet" href="/us/assets/scoped-styles.css" /></head>')
       .replace('<div id="root"></div>', `<div id="root"><div class="ds-us-redesign">${ssrHtml}</div></div>`);
@@ -213,7 +215,7 @@ export async function renderHtmlForRequest(
 
   const ssrContent = await resolveSSRContent(originalUrl);
   if (ssrContent) {
-    html = injectSSRContent(html, ssrContent.html, !!getUsRedesignPage(originalUrl));
+    html = injectSSRContent(html, ssrContent.html, !!getUsRedesignPage(originalUrl), isPilotCostPath(originalUrl));
   }
 
   const schemas = await resolveSchemaMarkup(originalUrl, meta);

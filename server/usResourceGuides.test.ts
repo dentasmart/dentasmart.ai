@@ -62,8 +62,8 @@ function expectSafeEstimateCopy(html: string) {
 }
 
 describe("Existing canonical U.S. resource guide improvements", () => {
-  it("owns only the four existing cost slugs, with no aliases or new competing owners", () => {
-    expect(Object.keys(targetedCostGuides).sort()).toEqual([...expectedSlugs].sort());
+  it("owns only the five existing cost slugs, with no aliases or new competing owners", () => {
+    expect(Object.keys(targetedCostGuides).sort()).toEqual([...expectedSlugs, "dental-cleaning-cost"].sort());
     expect(getTargetedCostGuide("dental-implants-cost")).toBeUndefined();
     expect(getTargetedCostGuide("toString")).toBeUndefined();
     expect(getTargetedCostGuide("braces-cost")).toBeUndefined();

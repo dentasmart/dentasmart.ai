@@ -24,6 +24,7 @@ const { formatPageTitle } = await import(
 );
 const { isTrackingRestrictedPath } = await import(pathToFileURL(path.join(ROOT, "shared/privacyRoutes.ts")).href);
 const { getTargetedCostGuide, renderTargetedCostGuideHtml, renderQuoteTreatmentPlanHtml } = await import(pathToFileURL(path.join(ROOT, "shared/existingEstimateGuides.ts")).href);
+const { isPilotCostPath, PILOT_COST_STATIC_STYLE } = await import(pathToFileURL(path.join(ROOT, "shared/localCostPilot.ts")).href);
 unregisterTsx();
 
 // ─── Step 1: Extract staticMeta and escapeHtml from server/metaTags.ts ────────
@@ -184,7 +185,9 @@ for (const [routePath, meta] of Object.entries(staticMeta)) {
 
   if (costGuide || isQuoteGuide) {
     const content = costGuide ? renderTargetedCostGuideHtml(costGuide) : renderQuoteTreatmentPlanHtml();
-    html = html.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
+    html = isPilotCostPath(routePath)
+      ? html.replace("</head>", PILOT_COST_STATIC_STYLE + "</head>").replace('<div id="root"></div>', `<div id="root"><main class="pilot-cost-static">${content}</main></div>`)
+      : html.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
   }
 
   if (isTrackingRestrictedPath(routePath)) html = html.replace('</head>', '<meta name="referrer" content="no-referrer" /></head>');

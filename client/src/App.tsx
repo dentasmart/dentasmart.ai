@@ -467,6 +467,8 @@ function Router() {
         <Route path="/us/compare-dental-costs" component={UsExperience} />
         <Route path="/us/resources" component={UsExperience} />
         <Route path="/us/treatment-plan-review" component={UsExperience} />
+        <Route path="/us/dental-care/houston-tx" component={UsExperience} />
+        <Route path="/us/dental-care/dallas-tx" component={UsExperience} />
         <Route path="/us/partners/businesses-organizations/employers" component={UsExperience} />
         <Route path="/us/partners/businesses-organizations/self-funded-employers" component={UsExperience} />
         <Route path="/us/partners/businesses-organizations/associations" component={UsExperience} />
