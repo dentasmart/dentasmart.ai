@@ -1,0 +1,101 @@
+[
+  {
+    "title": "Two-quote worksheet",
+    "emails": [
+      {
+        "heading": "Deliver the requested worksheet",
+        "subject": "Your two-quote dental worksheet",
+        "preview": "Compare what the offices include before comparing the totals.",
+        "gate": "Explicit worksheet request; delivery requirements satisfied; existing PDF validated. Resource fulfillment only.",
+        "body": "Download the [two-quote worksheet (fillable PDF)](https://dentasmart.ai/downloads/DentaSmart_Compare_Two_Dental_Quotes.pdf) you requested.\n\nStart with the procedure and tooth or area on each estimate. Then check the included visits, temporary work and other charges. If the proposed care differs, ask the dentists to explain the difference before treating the prices as comparable.\n\nKeep your filled copy private. Save it on your device or print it for your appointment. Do not reply with the worksheet, dental images, records or payment details."
+      },
+      {
+        "heading": "Explain one useful takeaway",
+        "subject": "Does each quote include the temporary work?",
+        "preview": "Check the items around the main procedure.",
+        "gate": "Optional follow-up; confirmed relevant marketing consent and clear suppression status required.",
+        "body": "A crown estimate may list the main procedure while leaving other charges separate. Check whether each written quote includes the temporary crown, imaging, anesthesia, laboratory work and follow-up.\n\nMark unclear items on your worksheet. Ask each office to confirm them in writing, along with the estimate's expiration date. A price comparison is easier to use when you can see the same work in both columns.\n\n[Open the two-quote worksheet](https://dentasmart.ai/downloads/DentaSmart_Compare_Two_Dental_Quotes.pdf)."
+      },
+      {
+        "heading": "Separate the clinical decision from the price",
+        "subject": "Ask why the recommended work differs",
+        "preview": "A lower quote does not explain which care fits your situation.",
+        "gate": "Optional follow-up; confirmed relevant marketing consent and clear suppression status required.",
+        "body": "If two estimates recommend different procedures, ask each dentist what finding supports the recommendation. Ask about reasonable alternatives, the risks and benefits, and when the care is needed.\n\nFor non-urgent care, another conversation may help you understand the difference. Your treating dentist should confirm timing using your examination and symptoms. Do not delay urgent professional care for an online review.\n\n[Read the treatment-plan guide](https://dentasmart.ai/guides/how-to-read-dental-treatment-plan/)."
+      },
+      {
+        "heading": "Use matched estimates in the calculator",
+        "subject": "Use your matched quotes in the cost calculator",
+        "preview": "Keep cash, insurance and member prices separate.",
+        "gate": "Optional follow-up; confirmed relevant marketing consent, clear suppression status and applicable Benefits marketing eligibility required.",
+        "body": "Once the procedures and included care match, use the amounts from your written estimates in the dental cost calculator.\n\nEnter your estimated share after insurance separately from a participating member fee. Include the membership cost for the period you are comparing. Ask the office and insurer to confirm anything still uncertain; do not assume insurance and discount prices combine.\n\nThe calculator uses your inputs. Its result is a comparison, not a confirmed quote or savings promise.\n\n[Compare your matching estimates](https://dentasmart.ai/us/compare-dental-costs/#cost-calculator)."
+      }
+    ]
+  },
+  {
+    "title": "Dental estimate questions",
+    "emails": [
+      {
+        "heading": "Deliver the requested questions",
+        "subject": "Your five dental estimate questions",
+        "preview": "Bring the checklist to the office with your written estimate.",
+        "gate": "Explicit estimate-question request; delivery requirements satisfied; parent-generated PDF validated. Resource fulfillment only.",
+        "body": "Download the [five dental estimate questions](https://dentasmart.ai/downloads/DentaSmart_Dental_Estimate_Questions.pdf) you requested.\n\nUse them to ask which care is included, what you would pay and which amounts need confirmation. Bring your written estimate and record the office's answers beside each question.\n\nKeep your notes on your device or on paper. Do not reply with dental records, images, insurance documents or payment details."
+      },
+      {
+        "heading": "Resolve the uncertain amounts",
+        "subject": "Which amount still needs confirmation?",
+        "preview": "Label estimates before you rely on them.",
+        "gate": "Optional follow-up; confirmed relevant marketing consent and clear suppression status required.",
+        "body": "Your estimated share after insurance may depend on details that still need insurer confirmation. Ask the office which amounts are confirmed and which remain estimates.\n\nIf you are comparing a participating member fee, request that price separately for exactly the same care. Check that both estimates include the same extras and have expiration dates.\n\n[Keep the five questions handy](https://dentasmart.ai/us/resources/#estimate-questions)."
+      },
+      {
+        "heading": "Ask about findings and timing",
+        "subject": "Ask what supports the recommendation",
+        "preview": "Keep clinical questions separate from the bill.",
+        "gate": "Optional follow-up; confirmed relevant marketing consent and clear suppression status required.",
+        "body": "After clarifying the estimate, ask your dentist to explain the finding behind each recommended procedure. Ask which alternatives are reasonable and what could happen if you wait.\n\nDentaSmart Treatment Plan Review can help you prepare questions about proposed care using submitted information. It requires at least one valid mouth photo or supported X-ray. A written plan or quote is optional and insufficient alone.\n\nLicensed dentists review and approve every AI-generated report before delivery. Reports support a discussion with your dentist and do not replace an in-person examination. Do not delay urgent professional care while seeking a report.\n\n[Read how Treatment Plan Review works](https://dentasmart.ai/us/treatment-plan-review/)."
+      },
+      {
+        "heading": "Prepare for a review without buying twice",
+        "subject": "What to prepare for Treatment Plan Review",
+        "preview": "One valid mouth photo or supported X-ray is required.",
+        "gate": "Optional follow-up; confirmed relevant marketing consent and clear suppression status required. This message does not assert entitlement or purchase status.",
+        "body": "If you want to use Treatment Plan Review, gather a valid mouth photo or supported X-ray and write down what you want explained. Add your treatment plan or itemized estimate if available.\n\nUse your signed-in DentaSmart profile for the images and records. A quote alone is insufficient. If you already have an active Benefits Plan, Treatment Plan Reviews are included; check your plan before purchasing a separate case.\n\n[See the review requirements and options](https://dentasmart.ai/us/treatment-plan-review/)."
+      }
+    ]
+  },
+  {
+    "title": "Dental plan comparison",
+    "emails": [
+      {
+        "heading": "Deliver the requested plan checklist",
+        "subject": "Your dental plan comparison checklist",
+        "preview": "Record plan costs separately from treatment payments.",
+        "gate": "Explicit plan-checklist request; delivery requirements satisfied; parent-generated PDF validated. Resource fulfillment only; no Benefits offer in this message.",
+        "body": "Download the [dental plan comparison checklist](https://dentasmart.ai/downloads/DentaSmart_Dental_Plan_Comparison_Checklist.pdf) you requested.\n\nUse the same proposed care and comparison period for each option. Include your current insurance if you have it, a discount membership and the cash price when available. Leave unknown amounts blank until the office or plan confirms them.\n\nKeep the completed checklist private. Do not reply with insurance documents, dental records or payment details."
+      },
+      {
+        "heading": "Compare the cost you pay",
+        "subject": "Compare your share of the premium",
+        "preview": "Use the same time period for every option.",
+        "gate": "Optional follow-up; confirmed relevant marketing consent, clear suppression status and applicable Benefits marketing eligibility required.",
+        "body": "If an employer pays part of your dental premium, record the share you pay in the checklist. Compare that amount with the membership fee over the same period.\n\nKeep those plan costs separate from treatment payments. Check whether a deductible or annual benefit maximum applies to your care and how much remains. If your treatment estimate already includes the deductible, avoid adding it again.\n\n[Open the plan worksheet](https://dentasmart.ai/us/resources/#plan-comparison)."
+      },
+      {
+        "heading": "Keep insurance in the decision",
+        "subject": "You can keep insurance while comparing prices",
+        "preview": "Ask the office to confirm each payment route separately.",
+        "gate": "Optional follow-up; confirmed relevant marketing consent, clear suppression status and applicable Benefits marketing eligibility required.",
+        "body": "You can keep dental insurance while comparing a separate participating member fee. Ask the office for your estimated share after insurance and the member fee for the same care.\n\nConfirm whether the specific dentist participates in each plan and which payment route the office accepts for that service. Insurance and discount prices may not combine. A discount plan does not pay claims; you pay the participating dentist directly.\n\nUse your current policy terms and the confirmed office estimates to compare the options.\n\n[Read the discount plan and insurance comparison](https://dentasmart.ai/us/dental-discount-plan-vs-insurance/)."
+      },
+      {
+        "heading": "Explore membership only if it fits",
+        "subject": "Check the Benefits Plan against your worksheet",
+        "preview": "Review included tools and membership costs before choosing.",
+        "gate": "Optional Benefits marketing; confirmed relevant marketing consent, clear suppression status and current Benefits eligibility required. Do not send to Vermont, Utah or Washington, or where eligibility remains unknown.",
+        "body": "If your comparison points toward a discount membership, review the DentaSmart Benefits Plan's current prices and included tools. During active membership, Quick Checks, Treatment Plan Reviews and Complete Oral Health Checkups are included.\n\nBefore choosing, confirm your state eligibility, the specific dentist's participation and the actual treatment fee. Participating-dentist lookup is in the app. The U.S. Benefits Plan excludes Vermont, Utah and Washington.\n\nMembership is a discount plan, not insurance, and dental treatment is a separate expense. If your current insurance is the better fit, you can keep it.\n\n[Review Benefits Plan pricing and inclusions](https://dentasmart.ai/us/pricing/#benefit-membership)."
+      }
+    ]
+  }
+]

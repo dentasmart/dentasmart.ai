@@ -9,9 +9,11 @@ import { initializeRedesign } from "./redesignRuntime.js";
 import { installAgeControls } from "./calculatorAgeControls";
 import { installResourceNavigator } from "./resourceNavigator";
 import { installCalculatorOptIn } from "./calculatorOptIn";
+import { installResourceOptIn } from "./resourceOptIn";
 import "./us-redesign.css";
 import "./resource-navigator.css";
 import "./calculator-opt-in.css";
+import "./resource-funnel.css";
 
 export default function UsRedesignExperience() {
   const [location] = useLocation();
@@ -32,6 +34,7 @@ export default function UsRedesignExperience() {
     const dispose = initializeRedesign(element);
     const disposeNavigator = installResourceNavigator(element);
     const disposeOptIn = installCalculatorOptIn(element);
+    const disposeResourceOptIn = installResourceOptIn(element);
     const trackStore = (event: MouseEvent) => {
       const link = (event.target as Element)?.closest("a");
       if (link?.href.startsWith("https://apps.apple.com/")) trackAppDownload("ios", "download_section");
@@ -39,6 +42,7 @@ export default function UsRedesignExperience() {
     };
     element.addEventListener("click", trackStore);
     return () => {
+      disposeResourceOptIn();
       disposeOptIn();
       dispose();
       disposeAges();

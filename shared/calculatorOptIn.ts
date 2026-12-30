@@ -1,6 +1,17 @@
 export const CALCULATOR_SIGNUP_SOURCE = "US dental cost calculator";
 export const CALCULATOR_CONSENT_VERSION = "calculator-email-20261219-v1";
 export const CALCULATOR_CONSENT = "Yes, I want DentaSmart to email me the checklist, dental savings tips and Benefits Plan offers. I can unsubscribe at any time.";
+export const RESOURCE_SIGNUP_SOURCE = "US patient resources";
+export const RESOURCE_CONSENT_VERSION = "resource-email-20261229-v1";
+export const RESOURCE_CONSENT = "Yes, I want DentaSmart to email me dental-care tips and relevant DentaSmart offers. I can unsubscribe at any time.";
+// First-party content identifiers only, never treatment selections or health data.
+export const RESOURCE_IDS = ["quote-worksheet", "estimate-questions", "plan-comparison"] as const;
+export type ResourceId = typeof RESOURCE_IDS[number];
+export const RESOURCE_LABELS = {
+  "quote-worksheet": "Dental quote worksheet",
+  "estimate-questions": "Dental estimate questions",
+  "plan-comparison": "Dental plan comparison",
+} as const satisfies Record<ResourceId, string>;
 export const CALCULATOR_CHECKLIST = [
   "What procedure is recommended, and which tooth or teeth does it cover?",
   "Which extras are included, such as imaging, anesthesia, laboratory work and follow-up visits?",
@@ -30,10 +41,11 @@ export function safeCalculatorAttribution(value: unknown): CalculatorAttribution
 }
 export interface CalculatorConsentRecord {
   kind: "calculator-email-consent";
-  source: typeof CALCULATOR_SIGNUP_SOURCE;
+  source: typeof CALCULATOR_SIGNUP_SOURCE | typeof RESOURCE_SIGNUP_SOURCE;
+  resource?: ResourceId;
   state: string;
-  consentWording: typeof CALCULATOR_CONSENT;
-  consentVersion: typeof CALCULATOR_CONSENT_VERSION;
+  consentWording: typeof CALCULATOR_CONSENT | typeof RESOURCE_CONSENT;
+  consentVersion: typeof CALCULATOR_CONSENT_VERSION | typeof RESOURCE_CONSENT_VERSION;
   consentAt: string;
   confirmationStatus: "pending" | "confirmed";
   confirmedAt: string | null;

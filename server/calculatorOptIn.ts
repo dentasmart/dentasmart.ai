@@ -10,6 +10,10 @@ import {
   CALCULATOR_SAFE_ATTRIBUTION,
   CALCULATOR_SIGNUP_SOURCE,
   CALCULATOR_STATES,
+  RESOURCE_CONSENT,
+  RESOURCE_CONSENT_VERSION,
+  RESOURCE_IDS,
+  RESOURCE_SIGNUP_SOURCE,
   calculatorMarketingReady,
   safeCalculatorAttribution,
   type CalculatorConsentRecord,
@@ -55,6 +59,7 @@ export const calculatorOptInInputSchema = z
     email: z.string().trim().toLowerCase().max(320).email(),
     state: stateSchema,
     consent: z.literal(true),
+    resource: z.enum(RESOURCE_IDS).optional(),
     attribution: attributionInputSchema.optional().default({}),
     website: z.literal("").optional(),
   })
@@ -80,10 +85,14 @@ const storedAttributionSchema = z
 const consentRecordSchema = z
   .object({
     kind: z.literal("calculator-email-consent"),
-    source: z.literal(CALCULATOR_SIGNUP_SOURCE),
+    source: z.enum([CALCULATOR_SIGNUP_SOURCE, RESOURCE_SIGNUP_SOURCE]),
+    resource: z.enum(RESOURCE_IDS).optional(),
     state: stateSchema,
-    consentWording: z.literal(CALCULATOR_CONSENT),
-    consentVersion: z.literal(CALCULATOR_CONSENT_VERSION),
+    consentWording: z.enum([CALCULATOR_CONSENT, RESOURCE_CONSENT]),
+    consentVersion: z.enum([
+      CALCULATOR_CONSENT_VERSION,
+      RESOURCE_CONSENT_VERSION,
+    ]),
     consentAt: utcTimestampSchema,
     confirmationStatus: z.enum(["pending", "confirmed"]),
     confirmedAt: utcTimestampSchema.nullable(),
@@ -93,6 +102,17 @@ const consentRecordSchema = z
   })
   .strict()
   .refine(record => {
+    // No source is inferred for old envelopes. Resource identity and its exact
+    // consent must be present together; mixed calculator/resource metadata fails closed.
+    const coherentConsent =
+      record.resource === undefined
+        ? record.source === CALCULATOR_SIGNUP_SOURCE &&
+          record.consentWording === CALCULATOR_CONSENT &&
+          record.consentVersion === CALCULATOR_CONSENT_VERSION
+        : record.source === RESOURCE_SIGNUP_SOURCE &&
+          record.consentWording === RESOURCE_CONSENT &&
+          record.consentVersion === RESOURCE_CONSENT_VERSION;
+    if (!coherentConsent) return false;
     if (record.confirmationStatus === "pending") {
       if (record.confirmedAt !== null || record.suppressionStatus === "clear")
         return false;
@@ -120,6 +140,8 @@ const reconciliationAuditSchema = z
     provider: z.literal("Zoho Campaigns"),
     list: z.literal("DentaSmart US Calculator Opt-ins"),
     evidenceReference: evidenceReferenceSchema,
+    // Required for resource confirmation; historical calculator audits stay unchanged.
+    providerConsentWording: z.literal(RESOURCE_CONSENT).optional(),
   })
   .strict();
 const stateChangeAuditSchema = z
@@ -142,6 +164,10 @@ const envelopeSchema = z
       : !!value.reconciliationAudit &&
         value.calculatorConsent.confirmedAt ===
           value.reconciliationAudit.confirmedAtUTC &&
+        (value.calculatorConsent.resource === undefined
+          ? value.reconciliationAudit.providerConsentWording === undefined
+          : value.reconciliationAudit.providerConsentWording ===
+            RESOURCE_CONSENT) &&
         Date.parse(value.reconciliationAudit.checkedAtUTC) >=
           Date.parse(value.reconciliationAudit.confirmedAtUTC)
   );
@@ -191,10 +217,18 @@ function pendingRecord(
 ): CalculatorConsentRecord {
   return {
     kind: "calculator-email-consent",
-    source: CALCULATOR_SIGNUP_SOURCE,
+    source:
+      input.resource === undefined
+        ? CALCULATOR_SIGNUP_SOURCE
+        : RESOURCE_SIGNUP_SOURCE,
+    ...(input.resource === undefined ? {} : { resource: input.resource }),
     state: input.state,
-    consentWording: CALCULATOR_CONSENT,
-    consentVersion: CALCULATOR_CONSENT_VERSION,
+    consentWording:
+      input.resource === undefined ? CALCULATOR_CONSENT : RESOURCE_CONSENT,
+    consentVersion:
+      input.resource === undefined
+        ? CALCULATOR_CONSENT_VERSION
+        : RESOURCE_CONSENT_VERSION,
     consentAt: now.toISOString(),
     confirmationStatus: "pending",
     confirmedAt: null,
@@ -578,6 +612,7 @@ export interface CalculatorSignup {
 }
 export interface CalculatorSignupsInput {
   status?: "pending" | "confirmed" | "suppressed";
+  source?: typeof CALCULATOR_SIGNUP_SOURCE | typeof RESOURCE_SIGNUP_SOURCE;
   search?: string;
   page: number;
   limit: number;
@@ -585,6 +620,9 @@ export interface CalculatorSignupsInput {
 export const calculatorSignupsInputSchema = z
   .object({
     status: z.enum(["pending", "confirmed", "suppressed"]).optional(),
+    source: z
+      .enum([CALCULATOR_SIGNUP_SOURCE, RESOURCE_SIGNUP_SOURCE])
+      .optional(),
     search: z.string().trim().max(320).optional(),
     page: z.number().int().min(1).max(1_000_000),
     limit: z.number().int().min(1).max(100),
@@ -669,6 +707,7 @@ export async function listCalculatorSignups(
         : lead.consent.confirmationStatus;
     return (
       (!filter.status || filter.status === status) &&
+      (!filter.source || filter.source === lead.consent.source) &&
       (!search || lead.email.toLowerCase().includes(search))
     );
   });
@@ -696,6 +735,13 @@ export async function exportConfirmedCalculatorSignups(
   } catch {
     throw new CalculatorOptInUnavailableError();
   }
+  const eligible = validatedSignups(rows).filter(lead =>
+    calculatorMarketingReady(lead.consent)
+  );
+  // Calculator-only exports retain their original byte-for-byte column contract.
+  const includeResource = eligible.some(
+    lead => lead.consent.resource !== undefined
+  );
   const header = [
     "email",
     "state",
@@ -705,10 +751,10 @@ export async function exportConfirmedCalculatorSignups(
     "confirmedAt",
     "suppressionStatus",
   ];
+  if (includeResource) header.push("resource");
   const output = [header.map(csvCell).join(",")];
   let count = 0;
-  for (const lead of validatedSignups(rows)) {
-    if (!calculatorMarketingReady(lead.consent)) continue;
+  for (const lead of eligible) {
     const consent = lead.consent;
     output.push(
       [
@@ -719,6 +765,7 @@ export async function exportConfirmedCalculatorSignups(
         consent.consentVersion,
         consent.confirmedAt!,
         consent.suppressionStatus,
+        ...(includeResource ? [consent.resource ?? ""] : []),
       ]
         .map(csvCell)
         .join(",")
@@ -735,6 +782,9 @@ export const calculatorReconciliationInputSchema = z
     evidenceReference: evidenceReferenceSchema,
     providerConfirmed: z.literal(true),
     providerNotSuppressed: z.literal(true),
+    // Attest that approved provider confirmation covers this exact wording.
+    // Existing calculator requests need no new field; resources cannot use them as evidence.
+    providerConsentWording: z.literal(RESOURCE_CONSENT).optional(),
   })
   .strict();
 export type CalculatorReconciliationInput = z.infer<
@@ -801,6 +851,9 @@ export async function reconcileCalculatorSignup(
             if (
               !original.success ||
               !consent ||
+              (consent.resource === undefined
+                ? parsed.data.providerConsentWording !== undefined
+                : parsed.data.providerConsentWording !== RESOURCE_CONSENT) ||
               consent.suppressionStatus === "suppressed" ||
               hasPriorOptOut(original.data.legacyMessage) ||
               original.data.stateChangeAudit ||
@@ -845,6 +898,12 @@ export async function reconcileCalculatorSignup(
                     provider: "Zoho Campaigns",
                     list: "DentaSmart US Calculator Opt-ins",
                     evidenceReference: parsed.data.evidenceReference,
+                    ...(consent.resource === undefined
+                      ? {}
+                      : {
+                          providerConsentWording:
+                            parsed.data.providerConsentWording,
+                        }),
                   },
                 }),
               })

@@ -1,0 +1,32 @@
+.ds-us-redesign .resource-funnel { padding-block: clamp(1.5rem, 4vw, 3rem); }
+.ds-us-redesign .resource-funnel .resource-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.ds-us-redesign .resource-funnel .resource-card { padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid var(--line, #d2d9d9); border-radius: 1rem; background: var(--white, #fff); min-width: 0; }
+.ds-us-redesign .resource-funnel .resource-card h3 { font-size: 1.2rem; line-height: 1.45; }
+.ds-us-redesign .resource-funnel p { max-width: 65ch; }
+.ds-us-redesign .resource-funnel :is(ol, ul) { padding-left: 1.5rem; margin-block: 1rem; }
+.ds-us-redesign .resource-funnel .resource-steps { list-style: decimal; }
+.ds-us-redesign .resource-funnel .resource-steps li::marker { color: var(--teal, #086d74); font-weight: 600; }
+.ds-us-redesign .resource-funnel .estimate-question-list { list-style: disc; }
+.ds-us-redesign .resource-funnel li + li { margin-top: .6rem; }
+.ds-us-redesign .resource-funnel :is(p + p, p + a) { margin-top: .75rem; }
+.ds-us-redesign .resource-funnel a { overflow-wrap: anywhere; }
+.ds-us-redesign .resource-funnel [id] { scroll-margin-top: 8rem; }
+.ds-us-redesign .resource-funnel .resource-details { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line, #d2d9d9); }
+.ds-us-redesign .resource-funnel .resource-table-wrap { overflow-x: auto; }
+.ds-us-redesign .resource-funnel table { width: 100%; border-collapse: collapse; margin-block: 1rem; font-size: .94rem; }
+.ds-us-redesign .resource-funnel :is(th, td) { text-align: left; padding: .75rem; border-bottom: 1px solid var(--line, #d2d9d9); vertical-align: top; }
+.ds-us-redesign .resource-funnel th { color: var(--ink, #232020); font-weight: 600; }
+.ds-us-redesign .resource-funnel .resource-note { font-size: .9rem; color: var(--muted, #526366); }
+.ds-us-redesign .resource-funnel .resource-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.ds-us-redesign .resource-funnel :focus-visible { outline: 3px solid var(--teal, #086d74); outline-offset: 3px; }
+.ds-us-redesign .resource-funnel label { display: block; margin-top: .75rem; }
+.ds-us-redesign .resource-funnel .resource-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.ds-us-redesign .resource-funnel :is(input[type=email], select) { display: block; width: 100%; min-height: 44px; margin-top: .35rem; padding: .65rem .75rem; border: 1px solid #89a8a9; border-radius: .5rem; background: #fff; color: var(--ink, #232020); font: inherit; }
+.ds-us-redesign .resource-funnel .resource-consent { display: flex; align-items: flex-start; gap: .65rem; }
+.ds-us-redesign .resource-funnel input[type=checkbox] { width: 1.2rem; height: 1.2rem; flex: 0 0 auto; margin-top: .3rem; accent-color: var(--teal, #086d74); }
+.ds-us-redesign .resource-funnel button { min-height: 44px; }
+.ds-us-redesign .resource-funnel [data-resource-error] { color: #904313; }
+.ds-us-redesign .resource-funnel .resource-honeypot { display: none; }
+@media (max-width: 800px) { .ds-us-redesign .resource-funnel .resource-grid { grid-template-columns: 1fr; } }
+@media (max-width: 540px) { .ds-us-redesign .resource-funnel .resource-fields { grid-template-columns: 1fr; gap: 0; } }
+@media print { .ds-us-redesign [data-resource-opt-in] { display: none !important; } }

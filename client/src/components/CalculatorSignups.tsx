@@ -3,9 +3,11 @@ import { trpc } from "@/lib/trpc";
 import AdminLayout from "@/components/AdminLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { CALCULATOR_SIGNUP_SOURCE } from "@shared/calculatorOptIn";
+import ResourceEmailDrafts from "./ResourceEmailDrafts";
+import { RESOURCE_SIGNUP_SOURCE, RESOURCE_LABELS, CALCULATOR_SIGNUP_SOURCE } from "@shared/calculatorOptIn";
 
-export default function CalculatorSignups({ onBack }: { onBack: () => void }) {
+export default function CalculatorSignups({ onBack, resourceMode = false }: { onBack: () => void; resourceMode?: boolean }) {
+  const signupSource = resourceMode ? RESOURCE_SIGNUP_SOURCE : CALCULATOR_SIGNUP_SOURCE;
   const [status, setStatus] = useState<"all" | "pending" | "confirmed" | "suppressed">("all");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -17,8 +19,8 @@ export default function CalculatorSignups({ onBack }: { onBack: () => void }) {
   const [providerNotSuppressed, setProviderNotSuppressed] = useState(false);
   const [reconcileError, setReconcileError] = useState("");
   const list = trpc.leads.calculatorList.useMutation();
-  const reload = () => list.mutate({ status: status === "all" ? undefined : status, search: search || undefined, page, limit: 50 });
-  useEffect(() => { reload(); }, [status, search, page]);
+  const reload = () => list.mutate({ source: signupSource, status: status === "all" ? undefined : status, search: search || undefined, page, limit: 50 });
+  useEffect(() => { reload(); }, [status, search, page, signupSource]);
   const exportQuery = trpc.leads.calculatorExport.useQuery(undefined, { enabled: false });
   const reconciliation = trpc.leads.calculatorReconcile.useMutation({
     onSuccess: () => { setReconcileEmail(""); setReconcileError(""); reload(); },
@@ -46,10 +48,10 @@ export default function CalculatorSignups({ onBack }: { onBack: () => void }) {
   return <AdminLayout activeId="leads">
     <div className="flex flex-col gap-3 mb-6">
       <h1 className="text-2xl font-semibold text-stone-900">Leads Management</h1>
-      <h2 className="text-xl font-medium">{CALCULATOR_SIGNUP_SOURCE}</h2>
-      <p className="text-sm text-stone-600">Explicit calculator email consent only. Pending contacts and unverified suppression remain out of marketing. No emails are sent from this screen.</p>
-      <p className="text-sm text-stone-600">Match confirmation and suppression against the Zoho Campaigns list DentaSmart US Calculator Opt-ins before reconciling. Automatic synchronization is not connected.</p>
-      <div className="flex flex-wrap gap-3"><Button variant="outline" onClick={onBack}>All lead sources</Button><Button onClick={download} disabled={exportQuery.isFetching}>Export confirmed eligible contacts</Button></div>
+      <h2 className="text-xl font-medium">{signupSource}</h2>
+      <p className="text-sm text-stone-600">Explicit {resourceMode ? "resource" : "calculator"} email consent only. Pending contacts and unverified suppression remain out of marketing. No emails are sent from this screen.</p>
+      {resourceMode ? <p className="text-sm text-stone-600">Resource signups remain pending. Zoho resource consent/list mapping, delivery and suppression synchronization are not connected. The calculator-specific Zoho form does not confirm resource consent.</p> : <p className="text-sm text-stone-600">Match confirmation and suppression against the Zoho Campaigns list DentaSmart US Calculator Opt-ins before reconciling. Automatic synchronization is not connected.</p>}
+      <div className="flex flex-wrap gap-3"><Button variant="outline" onClick={onBack}>All lead sources</Button>{!resourceMode && <Button onClick={download} disabled={exportQuery.isFetching}>Export confirmed eligible contacts</Button>}</div>
       <p className="text-sm text-stone-600">Export includes only verified confirmation, cleared suppression and an eligible state. Utah, Vermont and Washington are excluded from Benefits Plan marketing. An empty export means there are no eligible confirmed contacts.</p>
       {exportError && <p role="alert">{exportError}</p>}
     </div>
@@ -59,18 +61,19 @@ export default function CalculatorSignups({ onBack }: { onBack: () => void }) {
     </div>
     {list.isPending && <p role="status">Loading signups…</p>}
     {list.error && <p role="alert">Signups unavailable. Please try again.</p>}
-    {!list.isPending && !list.error && list.data?.leads.length === 0 && <p>No calculator signups match these filters.</p>}
+    {!list.isPending && !list.error && list.data?.leads.length === 0 && <p>No {resourceMode ? "resource" : "calculator"} signups match these filters.</p>}
     <div className="overflow-x-auto border rounded-lg bg-white">
-      <table className="w-full text-sm"><caption className="text-left p-3">{CALCULATOR_SIGNUP_SOURCE}: {list.data?.total ?? 0} records</caption>
+      <table className="w-full text-sm"><caption className="text-left p-3">{signupSource}: {list.data?.total ?? 0} records</caption>
         <thead><tr className="bg-stone-50">{["Email", "Signup state", "Consent time (UTC)", "Confirmation", "Suppression", "Consent details"].map(x => <th key={x} scope="col" className="p-3 text-left">{x}</th>)}</tr></thead>
         <tbody>{list.data?.leads.map(lead => <tr key={lead.id} className="border-t">
           <td className="p-3 break-all">{lead.email}</td><td className="p-3">{lead.consent.state}</td><td className="p-3 whitespace-nowrap">{lead.consent.consentAt}</td>
-          <td className="p-3">{lead.consent.confirmationStatus}{lead.consent.confirmedAt && <p>{lead.consent.confirmedAt}</p>}{lead.consent.confirmationStatus === "pending" && lead.consent.suppressionStatus !== "suppressed" && lead.consent.benefitsMarketingEligible && <Button variant="outline" size="sm" onClick={() => selectReconciliation(lead.email)}>Reconcile verified Zoho confirmation</Button>}</td><td className="p-3">{lead.consent.suppressionStatus}</td>
-          <td className="p-3"><details><summary className="cursor-pointer">View consent</summary><p>{lead.consent.consentWording}</p><p>Version: {lead.consent.consentVersion}</p><p>Source: {lead.consent.source}</p><p>Benefits marketing: {lead.consent.benefitsMarketingEligible ? "Eligible state, subject to confirmation and suppression checks" : "Excluded state"}</p><p>Attribution: {JSON.stringify(lead.consent.attribution)}</p>{lead.reconciliationAudit && <p>Reconciliation audit: {JSON.stringify(lead.reconciliationAudit)}</p>}</details></td>
+          <td className="p-3">{lead.consent.confirmationStatus}{lead.consent.confirmedAt && <p>{lead.consent.confirmedAt}</p>}{!resourceMode && lead.consent.confirmationStatus === "pending" && lead.consent.suppressionStatus !== "suppressed" && lead.consent.benefitsMarketingEligible && <Button variant="outline" size="sm" onClick={() => selectReconciliation(lead.email)}>Reconcile verified Zoho confirmation</Button>}</td><td className="p-3">{lead.consent.suppressionStatus}</td>
+          <td className="p-3"><details><summary className="cursor-pointer">View consent</summary><p>{lead.consent.consentWording}</p><p>Version: {lead.consent.consentVersion}</p><p>Source: {lead.consent.source}</p>{lead.consent.resource && <p>Resource requested: {RESOURCE_LABELS[lead.consent.resource]}</p>}<p>Benefits marketing: {lead.consent.benefitsMarketingEligible ? "Eligible state, subject to confirmation and suppression checks" : "Excluded state"}</p><p>Attribution: {JSON.stringify(lead.consent.attribution)}</p>{lead.reconciliationAudit && <p>Reconciliation audit: {JSON.stringify(lead.reconciliationAudit)}</p>}</details></td>
         </tr>)}</tbody>
       </table>
     </div>
     <div className="flex flex-wrap items-center gap-3 mt-4"><Button variant="outline" disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</Button><span>Page {page}</span><Button variant="outline" disabled={!list.data || page * 50 >= list.data.total} onClick={() => setPage(page + 1)}>Next</Button></div>
+    {resourceMode && <ResourceEmailDrafts />}
     {reconcileEmail && <section className="mt-6 border rounded-lg p-4 bg-white" aria-labelledby="reconcile-title">
       <h3 id="reconcile-title" className="font-semibold text-lg">Reconcile verified Zoho confirmation</h3>
       <p className="text-sm my-3">Use the verified Zoho list record, not a signup, thank-you page or return URL. Preserve unsubscribed and suppressed contacts. This action records an audit and does not create contacts or send email.</p>

@@ -78,9 +78,15 @@ describe("U.S. high-intent acquisition resources", () => {
     for (const path of [...newPaths,...decisionPaths]) {
       const html = getUsRedesignPage(path)!.html;
       expect(html).toContain('href="mailto:support@dentasmart.ai"');
-      expect(html).toContain("No request is saved on this page.");
       expect(html).toContain("Please do not send dental or medical records here.");
-      expect(html).not.toContain('type="email"');
+      if (path === "/us/resources") {
+        expect(html).toContain("it does not save a support request.");
+        expect(html).toContain("data-resource-opt-in");
+        expect(html).toContain("Saving a request does not send an email");
+      } else {
+        expect(html).toContain("No request is saved on this page.");
+        expect(html).not.toContain('type="email"');
+      }
     }
   });
   it("keeps new sensitive answers out of tracking attributes and embedded state", () => {

@@ -4,6 +4,7 @@ import { router } from "./_core/trpc";
 import { adminProcedure } from "./adminAuth";
 import { getLeads, getLeadsStats, getAllLeadsForExport, deleteLeads } from "./leadsDb";
 import { listCalculatorSignups, exportConfirmedCalculatorSignups, reconcileCalculatorSignup, calculatorReconciliationInputSchema } from "./calculatorOptIn";
+import { CALCULATOR_SIGNUP_SOURCE, RESOURCE_SIGNUP_SOURCE } from "../shared/calculatorOptIn";
 
 const leadSourceEnum = z.enum(["quiz", "android-waitlist", "benefits-waitlist"]);
 
@@ -11,6 +12,7 @@ export const leadsRouter = router({
   calculatorList: adminProcedure
     .input(z.object({
       status: z.enum(["pending", "confirmed", "suppressed"]).optional(),
+      source: z.enum([CALCULATOR_SIGNUP_SOURCE, RESOURCE_SIGNUP_SOURCE]).optional(),
       search: z.string().max(100).optional(),
       page: z.number().int().min(1).max(10000).default(1),
       limit: z.number().int().min(1).max(100).default(50),

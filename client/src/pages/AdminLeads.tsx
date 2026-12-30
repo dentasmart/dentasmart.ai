@@ -268,6 +268,7 @@ export default function AdminLeads() {
     }
   };
 
+  if (source === "resource-opt-in") return <CalculatorSignups resourceMode onBack={() => setSource("all")} />;
   if (source === "calculator-opt-in") return <CalculatorSignups onBack={() => setSource("all")} />;
 
   return (
@@ -388,6 +389,7 @@ export default function AdminLeads() {
             <SelectItem value="android-waitlist">Android Waitlist</SelectItem>
             <SelectItem value="benefits-waitlist">Benefits Waitlist</SelectItem>
             <SelectItem value="calculator-opt-in">US dental cost calculator</SelectItem>
+            <SelectItem value="resource-opt-in">US patient resources</SelectItem>
           </SelectContent>
         </Select>
         <Select
